@@ -9,11 +9,11 @@ const expectedHtmlFiles = [
   'index.html',
   'capabilities/index.html',
   'ai-mcp/index.html',
-  'templates/index.html',
 ];
 
 const expectedImages = [
   'images/workbench-modular-frame.webp',
+  'images/workbench-ai-mcp.webp',
   'images/template-modular-frame.webp',
   'images/template-flange-coupling.webp',
   'images/template-bench-vise.webp',
@@ -22,7 +22,7 @@ const expectedImages = [
   'images/drawing-iso-a3.webp',
 ];
 
-test('all expected static HTML pages, sitemap, robots.txt, favicon, and Cloudflare _headers exist (no /quickstart)', () => {
+test('all expected static HTML pages, sitemap, robots.txt, favicon, and Cloudflare _headers exist (no /quickstart or /templates)', () => {
   for (const rel of expectedHtmlFiles) {
     const full = path.join(distDir, rel);
     assert.ok(fs.existsSync(full), `Missing built page: ${rel}`);
@@ -33,12 +33,13 @@ test('all expected static HTML pages, sitemap, robots.txt, favicon, and Cloudfla
   }
 
   assert.ok(!fs.existsSync(path.join(distDir, 'quickstart/index.html')), '/quickstart page must remain removed during pre-open-source beta');
+  assert.ok(!fs.existsSync(path.join(distDir, 'templates/index.html')), '/templates page must remain hidden');
 
   const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
   assert.match(sitemap, /\/capabilities/);
   assert.match(sitemap, /\/ai-mcp/);
-  assert.match(sitemap, /\/templates/);
   assert.ok(!sitemap.includes('/quickstart'), 'sitemap must not include /quickstart');
+  assert.ok(!sitemap.includes('/templates'), 'sitemap must not include /templates');
 
   const headers = fs.readFileSync(path.join(distDir, '_headers'), 'utf8');
   assert.match(headers, /Content-Security-Policy:/);
@@ -57,7 +58,7 @@ test('all real captured Piton workbench WebP images exist in dist/ and are non-e
   }
 });
 
-test('every page ships the Pre-Open-Source Beta Discord modal and accurate Piton Studio content', () => {
+test('every page ships the Pre-Open-Source Beta Discord modal, auto-tour hero, and accurate Piton Studio content', () => {
   for (const rel of expectedHtmlFiles) {
     const html = fs.readFileSync(path.join(distDir, rel), 'utf8');
     assert.match(html, /id="beta-modal"/, `${rel} missing pre-open-source beta modal`);
@@ -69,9 +70,10 @@ test('every page ships the Pre-Open-Source Beta Discord modal and accurate Piton
   const home = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
   assert.match(home, /Piton Studio/);
   assert.match(home, /OpenCASCADE/i);
-  assert.match(home, /needs_human_review/);
-  assert.match(home, /fabrication_release/);
-  assert.match(home, /machine_actuation/);
+  assert.match(home, /id="tour-play-toggle"/, 'Home missing hero tour play/pause toggle');
+  assert.match(home, /id="tour-zoom-toggle"/, 'Home missing hero focus zoom toggle');
+  assert.match(home, /workbench-ai-mcp\.webp/, 'Home missing Piton AI zoom slide');
+  assert.match(home, /Keep your existing AI tools/i, 'Home missing Open Architecture & BYO Harness section');
 
   const aiMcp = fs.readFileSync(path.join(distDir, 'ai-mcp/index.html'), 'utf8');
   for (const harness of ['Claude Code', 'Codex CLI', 'OpenCode CLI', 'Antigravity', 'Hermes', 'OpenClaw']) {
@@ -81,20 +83,9 @@ test('every page ships the Pre-Open-Source Beta Discord modal and accurate Piton
   assert.match(aiMcp, /piton_verify_acceptance/);
   assert.match(aiMcp, /piton_place_assembly_on_terrain/);
   assert.match(aiMcp, /piton_export_print_plates/);
-
-  const templates = fs.readFileSync(path.join(distDir, 'templates/index.html'), 'utf8');
-  for (const tpl of [
-    '20-ft Modular Steel Frame',
-    'Reinforced Pier &amp; I-Beam Foundation',
-    'Azuero Coastal Ridge',
-    'Bolted Flange Coupling',
-    'Nested Bench Vise',
-  ]) {
-    assert.ok(templates.includes(tpl), `Missing template "${tpl}" in /templates`);
-  }
 });
 
-test('built HTML omits installation instructions, browser-only positioning, and private host/secret leaks', () => {
+test('built HTML omits retired templates, install docs, internal safety flags, browser-only positioning, and private leaks', () => {
   const forbidden = [
     // Private host / secret safety
     'silas-workstation',
@@ -105,7 +96,7 @@ test('built HTML omits installation instructions, browser-only positioning, and 
     'static_creds',
     'ghp_',
     'sk-ant-',
-    // Retired install instructions & browser-only positioning
+    // Retired install instructions, templates page, internal safety flags & browser-only positioning
     'Run Locally',
     'No Python environment',
     'Runs in Browser',
@@ -121,6 +112,12 @@ test('built HTML omits installation instructions, browser-only positioning, and 
     'PITON_CHAT_STATE',
     'mcpServers',
     '/quickstart',
+    '/templates',
+    'Starter Templates',
+    'review_state',
+    'fabrication_release',
+    'machine_actuation',
+    'Zero silent release',
   ];
   const walk = (dir) => {
     const out = [];
@@ -144,7 +141,6 @@ test('all internal href links and image src paths resolve to built assets or val
     '/',
     '/capabilities',
     '/ai-mcp',
-    '/templates',
   ]);
   for (const rel of expectedHtmlFiles) {
     const html = fs.readFileSync(path.join(distDir, rel), 'utf8');

@@ -8,9 +8,15 @@ export const SITE_META = {
 
 export interface WorkbenchSlide {
   id: string;
+  step: string;
   tabLabel: string;
   chromeTitle: string;
   badge: string;
+  focusLabel: string;
+  focusRegion: 'full' | 'right' | 'left' | 'center';
+  zoomScale: number;
+  zoomOrigin: string;
+  hudCorner: 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right';
   image: string;
   alt: string;
   captionTitle: string;
@@ -20,53 +26,99 @@ export interface WorkbenchSlide {
 export const WORKBENCH_SLIDES: readonly WorkbenchSlide[] = [
   {
     id: 'modular-frame',
-    tabLabel: 'Modular Steel Frame',
+    step: '01',
+    tabLabel: '01 · Full Workbench',
     chromeTitle: 'PITON / 20-ft Modular Steel Frame · fx Parameters (21)',
     badge: 'OCCT SE(3) · 20 instances · 30 mates',
+    focusLabel: 'FULL WORKBENCH · GLOBAL EQUATIONS',
+    focusRegion: 'full',
+    zoomScale: 1,
+    zoomOrigin: '50% 50%',
+    hudCorner: 'bottom-left',
     image: '/images/workbench-modular-frame.webp',
     alt: 'Piton Studio Workbench showing the 20-ft Modular Steel Frame 3D assembly alongside 21 live Global Parameters and Equations',
-    captionTitle: '100m-Scale Global Parameter Engine',
-    captionBody: 'Edit frame_X, tube_W, or clearance once and atomically regenerate every bound Part, connector, and mated Assembly in OpenCASCADE.',
+    captionTitle: '20-ft Modular Steel Frame',
+    captionBody: 'Edit frame_X, tube_W, or clearance once in ƒx Parameters and atomically regenerate every bound Part, connector, and mated Assembly in OpenCASCADE.',
+  },
+  {
+    id: 'ai-mcp',
+    step: '02',
+    tabLabel: '02 · Piton AI + MCP',
+    chromeTitle: 'PITON / 20-ft Modular Steel Frame · Piton AI (Claude Code MCP)',
+    badge: 'Live MCP · Inline 2D Schematics',
+    focusLabel: 'ZOOM → PITON AI & INLINE SCHEMATICS',
+    focusRegion: 'right',
+    zoomScale: 1.54,
+    zoomOrigin: '100% 42%',
+    hudCorner: 'bottom-left',
+    image: '/images/workbench-ai-mcp.webp',
+    alt: 'Piton Studio Workbench zoomed on the Piton AI panel connected to Claude Code via MCP with an expanded inline 2D engineering schematic option card',
+    captionTitle: 'Native AI Harness Interactions',
+    captionBody: 'Plug Claude Code, Codex CLI, OpenCode, Antigravity, Hermes, or OpenClaw straight into Piton—inspecting real OCCT topology and presenting zero-compute 2D schematic options before committing.',
+  },
+  {
+    id: 'parts-assemblies',
+    step: '03',
+    tabLabel: '03 · Parts & Tree',
+    chromeTitle: 'PITON / Nested Bench Vise · Parts, Sub-Assemblies & Outputs',
+    badge: '6 Parts · 2 Assemblies · 13 Mates',
+    focusLabel: 'ZOOM → PARTS, ASSEMBLIES & EXPORTS',
+    focusRegion: 'left',
+    zoomScale: 1.56,
+    zoomOrigin: '0% 20%',
+    hudCorner: 'bottom-right',
+    image: '/images/template-bench-vise.webp',
+    alt: 'Piton Studio Workbench zoomed on the left document tree showing 6 parametric Parts, nested Movable Jaw Sub-Assembly, Bench Vise Assembly, and STEP/STL/3MF/Drawing outputs',
+    captionTitle: 'Nested Parts, Assemblies & Outputs',
+    captionBody: 'Organize Parts, rigid or flexible Sub-Assemblies, and Terrain documents in one sidebar with 1-click STEP AP214, scaled STL, .3mf Print Plates, and ISO A3 Drawing exports.',
   },
   {
     id: 'pier-foundation',
-    tabLabel: 'Rebar X-Ray Foundation',
+    step: '04',
+    tabLabel: '04 · Rebar X-Ray',
     chromeTitle: 'PITON / Reinforced Pier & I-Beam Foundation · Rebar X-Ray',
     badge: '6 piers · 179 solids · 0 clashes',
+    focusLabel: 'ZOOM → REBAR X-RAY & EMBEDMENT CHECKS',
+    focusRegion: 'center',
+    zoomScale: 1.78,
+    zoomOrigin: '48% 58%',
+    hudCorner: 'bottom-left',
     image: '/images/template-pier-foundation.webp',
-    alt: 'Piton Studio Workbench displaying a 2x3 reinforced concrete pier foundation with translucent Rebar X-Ray, #4 mats, #5 L-dowels, stirrups, and W8x18 I-beams',
+    alt: 'Piton Studio Workbench zoomed into a 2x3 reinforced concrete pier foundation with translucent Rebar X-Ray, #4 mats, #5 L-dowels, stirrups, and W8x18 I-beams',
     captionTitle: 'Concrete, Bent Rebar & Embedment Checks',
-    captionBody: 'Model spread footings, #4/#5/#3 OCCT bentBar cages, J-anchor base plates, and steel girders with non-destructive Rebar X-Ray and exact clash/cover validation.',
+    captionBody: 'Inspect #4/#5/#3 OCCT bentBar cages, J-anchor base plates, and W8×18 girders inside translucent concrete footings with instant Rebar X-Ray and 0-clash cover validation.',
   },
   {
     id: 'azuero-terrain',
-    tabLabel: 'LiDAR Terrain & Siting',
-    chromeTitle: 'PITON / Azuero Coastal Ridge · WebGL2 Terrain & Drainage',
+    step: '05',
+    tabLabel: '05 · LiDAR Terrain',
+    chromeTitle: 'PITON / Azuero Coastal Ridge · Terrain File, Section A→B & Runoff',
     badge: 'EPSG:32617 · 10.80 ha · Section A→B',
+    focusLabel: 'ZOOM → TERRAIN TREE, DTM & A→B PROFILE',
+    focusRegion: 'left',
+    zoomScale: 1.36,
+    zoomOrigin: '0% 66%',
+    hudCorner: 'top-right',
     image: '/images/template-azuero-terrain.webp',
-    alt: 'Piton Studio WebGL2 LiDAR Terrain viewport showing draped orthophoto hillshade, GPU contour lines, parcel boundaries, A to B elevation profile, and steepest-descent drainage trace',
-    captionTitle: 'Bare-Earth DTM, Orthophoto & Runoff',
-    captionBody: 'Drop GeoTIFF DTMs, georeferenced orthos, and WGS84 GeoJSON parcels directly into your local workspace to inspect slope buckets, A→B profiles, drainage traces, and 1:1 Assembly siting.',
+    alt: 'Piton Studio LiDAR Terrain viewport showing the left Terrain file tree alongside draped orthophoto hillshade, GPU contour lines, parcel boundaries, A to B elevation profile, and runoff trace',
+    captionTitle: 'LiDAR Terrain, Contours & 1:1 Siting',
+    captionBody: 'Load bare-earth GeoTIFF DTMs, orthophotos, and GeoJSON parcels straight into the left Terrain tree to cut live A→B elevation sections, trace drainage runoff, and site Assemblies at 1:1 scale.',
   },
   {
     id: 'flange-coupling',
-    tabLabel: 'Exploded Flange Coupling',
+    step: '06',
+    tabLabel: '06 · Exploded View',
     chromeTitle: 'PITON / Bolted Flange Coupling · Exploded View (75%)',
     badge: '16 solids · 4 BOM items · STEP AP214',
+    focusLabel: 'ZOOM → EXPLODED KINEMATICS & PATTERNS',
+    focusRegion: 'center',
+    zoomScale: 1.62,
+    zoomOrigin: '47% 52%',
+    hudCorner: 'bottom-left',
     image: '/images/template-flange-coupling.webp',
-    alt: 'Piton Studio Workbench showing an exploded Bolted Flange Coupling assembly with 6 hex bolts, 6 hex nuts, flanges, and yellow explosion trail lines',
+    alt: 'Piton Studio Workbench zoomed on an exploded Bolted Flange Coupling assembly with 6 hex bolts, 6 hex nuts, flanges, and yellow explosion trail lines',
     captionTitle: 'Circular Patterns, Explode Trails & BOM',
     captionBody: 'Drive sequential explode interpolation with dashed assembly trails, inspect BOM & Tube Cut Lists, and export multi-body STEP AP214 or bed-packed .3mf print plates.',
-  },
-  {
-    id: 'iso-drawing',
-    tabLabel: 'ISO A3 2D Drawing',
-    chromeTitle: 'PITON / 2D Engineering Drawing · ISO A3 Third-Angle',
-    badge: 'Scale 1:50 · HLR Views · BOM & Cut List',
-    image: '/images/drawing-iso-a3.webp',
-    alt: 'Piton Studio ISO A3 Third-Angle 2D orthographic engineering drawing showing Top, Front, Right, and Isometric views with dimensions and Bill of Materials table',
-    captionTitle: 'Automated ISO A3 Drawings & Unique Part Packs',
-    captionBody: 'Generate 4-view or 6-view third-angle orthographic SVG/PDF drawings with dimensions, untruncated BOM/Cut List tables, and full .zip unique-part drawing packs.',
   },
 ];
 
@@ -100,7 +152,7 @@ export const AGENT_SCENARIOS: readonly AgentWorkflowScenario[] = [
 ✓ staged proposalKey="prop_9f3a" · manifold=true · volume=684,120 mm³
 $ piton-mcp -> piton_capture_viewport({ preset: "isometric" })
 $ piton-mcp -> piton_commit_preview({ proposalKey: "prop_9f3a" })
-✓ committed revision rev_14 · review_state=needs_human_review`,
+✓ committed revision rev_14 · saved to local SQLite`,
     outcomes: [
       'Exact OCCT B-Rep solid',
       'Zero invented face/edge IDs',
@@ -249,7 +301,7 @@ export const CORE_DOMAINS: readonly DomainOverview[] = [
     index: '05 / CAD IMPORT & DELIVERABLES',
     accent: 'cyan',
     title: 'STEP / IFC Import, Drawings & Plates',
-    summary: 'Native OCCT STEP & OpenBIM IFC import alongside standards-compliant 2D/3D exports—always stamped as review-only drafts.',
+    summary: 'Native OCCT STEP & OpenBIM IFC import alongside standards-compliant 2D drawings, STEP AP214, scaled STL, and .3mf print plates.',
     highlights: [
       'Native OCCT STEP B-rep, mesh & OpenBIM IFC import with multi-solid splitting',
       'ISO A3 Third-Angle 4-view & 6-view SVG/PDF + unique-part .zip packs',
@@ -398,7 +450,7 @@ export const MCP_TOOLS: readonly McpToolRow[] = [
   { category: 'Parts', mcpTool: 'piton_set_parameters', cliEquiv: 'piton params set --file p.json', purpose: 'Update Global Parameters and atomically regenerate all bound Parts & Assemblies' },
   { category: 'Parts', mcpTool: 'piton_open_document', cliEquiv: 'piton open <documentId>', purpose: 'Switch active document tab to any Part, Assembly, or Terrain UUID' },
   { category: 'Parts', mcpTool: 'piton_archive_documents', cliEquiv: 'piton archive / restore <id...>', purpose: 'Non-destructively archive or restore obsolete documents while preserving immutable revisions' },
-  { category: 'Parts', mcpTool: 'piton_commit_preview', cliEquiv: 'piton commit <proposalKey>', purpose: 'Commit a verified staged Part or Assembly preview (needs_human_review)' },
+  { category: 'Parts', mcpTool: 'piton_commit_preview', cliEquiv: 'piton commit <proposalKey>', purpose: 'Commit a verified staged Part or Assembly preview into immutable local history' },
   { category: 'Parts', mcpTool: 'piton_cancel_preview', cliEquiv: 'piton cancel [proposalKey]', purpose: 'Discard an uncommitted staged preview cleanly' },
 
   { category: 'Assemblies', mcpTool: 'piton_create_assembly', cliEquiv: 'piton create-assembly <name>', purpose: 'Create and open a new parametric multi-component Assembly' },
@@ -429,92 +481,8 @@ export const MCP_TOOLS: readonly McpToolRow[] = [
   { category: 'Viewport & Exports', mcpTool: 'piton_capture_viewport', cliEquiv: 'piton screenshot --preset <...>', purpose: 'Capture live 3D renders (isometric, ortho presets, current view, or 6-view orthographic_sheet)' },
   { category: 'Viewport & Exports', mcpTool: 'piton_set_section_view', cliEquiv: 'piton section --enable --plane XZ', purpose: 'Toggle stencil-capped 3D cross-section cutaway (Part or multi-color Assembly)' },
   { category: 'Viewport & Exports', mcpTool: 'piton_set_display_units', cliEquiv: 'piton units <mm|in>', purpose: 'Toggle viewport display between MMGS and IPS while keeping canonical mm source' },
-  { category: 'Viewport & Exports', mcpTool: 'piton_export_step', cliEquiv: 'piton export-step --out model.step', purpose: 'Export exact OpenCASCADE STEP AP214 geometry (Part or multi-body Assembly, unreleased draft)' },
+  { category: 'Viewport & Exports', mcpTool: 'piton_export_step', cliEquiv: 'piton export-step --out model.step', purpose: 'Export exact OpenCASCADE STEP AP214 geometry (Part or multi-body Assembly)' },
   { category: 'Viewport & Exports', mcpTool: 'piton_export_stl', cliEquiv: 'piton export-stl --scale 1:20', purpose: 'Export scaled binary STL or auto-oriented BOM kit ZIP grounded flush on Z=0' },
   { category: 'Viewport & Exports', mcpTool: 'piton_export_print_plates', cliEquiv: 'piton export-print-plates', purpose: 'Plan & export bed-packed .3mf Assembly print plates with 45° bar nesting and per_bed_zip packaging' },
   { category: 'Viewport & Exports', mcpTool: 'piton_export_drawing', cliEquiv: 'piton drawing --layout 6-view', purpose: 'Generate ISO A3 Third-Angle 2D orthographic SVG/PDF drawings + unique-part .zip packs' },
-];
-
-export interface StarterTemplateItem {
-  id: string;
-  tag: string;
-  title: string;
-  metric: string;
-  image: string;
-  alt: string;
-  description: string;
-  highlights: readonly string[];
-}
-
-export const STARTER_TEMPLATES_DATA: readonly StarterTemplateItem[] = [
-  {
-    id: 'modular-frame',
-    tag: '100m Engine · Global Params',
-    title: '20-ft Modular Steel Frame',
-    metric: '20 solids · 21 params · 30 mates',
-    image: '/images/workbench-modular-frame.webp',
-    alt: '20-ft Modular Steel Frame assembly with 21 global equations in Piton Studio',
-    description: 'Equation-driven ISO 20-ft steel structural frame built from 8 rotated 3-way corner connectors and 12 hollow square tubes.',
-    highlights: [
-      '21 live Global Parameters (frame_X, tube_W, clearance, cut_X/Y/Z) regenerating all bound Parts and Assemblies atomically',
-      '100m-scale OCCT coordinate precision with Tube Cut List, BOM, and 1-click ISO A3 2D Engineering Drawing',
-      'Ready for 1:1 siting onto any LiDAR Terrain document across workspace projects',
-    ],
-  },
-  {
-    id: 'pier-foundation',
-    tag: 'Concrete · Rebar · Anchors · I-Beams',
-    title: 'Reinforced Pier & I-Beam Foundation',
-    metric: '6 piers · 179 solids · 0 clashes',
-    image: '/images/template-pier-foundation.webp',
-    alt: 'Reinforced concrete pier and W8x18 I-beam foundation in Rebar X-Ray mode inside Piton Studio',
-    description: '2×3 spread footings and concrete pedestals with OCCT bentBar rebar cages, non-shrink grout pads, J-anchor base plates, and W8×18 steel girders.',
-    highlights: [
-      'Full 3D #4 footing mats, #5 pedestal L-dowels, and #3 stirrups swept in OpenCASCADE',
-      'Instant Rebar X-Ray, Cage-Only, and Concrete-Only display presets with zero geometry rebuild',
-      'Embedment-aware clash & concrete cover validation plus Concrete, Rebar, and Anchor takeoffs',
-    ],
-  },
-  {
-    id: 'azuero-terrain',
-    tag: 'LiDAR · DTM + Ortho + Parcels',
-    title: 'Azuero Coastal Ridge (LiDAR Terrain)',
-    metric: 'EPSG:32617 · 10.80 ha · 78.3 m relief',
-    image: '/images/template-azuero-terrain.webp',
-    alt: 'Azuero Coastal Ridge UTM 17N LiDAR terrain with draped orthophoto, GPU contours, section profile, and drainage trace',
-    description: 'UTM Zone 17N bare-earth GeoTIFF heightfield draped with georeferenced orthophoto, WGS84 parcel polygons, interactive A→B elevation section, and drainage trace.',
-    highlights: [
-      'Live GPU shader switching: Ortho + Relief, Bare Earth Hillshade, Slope % Heat-Map, and Elevation MSL',
-      'Interactive A→B cross-section profile chart (distance, ΔZ, avg/max grade) and CSV export',
-      'One-click steepest-descent water-drop runoff tracing and 1:1 cross-project Assembly siting',
-    ],
-  },
-  {
-    id: 'flange-coupling',
-    tag: 'Patterns · 16 Solids · Hex Hardware',
-    title: 'Bolted Flange Coupling',
-    metric: '16 solids · 4 BOM items · STEP AP214',
-    image: '/images/template-flange-coupling.webp',
-    alt: 'Exploded Bolted Flange Coupling assembly with 6 hex bolts, 6 hex nuts, and explosion trail lines',
-    description: 'Two 6-hole coupling flanges joined to a drive shaft with circularly patterned M10 hex bolts and nuts, sequential explode steps, and BOM.',
-    highlights: [
-      '6× circular component patterns for hex fasteners driven by a single parametric pattern op',
-      'Smooth 0–100% Exploded View interpolation with animated dashed assembly trail lines',
-      'Zero-flash OCCT Interference Detection, Exact Min Clearance, BOM, and multi-body STEP AP214 export',
-    ],
-  },
-  {
-    id: 'bench-vise',
-    tag: 'Kinematics · Screw Mate',
-    title: 'Nested Bench Vise',
-    metric: '9 solids · 13 mates · 4 mm/rev lead screw',
-    image: '/images/template-bench-vise.webp',
-    alt: 'Nested Bench Vise assembly showing copper lead screw, movable jaw sub-assembly, guide rods, and vise base',
-    description: 'Multi-level mechanical assembly combining a rigid Movable Jaw Sub-Assembly, dual guide rods, jaw plates, and a 4 mm/rev kinematic lead screw.',
-    highlights: [
-      'Nested rigid sub-assembly composition with live SE(3) Screw Mate and Limit Distance travel stops',
-      'Interactive Motion Driver & 3D drag testing without mutating immutable revision history',
-      'Multi-color stencil cross-section cutaway and exact BRepExtrema surface clearance checks',
-    ],
-  },
 ];

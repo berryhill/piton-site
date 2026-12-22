@@ -1,17 +1,16 @@
 # Piton Studio Website (`piton-site`)
 
-Public website, engineering capability catalog, AI harness / MCP reference, and Starter Template showcase for **Piton Studio** — open-source, local-first parametric CAD, LiDAR terrain, and AI-agent engineering software built to run on your machine with your existing AI harnesses.
+Public website, engineering capability catalog, and AI harness / MCP reference for **Piton Studio** — open-source, local-first parametric CAD, LiDAR terrain, and AI-agent engineering software built to run on your machine with your existing AI harnesses.
 
 ## Pages
 
 | Route | Purpose |
 |---|---|
-| `/` | Flagship overview: real Piton 3D workbench switcher, interactive Agent-to-CAD MCP loop, 6 engineering domains, safety invariants, and Pre-Open-Source Beta Discord CTA |
-| `/capabilities` | Technical catalog across Parametric B-Rep Parts, SE(3) Assemblies, LiDAR Terrain & Cross-Project Siting, Foundations / Rebar X-Ray / Openings / MEP, STEP & OpenBIM IFC Import, Deliverables (ISO A3 Drawings, `.3mf` Print Plates), and Local-First Safety Invariants |
+| `/` | Flagship overview: auto-scanning 6-stop camera-zoom Workbench Tour (5 projects, Piton AI + MCP inline schematics, Parts/Assemblies/Terrain trees, Rebar X-Ray, LiDAR Terrain, Exploded Kinematics), interactive Agent-to-CAD MCP loop, 6 engineering domains, Open Architecture / BYO-Harness section, and Pre-Open-Source Beta Discord CTA |
+| `/capabilities` | Technical catalog across Parametric B-Rep Parts, SE(3) Assemblies, LiDAR Terrain & Cross-Project Siting, Foundations / Rebar X-Ray / Openings / MEP, STEP & OpenBIM IFC Import, Deliverables (ISO A3 Drawings, `.3mf` Print Plates), and Open Architecture |
 | `/ai-mcp` | Multi-harness capability matrix (Claude Code, Codex CLI, OpenCode, Antigravity, Hermes, OpenClaw), multimodal spatial workflows, and filterable 38-tool `piton-mcp` ↔ `piton` CLI reference |
-| `/templates` | Visual showcase with full-resolution screenshots of all 5 built-in Starter Templates and ISO A3 2D Orthographic Drawings |
 
-> **Pre-Open-Source Beta:** Both **Get Started** and **GitHub** CTAs open the Pre-Open-Source Beta modal pointing visitors to our Discord community (`https://discord.gg/xJGBRC7xz`). Installation pages and self-hosting guides remain hidden until public open-source launch.
+> **Pre-Open-Source Beta:** Both **Get Started** and **GitHub** CTAs open the Pre-Open-Source Beta modal pointing visitors to our Discord community (`https://discord.gg/xJGBRC7xz`). Installation pages (`/quickstart`) and `/templates` remain hidden until public launch.
 
 ## Local Development & Verification
 
