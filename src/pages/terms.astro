@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+import * as TermsDoc from '../../TERMS_OF_SERVICE.md';
+
+const { Content: TermsContent, getHeadings } = TermsDoc;
+const sectionHeadings = getHeadings().filter((h) => h.depth === 2);
+---
+
+<Layout
+  title="Terms of Service · Piton Studio"
+  description="Terms of Service governing access to Piton Studio, pre-open-source beta builds, the Piton CAD engine, CLI, MCP tooling, and community channels."
+  canonicalPath="/terms"
+>
+  <section class="terms-hero" data-track-section="terms_hero">
+    <div class="container">
+      <div class="terms-hero-inner">
+        <span class="kicker">
+          <span class="kicker-dot"></span>
+          Legal · Pre-Open-Source Beta
+        </span>
+        <h1>Piton Studio Terms of Service</h1>
+        <p class="terms-hero-lead">
+          Governing your use of pitonstudio.com, pre-open-source and beta software builds, the Piton CAD engine,
+          the <code>piton</code> CLI, <code>piton-mcp</code>, and official Piton Studio community channels.
+        </p>
+
+        <div class="terms-meta-row">
+          <span class="pill pill-orange">Last Updated: December 22, 2026</span>
+          <span class="pill pill-cyan">Entity: Pineapple Workshop LLC</span>
+          <span class="pill">Governing Law: Colorado, USA</span>
+          <span class="pill pill-emerald">Local-First User Ownership</span>
+        </div>
+
+        <div class="terms-hero-actions">
+          <a href="/" class="btn btn-ghost btn-sm" data-nav-surface="terms_hero">
+            ← Back to Piton Studio
+          </a>
+          <a href="mailto:matt@berryhill.dev" class="btn btn-sm" data-nav-surface="terms_contact">
+            Contact: matt@berryhill.dev
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-shell" data-track-section="terms_body">
+    <div class="container">
+      <div class="terms-layout">
+        <aside class="terms-toc" aria-label="Terms of Service sections">
+          <div class="terms-toc-box">
+            <div class="terms-toc-title">Sections ({sectionHeadings.length})</div>
+            <ol class="terms-toc-list">
+              {sectionHeadings.map((heading) => (
+                <li>
+                  <a href={`#${heading.slug}`} data-nav-surface="terms_toc">
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </aside>
+
+        <article class="terms-article">
+          <div class="terms-prose">
+            <TermsContent />
+          </div>
+
+          <div class="terms-footer-cta">
+            <div>
+              <h3>Questions or Commercial Engine Licensing?</h3>
+              <p>
+                Reach out to <a href="mailto:matt@berryhill.dev">matt@berryhill.dev</a> or join our community on Discord.
+              </p>
+            </div>
+            <div class="terms-footer-cta-actions">
+              <a href="/" class="btn btn-ghost btn-sm" data-nav-surface="terms_bottom">
+                ← Overview
+              </a>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                data-open-beta-modal="join-beta"
+                data-cta-location="terms_bottom"
+              >
+                Join Beta
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</Layout>
