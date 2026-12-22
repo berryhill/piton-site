@@ -18,7 +18,6 @@ const navItems = [
   { href: '/capabilities', label: 'Capabilities' },
   { href: '/ai-mcp', label: 'AI & MCP' },
   { href: '/templates', label: 'Templates' },
-  { href: '/quickstart', label: 'Quickstart' },
 ];
 ---
 
@@ -73,15 +72,20 @@ const navItems = [
         </nav>
 
         <div class="header-actions">
-          <a
-            href={SITE_META.githubRepo}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
             class="btn btn-ghost btn-sm"
+            data-open-beta-modal="github"
           >
             GitHub ↗
-          </a>
-          <a href="/quickstart" class="btn btn-primary btn-sm">Run Locally</a>
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            data-open-beta-modal="get-started"
+          >
+            Get Started
+          </button>
         </div>
 
         <button
@@ -113,15 +117,20 @@ const navItems = [
           ))}
         </nav>
         <div class="mobile-drawer-actions">
-          <a href="/quickstart" class="btn btn-primary btn-sm">Run Locally</a>
-          <a
-            href={SITE_META.githubRepo}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            data-open-beta-modal="get-started"
+          >
+            Get Started
+          </button>
+          <button
+            type="button"
             class="btn btn-ghost btn-sm"
+            data-open-beta-modal="github"
           >
             GitHub ↗
-          </a>
+          </button>
         </div>
       </div>
     </header>
@@ -139,9 +148,9 @@ const navItems = [
               <span>PITON STUDIO</span>
             </a>
             <p style="font-size: 0.89rem; max-width: 340px; margin-bottom: 14px;">
-              Open-source, browser-local Mechanical CAD, LiDAR Terrain, and AI-agent engineering workbench powered by OpenCASCADE WASM, Three.js, and SQLite OPFS.
+              Open-source, local-first parametric CAD, LiDAR terrain, and AI-agent engineering workbench built to run on your machine with your existing AI harnesses.
             </p>
-            <span class="pill pill-emerald">Browser-local SQLite OPFS · Zero cloud lock-in</span>
+            <span class="pill pill-emerald">Local-first SQLite custody · Zero cloud lock-in</span>
           </div>
 
           <div class="footer-col">
@@ -159,30 +168,93 @@ const navItems = [
             <ul>
               <li><a href="/ai-mcp">AI Harnesses &amp; MCP</a></li>
               <li><a href="/ai-mcp#harnesses">Claude, Codex &amp; OpenCode</a></li>
+              <li><a href="/ai-mcp#multimodal">Voice, Phone &amp; Visual UX</a></li>
               <li><a href="/ai-mcp#tools">MCP ↔ CLI Tool Surface</a></li>
-              <li><a href="/quickstart#skillset">Portable CAD Skillset</a></li>
             </ul>
           </div>
 
           <div class="footer-col">
-            <h4>Open Source</h4>
+            <h4>Beta &amp; Community</h4>
             <ul>
-              <li><a href="/quickstart">Local Quickstart</a></li>
-              <li><a href={SITE_META.githubRepo} target="_blank" rel="noopener noreferrer">Piton Engine (GitHub) ↗</a></li>
-              <li><a href={SITE_META.siteRepo} target="_blank" rel="noopener noreferrer">Website Source (GitHub) ↗</a></li>
+              <li>
+                <a href={SITE_META.discordInvite} data-open-beta-modal="get-started">
+                  Get Started (Beta)
+                </a>
+              </li>
+              <li>
+                <a href={SITE_META.discordInvite} data-open-beta-modal="github">
+                  GitHub (Pre-Open-Source Beta)
+                </a>
+              </li>
+              <li>
+                <a href={SITE_META.discordInvite} target="_blank" rel="noopener noreferrer">
+                  Join Piton Discord ↗
+                </a>
+              </li>
               <li><a href="/capabilities#safety">Review-Only Safety Posture</a></li>
             </ul>
           </div>
         </div>
 
         <div class="footer-bottom">
-          <span>Piton Studio · Open-Source Browser-Local CAD &amp; AI Workbench</span>
+          <span>Piton Studio · Open-Source Local-First CAD &amp; AI Workbench</span>
           <span class="pill pill-amber">
             review_state=needs_human_review · fabrication_release=false · machine_actuation=false
           </span>
         </div>
       </div>
     </footer>
+
+    <div
+      class="beta-modal"
+      id="beta-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="beta-modal-title"
+      aria-describedby="beta-modal-desc"
+    >
+      <div class="beta-modal-dialog">
+        <div class="beta-modal-header">
+          <span class="kicker" style="margin-bottom: 0;">
+            <span class="kicker-dot"></span>
+            <span id="beta-modal-kicker">Pre-Open-Source Beta Program</span>
+          </span>
+          <button type="button" class="btn btn-ghost btn-sm" id="beta-modal-close" aria-label="Close modal">
+            Close
+          </button>
+        </div>
+        <div class="beta-modal-body">
+          <h2 id="beta-modal-title">Join the Piton Studio beta on Discord.</h2>
+          <p id="beta-modal-desc">
+            Piton Studio is gearing up for its public open-source release. Join our Discord server
+            to enter the pre-open-source beta testing program, get early builds for your machine,
+            connect your existing AI coding harnesses, and give direct feedback to the core team.
+          </p>
+          <div class="beta-modal-pills">
+            <span class="pill pill-orange">Pre-Open-Source Beta</span>
+            <span class="pill pill-cyan">Runs on Your Machine</span>
+            <span class="pill pill-emerald">Bring Your Own AI Harness</span>
+          </div>
+          <div class="beta-modal-actions">
+            <a
+              id="beta-modal-discord-link"
+              href={SITE_META.discordInvite}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Join Piton Discord ↗
+            </a>
+            <button type="button" class="btn btn-ghost" data-close-beta-modal>
+              Maybe Later
+            </button>
+          </div>
+          <div class="beta-modal-note">
+            Invite link: <code>discord.gg/xJGBRC7xz</code> · Early beta testers receive repository access &amp; local builds first.
+          </div>
+        </div>
+      </div>
+    </div>
 
     <script is:inline>
       (() => {
@@ -195,22 +267,60 @@ const navItems = [
           });
         }
 
-        document.querySelectorAll('[data-copy-target]').forEach((copyBtn) => {
-          copyBtn.addEventListener('click', async () => {
-            const targetId = copyBtn.getAttribute('data-copy-target');
-            const el = targetId ? document.getElementById(targetId) : null;
-            if (!el) return;
-            try {
-              await navigator.clipboard.writeText(el.textContent || '');
-              const orig = copyBtn.textContent;
-              copyBtn.textContent = 'Copied ✓';
-              setTimeout(() => {
-                copyBtn.textContent = orig;
-              }, 1600);
-            } catch {
-              copyBtn.textContent = 'Select & copy';
+        const betaModal = document.getElementById('beta-modal');
+        const betaKicker = document.getElementById('beta-modal-kicker');
+        const betaTitle = document.getElementById('beta-modal-title');
+        const betaDesc = document.getElementById('beta-modal-desc');
+        const betaClose = document.getElementById('beta-modal-close');
+        const betaDiscordLink = document.getElementById('beta-modal-discord-link');
+
+        const openBetaModal = (source) => {
+          if (!betaModal) return;
+          if (source === 'github') {
+            if (betaKicker) betaKicker.textContent = 'GitHub · Pre-Open-Source Beta';
+            if (betaTitle) betaTitle.textContent = 'Join Discord for early GitHub & beta access.';
+            if (betaDesc) {
+              betaDesc.textContent =
+                'Piton Studio is in its pre-open-source beta testing phase ahead of opening the public repository. Join our Discord to request beta repository access, test Piton on your own machine with your existing AI harnesses, and help harden the public release.';
             }
+          } else {
+            if (betaKicker) betaKicker.textContent = 'Pre-Open-Source Beta Program';
+            if (betaTitle) betaTitle.textContent = 'Join the Piton Studio beta on Discord.';
+            if (betaDesc) {
+              betaDesc.textContent =
+                'Piton Studio is gearing up for its public open-source release. Join our Discord server to enter the pre-open-source beta testing program, get early builds for your machine, connect your existing AI coding harnesses, and give direct feedback to the core team.';
+            }
+          }
+          if (drawer && drawer.classList.contains('open')) {
+            drawer.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          }
+          betaModal.classList.add('open');
+          if (betaDiscordLink) betaDiscordLink.focus();
+        };
+
+        const closeBetaModal = () => {
+          if (betaModal) betaModal.classList.remove('open');
+        };
+
+        document.querySelectorAll('[data-open-beta-modal]').forEach((trigger) => {
+          trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            openBetaModal(trigger.getAttribute('data-open-beta-modal') || 'get-started');
           });
+        });
+
+        if (betaClose) betaClose.addEventListener('click', closeBetaModal);
+        document.querySelectorAll('[data-close-beta-modal]').forEach((el) => {
+          el.addEventListener('click', closeBetaModal);
+        });
+        if (betaModal) {
+          betaModal.addEventListener('click', (e) => {
+            if (e.target === betaModal) closeBetaModal();
+          });
+        }
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeBetaModal();
         });
       })();
     </script>

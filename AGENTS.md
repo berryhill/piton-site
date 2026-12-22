@@ -1,8 +1,10 @@
 # Piton Studio Website Repository Rules (`piton-site`)
 
-## Product & Accuracy Invariants
-- **Truthful to shipped Piton capabilities:** Every CAD capability, OpenCASCADE feature, SE(3) mate type, LiDAR Terrain feature, Foundation/Rebar builder, Starter Template, and `piton-mcp` / `piton` CLI command documented on this site must reflect real shipped code in `berryhill/piton`. Never invent fictional benchmarks, fake user testimonials, or unshipped cloud/CAM features.
-- **Preserve Piton's engineering safety posture:** Explicitly and accurately represent Piton's review-only invariants (`review_state = needs_human_review`, `fabrication_release = false`, `machine_actuation = false`), browser-owned `browser-typescript/v1` authority, and SQLite WASM OPFS local persistence.
+## Product & Positioning Invariants
+- **Value proposition:** Piton Studio is open-source, local-first parametric CAD that runs on your own machine and works natively with your existing AI agent harnesses (Claude Code, Codex CLI, OpenCode, Antigravity, Hermes, OpenClaw). Do **not** position Piton Studio as "runs in browser" / "browser-local" / "no Python environment".
+- **Pre-Open-Source Beta CTAs:** Both `Get Started` and `GitHub` CTAs must open the Pre-Open-Source Beta modal redirecting visitors to Discord (`https://discord.gg/xJGBRC7xz`). Keep all installation pages (`/quickstart`) and setup instructions hidden/removed until the public open-source release.
+- **Truthful to shipped Piton capabilities:** Every CAD capability, OpenCASCADE feature, SE(3) mate type, LiDAR Terrain feature, Foundation/Rebar/Opening/MEP builder, Starter Template, and `piton-mcp` / `piton` CLI command documented on this site must reflect real shipped code in `berryhill/piton`. Never invent fictional benchmarks, fake user testimonials, or unshipped cloud/CAM features.
+- **Preserve Piton's engineering safety posture:** Explicitly and accurately represent Piton's review-only invariants (`review_state = needs_human_review`, `fabrication_release = false`, `machine_actuation = false`) and local SQLite custody.
 - **Zero secrets or private host leaks:** Never commit tokens, credentials, Tailscale hostnames, local workstation paths, or private operational details to public pages, configs, or tests.
 
 ## Stack & Visual Identity
@@ -14,7 +16,7 @@
 npm run dev      # Local Astro dev server (127.0.0.1)
 npm run check    # Astro + TypeScript strict checks
 npm run build    # Static build into dist/
-npm test         # Static build, route, link & safety verification tests
+npm test         # Static build, route, link & positioning verification tests
 npm run verify   # Full check + build + test gate
 ```
 

@@ -1,9 +1,8 @@
 export const SITE_META = {
   brand: 'Piton Studio',
   shortName: 'Piton',
-  tagline: 'Open-source browser-local parametric CAD, LiDAR terrain, and AI-agent engineering workbench.',
-  githubRepo: 'https://github.com/berryhill/piton',
-  siteRepo: 'https://github.com/berryhill/piton-site',
+  tagline: 'Open-source, local-first parametric CAD, LiDAR terrain, and AI-agent engineering workbench.',
+  discordInvite: 'https://discord.gg/xJGBRC7xz',
   siteUrl: 'https://pitonstudio.com',
 };
 
@@ -27,7 +26,7 @@ export const WORKBENCH_SLIDES: readonly WorkbenchSlide[] = [
     image: '/images/workbench-modular-frame.webp',
     alt: 'Piton Studio Workbench showing the 20-ft Modular Steel Frame 3D assembly alongside 21 live Global Parameters and Equations',
     captionTitle: '100m-Scale Global Parameter Engine',
-    captionBody: 'Edit frame_X, tube_W, or clearance once and atomically regenerate every bound Part, connector, and mated Assembly in OpenCASCADE WASM.',
+    captionBody: 'Edit frame_X, tube_W, or clearance once and atomically regenerate every bound Part, connector, and mated Assembly in OpenCASCADE.',
   },
   {
     id: 'pier-foundation',
@@ -46,8 +45,8 @@ export const WORKBENCH_SLIDES: readonly WorkbenchSlide[] = [
     badge: 'EPSG:32617 · 10.80 ha · Section A→B',
     image: '/images/template-azuero-terrain.webp',
     alt: 'Piton Studio WebGL2 LiDAR Terrain viewport showing draped orthophoto hillshade, GPU contour lines, parcel boundaries, A to B elevation profile, and steepest-descent drainage trace',
-    captionTitle: 'WebGL2 Bare-Earth DTM, Orthophoto & Runoff',
-    captionBody: 'Drop GeoTIFF DTMs, georeferenced orthos, and WGS84 GeoJSON parcels directly into the browser to inspect slope buckets, A→B profiles, drainage traces, and 1:1 Assembly siting.',
+    captionTitle: 'Bare-Earth DTM, Orthophoto & Runoff',
+    captionBody: 'Drop GeoTIFF DTMs, georeferenced orthos, and WGS84 GeoJSON parcels directly into your local workspace to inspect slope buckets, A→B profiles, drainage traces, and 1:1 Assembly siting.',
   },
   {
     id: 'flange-coupling',
@@ -105,7 +104,7 @@ $ piton-mcp -> piton_commit_preview({ proposalKey: "prop_9f3a" })
     outcomes: [
       'Exact OCCT B-Rep solid',
       'Zero invented face/edge IDs',
-      'Immutable browser-typescript/v1 revision',
+      'Immutable local revision',
     ],
   },
   {
@@ -202,7 +201,7 @@ export const CORE_DOMAINS: readonly DomainOverview[] = [
     index: '01 / B-REP KERNEL',
     accent: 'orange',
     title: 'Parametric B-Rep Parts',
-    summary: 'Exact OpenCASCADE (OCCT) WASM solid modeling inside a dedicated browser Web Worker—no Python backend, no cloud server, no mesh approximations.',
+    summary: 'Exact OpenCASCADE (OCCT) solid modeling running locally on your machine—zero cloud geometry servers and zero mesh approximations.',
     highlights: [
       '2D Sketcher with constraints, arcs, splines & polygons',
       'Extrude, Cut, Revolve, Hole Wizard, Shell, Rib & Mirror',
@@ -226,7 +225,7 @@ export const CORE_DOMAINS: readonly DomainOverview[] = [
     index: '03 / LIDAR TERRAIN',
     accent: 'emerald',
     title: 'Terrain & Site Engineering',
-    summary: 'WebGL2 heightfield viewport with GLSL engineering & realistic PBR shaders, whole-folder GeoTIFF + GeoJSON ingest, and 1:1 Assembly siting.',
+    summary: 'GPU-accelerated heightfield viewport with GLSL engineering & realistic PBR shaders, whole-folder GeoTIFF + GeoJSON ingest, and 1:1 Assembly siting.',
     highlights: [
       'Bare-earth DTM + EPSG:3857/4326 → UTM orthophoto drape & surfaceZones (dirt/gravel/asphalt)',
       'Slope buildability buckets, GPU contours, real shadows & A→B cross-sections',
@@ -262,10 +261,10 @@ export const CORE_DOMAINS: readonly DomainOverview[] = [
     index: '06 / AGENT HARNESSES',
     accent: 'amber',
     title: 'Native MCP, CLI & Multimodal AI',
-    summary: 'Connect Claude Code, Codex CLI, OpenCode, Antigravity, Hermes, or OpenClaw to your live browser workbench over a loopback relay.',
+    summary: 'Plug your existing AI coding harnesses—Claude Code, Codex CLI, OpenCode, Antigravity, Hermes, or OpenClaw—straight into your live Piton workspace.',
     highlights: [
-      '36+ typed piton_* MCP tools mirrored by the piton CLI',
-      'Spatial Voice overlay & Tailscale QR phone capture (video/photo)',
+      '38 typed piton_* MCP tools mirrored by the piton CLI',
+      'Spatial Voice overlay & QR phone capture (video, photo + voiceover)',
       'Zero-compute inline diagrams, annotated options & durable rules',
     ],
     href: '/ai-mcp',
@@ -318,9 +317,6 @@ export interface HarnessEntry {
   sessionResume: string;
   dynamicModels: string;
   notes: string;
-  installCmd: string;
-  configTitle: string;
-  configSnippet: string;
 }
 
 export const HARNESS_ENTRIES: readonly HarnessEntry[] = [
@@ -332,21 +328,7 @@ export const HARNESS_ENTRIES: readonly HarnessEntry[] = [
     liveCad: 'Yes (live MCP)',
     sessionResume: 'Warm --resume',
     dynamicModels: 'Static',
-    notes: 'Scoped via --mcp-config + --strict-mcp-config + --allowedTools with streaming parity.',
-    installCmd: 'mkdir -p ~/.claude/skills && ln -sfn /path/to/piton/skills/piton ~/.claude/skills/piton',
-    configTitle: '.mcp.json (Claude Code)',
-    configSnippet: `{
-  "mcpServers": {
-    "piton": {
-      "command": "piton-mcp",
-      "args": [],
-      "env": {
-        "PITON_RELAY_URL": "http://127.0.0.1:14445",
-        "PITON_CHAT_STATE": "/path/to/piton/state"
-      }
-    }
-  }
-}`,
+    notes: 'Scoped MCP tool access with streaming parity and strict per-session permissions.',
   },
   {
     id: 'codex',
@@ -356,16 +338,7 @@ export const HARNESS_ENTRIES: readonly HarnessEntry[] = [
     liveCad: 'Yes (live MCP)',
     sessionResume: 'Warm exec resume',
     dynamicModels: 'Static',
-    notes: 'Zero-mutation -c mcp_servers.piton.* scoping with --ignore-user-config and --skip-git-repo-check.',
-    installCmd: 'mkdir -p ~/.agents/skills && ln -sfn /path/to/piton/skills/piton ~/.agents/skills/piton',
-    configTitle: '~/.codex/config.toml (Codex CLI)',
-    configSnippet: `[mcp_servers.piton]
-command = "piton-mcp"
-args = []
-
-[mcp_servers.piton.env]
-PITON_RELAY_URL = "http://127.0.0.1:14445"
-PITON_CHAT_STATE = "/path/to/piton/state"`,
+    notes: 'Zero-mutation scoped MCP wiring preserving your existing local Codex configuration.',
   },
   {
     id: 'opencode',
@@ -375,21 +348,7 @@ PITON_CHAT_STATE = "/path/to/piton/state"`,
     liveCad: 'Yes (live MCP)',
     sessionResume: 'Per adapter',
     dynamicModels: 'Dynamic',
-    notes: 'Runs via opencode run --format json with ephemeral OPENCODE_CONFIG_CONTENT scoped to piton-mcp.',
-    installCmd: 'mkdir -p ~/.agents/skills && ln -sfn /path/to/piton/skills/piton ~/.agents/skills/piton',
-    configTitle: 'opencode.json (OpenCode CLI)',
-    configSnippet: `{
-  "mcp": {
-    "piton": {
-      "type": "local",
-      "command": ["piton-mcp"],
-      "environment": {
-        "PITON_RELAY_URL": "http://127.0.0.1:14445",
-        "PITON_CHAT_STATE": "/path/to/piton/state"
-      }
-    }
-  }
-}`,
+    notes: 'Structured JSON streaming with dynamic model selection scoped cleanly to piton-mcp.',
   },
   {
     id: 'antigravity',
@@ -398,22 +357,8 @@ PITON_CHAT_STATE = "/path/to/piton/state"`,
     mode: 'mcp-enabled',
     liveCad: 'Yes (live MCP)',
     sessionResume: 'Warm --conversation',
-    dynamicModels: 'Dynamic (agy models)',
-    notes: 'Native portable skillset discovery via ~/.agents/skills/piton and dynamic model catalog.',
-    installCmd: 'mkdir -p ~/.agents/skills && ln -sfn /path/to/piton/skills/piton ~/.agents/skills/piton',
-    configTitle: '~/.gemini/config/mcp_config.json (Antigravity)',
-    configSnippet: `{
-  "mcpServers": {
-    "piton": {
-      "command": "piton-mcp",
-      "args": [],
-      "env": {
-        "PITON_RELAY_URL": "http://127.0.0.1:14445",
-        "PITON_CHAT_STATE": "/path/to/piton/state"
-      }
-    }
-  }
-}`,
+    dynamicModels: 'Dynamic',
+    notes: 'Native portable Piton skillset discovery with dynamic model catalog and session resume.',
   },
   {
     id: 'hermes',
@@ -424,20 +369,6 @@ PITON_CHAT_STATE = "/path/to/piton/state"`,
     sessionResume: 'External session',
     dynamicModels: 'Static',
     notes: 'Attach piton-mcp externally for live CAD tools; built-in restricted Hermes ACP stays conversation-only.',
-    installCmd: 'mkdir -p ~/.agents/skills && ln -sfn /path/to/piton/skills/piton ~/.agents/skills/piton',
-    configTitle: 'Hermes MCP config (external session)',
-    configSnippet: `{
-  "mcpServers": {
-    "piton": {
-      "command": "piton-mcp",
-      "args": [],
-      "env": {
-        "PITON_RELAY_URL": "http://127.0.0.1:14445",
-        "PITON_CHAT_STATE": "/path/to/piton/state"
-      }
-    }
-  }
-}`,
   },
   {
     id: 'openclaw',
@@ -447,21 +378,7 @@ PITON_CHAT_STATE = "/path/to/piton/state"`,
     liveCad: 'Yes (via gateway MCP)',
     sessionResume: 'Per adapter',
     dynamicModels: 'Per adapter',
-    notes: 'Connects via openclaw acp using server-side PITON_OPENCLAW_* environment configuration.',
-    installCmd: 'mkdir -p ~/.agents/skills && ln -sfn /path/to/piton/skills/piton ~/.agents/skills/piton',
-    configTitle: 'OpenClaw MCP Server Config',
-    configSnippet: `{
-  "mcpServers": {
-    "piton": {
-      "command": "piton-mcp",
-      "args": [],
-      "env": {
-        "PITON_RELAY_URL": "http://127.0.0.1:14445",
-        "PITON_CHAT_STATE": "/path/to/piton/state"
-      }
-    }
-  }
-}`,
+    notes: 'Connects via OpenClaw ACP/Gateway streaming with scoped Piton MCP and per-project isolation.',
   },
 ];
 
@@ -473,13 +390,13 @@ export interface McpToolRow {
 }
 
 export const MCP_TOOLS: readonly McpToolRow[] = [
-  { category: 'Parts', mcpTool: 'piton_list_sessions', cliEquiv: 'piton sessions', purpose: 'Discover connected live Piton browser tabs on the loopback relay' },
-  { category: 'Parts', mcpTool: 'piton_inspect_part', cliEquiv: 'piton inspect', purpose: 'Read active or tab-free Part(s), B-rep volume/mass/bounds, and live brepFaces / brepEdges' },
+  { category: 'Parts', mcpTool: 'piton_list_sessions', cliEquiv: 'piton sessions', purpose: 'Discover connected live Piton Studio sessions on your machine' },
+  { category: 'Parts', mcpTool: 'piton_inspect_part', cliEquiv: 'piton inspect', purpose: 'Read active or background Part(s), B-rep volume/mass/bounds, and live brepFaces / brepEdges' },
   { category: 'Parts', mcpTool: 'piton_create_part', cliEquiv: 'piton create-part <name>', purpose: 'Create and open a new parametric B-rep Part in the active project' },
   { category: 'Parts', mcpTool: 'piton_propose_features', cliEquiv: 'piton preview --file action.json', purpose: 'Evaluate & stage OpenCASCADE features (supports paramExprs up to 100,000 mm)' },
   { category: 'Parts', mcpTool: 'piton_get_parameters', cliEquiv: 'piton params list', purpose: 'Read Project Global Parameters & Equations with resolved values' },
   { category: 'Parts', mcpTool: 'piton_set_parameters', cliEquiv: 'piton params set --file p.json', purpose: 'Update Global Parameters and atomically regenerate all bound Parts & Assemblies' },
-  { category: 'Parts', mcpTool: 'piton_open_document', cliEquiv: 'piton open <documentId>', purpose: 'Switch active browser tab to any Part, Assembly, or Terrain UUID' },
+  { category: 'Parts', mcpTool: 'piton_open_document', cliEquiv: 'piton open <documentId>', purpose: 'Switch active document tab to any Part, Assembly, or Terrain UUID' },
   { category: 'Parts', mcpTool: 'piton_archive_documents', cliEquiv: 'piton archive / restore <id...>', purpose: 'Non-destructively archive or restore obsolete documents while preserving immutable revisions' },
   { category: 'Parts', mcpTool: 'piton_commit_preview', cliEquiv: 'piton commit <proposalKey>', purpose: 'Commit a verified staged Part or Assembly preview (needs_human_review)' },
   { category: 'Parts', mcpTool: 'piton_cancel_preview', cliEquiv: 'piton cancel [proposalKey]', purpose: 'Discard an uncommitted staged preview cleanly' },
@@ -503,13 +420,13 @@ export const MCP_TOOLS: readonly McpToolRow[] = [
   { category: 'Library & Rules', mcpTool: 'piton_set_project_rules', cliEquiv: 'MCP durable rules', purpose: 'Persist standing designRules and catalogPolicy (unrestricted / prefer_catalog / strict_catalog) in SQLite' },
   { category: 'Library & Rules', mcpTool: 'piton_save_to_library', cliEquiv: 'MCP opt-in promotion', purpose: 'Promote a committed Feature Part into the Workspace Part Library on explicit request' },
 
-  { category: 'Terrain', mcpTool: 'piton_create_terrain', cliEquiv: 'piton create-terrain <name> [--sample]', purpose: 'Create a WebGL2 LiDAR Terrain document (optionally seeded with Azuero Coastal Ridge)' },
+  { category: 'Terrain', mcpTool: 'piton_create_terrain', cliEquiv: 'piton create-terrain <name> [--sample]', purpose: 'Create a LiDAR Terrain document (optionally seeded with Azuero Coastal Ridge)' },
   { category: 'Terrain', mcpTool: 'piton_inspect_terrain', cliEquiv: 'piton inspect-terrain', purpose: 'Read CRS/EPSG, UTM bounds, area, relief, slope buildability buckets, parcels & overlays' },
   { category: 'Terrain', mcpTool: 'piton_set_terrain_display', cliEquiv: 'piton terrain-display', purpose: 'Update shader mode (ortho-hillshade/hillshade/slope/elevation), exaggeration, contours & sun' },
   { category: 'Terrain', mcpTool: 'piton_analyze_terrain', cliEquiv: 'piton analyze-terrain', purpose: 'Sample point elevation/slope/aspect, cut live A→B section profiles, or trace steepest-descent drainage' },
   { category: 'Terrain', mcpTool: 'piton_place_assembly_on_terrain', cliEquiv: 'piton place-assembly', purpose: 'Site any cross-project Assembly on the Terrain at 1:1 scale with live 4-corner pier heights & cut/fill' },
 
-  { category: 'Viewport & Exports', mcpTool: 'piton_capture_viewport', cliEquiv: 'piton screenshot --preset <...>', purpose: 'Capture live WebGL renders (isometric, ortho presets, current view, or 6-view orthographic_sheet)' },
+  { category: 'Viewport & Exports', mcpTool: 'piton_capture_viewport', cliEquiv: 'piton screenshot --preset <...>', purpose: 'Capture live 3D renders (isometric, ortho presets, current view, or 6-view orthographic_sheet)' },
   { category: 'Viewport & Exports', mcpTool: 'piton_set_section_view', cliEquiv: 'piton section --enable --plane XZ', purpose: 'Toggle stencil-capped 3D cross-section cutaway (Part or multi-color Assembly)' },
   { category: 'Viewport & Exports', mcpTool: 'piton_set_display_units', cliEquiv: 'piton units <mm|in>', purpose: 'Toggle viewport display between MMGS and IPS while keeping canonical mm source' },
   { category: 'Viewport & Exports', mcpTool: 'piton_export_step', cliEquiv: 'piton export-step --out model.step', purpose: 'Export exact OpenCASCADE STEP AP214 geometry (Part or multi-body Assembly, unreleased draft)' },
@@ -567,7 +484,7 @@ export const STARTER_TEMPLATES_DATA: readonly StarterTemplateItem[] = [
     alt: 'Azuero Coastal Ridge UTM 17N LiDAR terrain with draped orthophoto, GPU contours, section profile, and drainage trace',
     description: 'UTM Zone 17N bare-earth GeoTIFF heightfield draped with georeferenced orthophoto, WGS84 parcel polygons, interactive A→B elevation section, and drainage trace.',
     highlights: [
-      'Live WebGL2 GLSL shader switching: Ortho + Relief, Bare Earth Hillshade, Slope % Heat-Map, and Elevation MSL',
+      'Live GPU shader switching: Ortho + Relief, Bare Earth Hillshade, Slope % Heat-Map, and Elevation MSL',
       'Interactive A→B cross-section profile chart (distance, ΔZ, avg/max grade) and CSV export',
       'One-click steepest-descent water-drop runoff tracing and 1:1 cross-project Assembly siting',
     ],

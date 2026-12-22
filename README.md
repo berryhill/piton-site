@@ -1,16 +1,17 @@
 # Piton Studio Website (`piton-site`)
 
-Public open-source website, capability documentation, AI/MCP harness integration guide, and Starter Template showcase for **Piton Studio** (`https://github.com/berryhill/piton`) — the browser-local parametric 3D CAD, LiDAR Terrain, and AI-agent engineering workbench powered by OpenCASCADE WASM, Three.js, and SQLite OPFS.
+Public website, engineering capability catalog, AI harness / MCP reference, and Starter Template showcase for **Piton Studio** — open-source, local-first parametric CAD, LiDAR terrain, and AI-agent engineering software built to run on your machine with your existing AI harnesses.
 
 ## Pages
 
 | Route | Purpose |
 |---|---|
-| `/` | Flagship overview: real Piton 3D workbench switcher, interactive Agent-to-CAD MCP loop, 5 engineering domains, local-first safety invariants, and quickstart |
-| `/capabilities` | Technical catalog across Parametric B-Rep Parts, SE(3) Assemblies, LiDAR Terrain & Cross-Project Siting, Concrete Foundations & Rebar X-Ray, Deliverables (ISO A3 Drawings, STEP AP214, `.3mf` Print Plates), and Local-First Authority |
-| `/ai-mcp` | Multi-harness MCP & CLI integration guide (Claude Code, Codex CLI, OpenCode, Antigravity, Hermes, OpenClaw), copy-paste configs, multimodal workflows, and filterable `piton_*` tool reference |
+| `/` | Flagship overview: real Piton 3D workbench switcher, interactive Agent-to-CAD MCP loop, 6 engineering domains, safety invariants, and Pre-Open-Source Beta Discord CTA |
+| `/capabilities` | Technical catalog across Parametric B-Rep Parts, SE(3) Assemblies, LiDAR Terrain & Cross-Project Siting, Foundations / Rebar X-Ray / Openings / MEP, STEP & OpenBIM IFC Import, Deliverables (ISO A3 Drawings, `.3mf` Print Plates), and Local-First Safety Invariants |
+| `/ai-mcp` | Multi-harness capability matrix (Claude Code, Codex CLI, OpenCode, Antigravity, Hermes, OpenClaw), multimodal spatial workflows, and filterable 38-tool `piton-mcp` ↔ `piton` CLI reference |
 | `/templates` | Visual showcase with full-resolution screenshots of all 5 built-in Starter Templates and ISO A3 2D Orthographic Drawings |
-| `/quickstart` | 2-minute local quickstart, OPFS/COOP-COEP notes, portable skillset installation, verification gate, and contribution guide |
+
+> **Pre-Open-Source Beta:** Both **Get Started** and **GitHub** CTAs open the Pre-Open-Source Beta modal pointing visitors to our Discord community (`https://discord.gg/xJGBRC7xz`). Installation pages and self-hosting guides remain hidden until public open-source launch.
 
 ## Local Development & Verification
 
@@ -24,9 +25,9 @@ npm run verify    # astro check + astro build + node --test suite
 
 ## Kubernetes / Helm Deployment
 
-Supports Linode LKE deployment (`https://pitonstudio.com`) via `.github/workflows/deploy.yml`:
+Production deploys to Linode LKE (`https://pitonstudio.com`) via `.github/workflows/deploy.yml`:
 
-- **Container image:** `ghcr.io/berryhill/piton-site-app` (multi-stage Astro static build + `nginx:1.27-alpine` with strict CSP/security headers and `/healthz` probes)
+- **Container image:** `ghcr.io/berryhill/piton-site-app` (multi-stage Astro static build + `nginx:1.27-alpine` with strict CSP/security headers, `www` → apex 301 redirect, and `/healthz` probes)
 - **Helm chart:** `helm/` (`ingressClassName: nginx`, `cert-manager.io/cluster-issuer: "letsencrypt-http"`, TLS secret `piton-site-tls`)
 - **Manual render / lint:**
 

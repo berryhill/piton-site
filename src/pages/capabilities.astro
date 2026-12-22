@@ -5,7 +5,7 @@ import { MATE_CATEGORIES } from '../data/pitonData';
 
 <Layout
   title="Engineering Capabilities — Piton Studio"
-  description="Complete technical breakdown of Piton Studio's OpenCASCADE B-rep part kernel, 14-mate SE(3) assembly solver, WebGL2 LiDAR terrain, concrete foundations & rebar X-Ray, and deliverables."
+  description="Complete technical breakdown of Piton Studio's OpenCASCADE B-rep part kernel, 14-mate SE(3) assembly solver, LiDAR terrain, concrete foundations, openings, MEP, and deliverables."
 >
   <section class="page-hero">
     <div class="container">
@@ -13,18 +13,18 @@ import { MATE_CATEGORIES } from '../data/pitonData';
         <span class="kicker-dot"></span>
         <span>Technical Specification · Shipped Capabilities</span>
       </div>
-      <h1>Exact B-rep CAD to hillside terrain in one browser kernel.</h1>
+      <h1>Exact B-rep CAD to hillside terrain in one local kernel.</h1>
       <p>
-        Every capability listed below runs directly inside Piton Studio’s browser-local TypeScript
-        application—powered by OpenCASCADE WASM, Three.js WebGL2, and SQLite OPFS without any
-        external Python runtime or cloud geometry server.
+        Every capability listed below runs directly on your machine—powered by OpenCASCADE,
+        GPU-accelerated 3D rendering, and local SQLite persistence with zero cloud geometry servers
+        or proprietary lock-in.
       </p>
       <div class="anchor-nav" aria-label="Capabilities sections">
         <a href="#parts" class="pill pill-orange">01 · B-Rep Parts</a>
         <a href="#assemblies" class="pill pill-cyan">02 · SE(3) Assemblies</a>
         <a href="#terrain" class="pill pill-emerald">03 · LiDAR Terrain</a>
-        <a href="#foundations" class="pill pill-orange">04 · Foundations &amp; Rebar</a>
-        <a href="#deliverables" class="pill pill-cyan">05 · Drawings &amp; Exports</a>
+        <a href="#foundations" class="pill pill-orange">04 · Foundations, Openings &amp; MEP</a>
+        <a href="#deliverables" class="pill pill-cyan">05 · Import &amp; Deliverables</a>
         <a href="#safety" class="pill pill-amber">06 · Custody &amp; Safety</a>
       </div>
     </div>
@@ -35,14 +35,13 @@ import { MATE_CATEGORIES } from '../data/pitonData';
       <div class="section-header">
         <div class="kicker">
           <span class="kicker-dot"></span>
-          <span>01 · Parametric B-Rep Parts (OpenCASCADE WASM)</span>
+          <span>01 · Parametric B-Rep Parts (OpenCASCADE)</span>
         </div>
         <h2>Solid modeling with true boundary representations.</h2>
         <p>
-          OpenCASCADE (OCCT) evaluates every feature step inside an isolated browser Web Worker.
-          All canonical geometry is authored in millimeters with optional instant{' '}
-          <code>MMGS</code> / <code>IPS</code> viewport switching and exact topological face/edge
-          addressing.
+          OpenCASCADE (OCCT) evaluates every feature step inside an isolated local worker. All
+          canonical geometry is authored in millimeters with optional instant <code>MMGS</code> /{' '}
+          <code>IPS</code> viewport switching and exact topological face/edge addressing.
         </p>
       </div>
 
@@ -94,8 +93,7 @@ import { MATE_CATEGORIES } from '../data/pitonData';
         <h2>Closed-loop 3D kinematics, clash verification &amp; strict catalogs.</h2>
         <p>
           Piton’s sparse-Jacobian SE(3) mate solver includes chirality pre-checks, nested rigid and
-          flexible sub-assemblies, MateXpert conflict diagnostics, and zero-flash Three.js viewport
-          overlays.
+          flexible sub-assemblies, MateXpert conflict diagnostics, and zero-flash viewport overlays.
         </p>
       </div>
 
@@ -150,11 +148,11 @@ import { MATE_CATEGORIES } from '../data/pitonData';
             <span class="kicker-dot"></span>
             <span>03 · LiDAR Terrain &amp; Civil Site Engineering</span>
           </div>
-          <h2 style="margin-bottom: 14px;">Drop GeoTIFF LiDAR straight into WebGL2.</h2>
+          <h2 style="margin-bottom: 14px;">Drop GeoTIFF LiDAR straight into 3D engineering shaders.</h2>
           <p style="margin-bottom: 18px;">
             Piton includes a first-class non-B-rep <strong>Terrain</strong> document powered by a
-            WebGL2 heightfield renderer, custom GLSL engineering shaders, and content-addressed
-            binary blob storage in your browser.
+            GPU heightfield renderer, custom GLSL engineering shaders, and content-addressed local
+            binary blob storage.
           </p>
           <ul class="spec-list">
             <li>Whole-folder drag-and-drop for GeoTIFF bare-earth DTMs, georeferenced orthophotos (automatic <code>EPSG:3857</code>/<code>EPSG:4326</code> → UTM reprojection), <code>.prj</code> WKT projections, and WGS84 GeoJSON parcels</li>
@@ -167,7 +165,7 @@ import { MATE_CATEGORIES } from '../data/pitonData';
         <div class="workbench-frame">
           <div class="workbench-chrome">
             <span class="chrome-title">Terrain · Azuero Coastal Ridge (UTM 17N)</span>
-            <span class="pill pill-emerald">WebGL2 GLSL</span>
+            <span class="pill pill-emerald">GPU Shaders</span>
           </div>
           <img
             src="/images/template-azuero-terrain.webp"
@@ -225,12 +223,13 @@ import { MATE_CATEGORIES } from '../data/pitonData';
       <div class="section-header">
         <div class="kicker kicker-cyan">
           <span class="kicker-dot"></span>
-          <span>05 · Engineering Deliverables</span>
+          <span>05 · CAD Import &amp; Engineering Deliverables</span>
         </div>
-        <h2>2D ISO A3 drawings, STEP AP214 &amp; slicer-safe 3D print plates.</h2>
+        <h2>STEP / OpenBIM IFC import, ISO A3 drawings &amp; slicer-safe 3D print plates.</h2>
         <p>
-          Export standards-compliant drafts directly from your browser session via the unified{' '}
-          <code>Export ▾</code> menu, <code>piton-mcp</code>, or <code>piton</code> CLI.
+          Import supplier geometry cleanly and export standards-compliant review drafts directly
+          from your local workspace via the unified <code>Export ▾</code> menu,{' '}
+          <code>piton-mcp</code>, or <code>piton</code> CLI.
         </p>
       </div>
 
@@ -277,13 +276,13 @@ import { MATE_CATEGORIES } from '../data/pitonData';
         <div>
           <div class="kicker kicker-amber">
             <span class="kicker-dot"></span>
-            <span>06 · Browser-Local Custody &amp; Safety Invariants</span>
+            <span>06 · Local-First Custody &amp; Safety Invariants</span>
           </div>
           <h2 style="margin-bottom: 14px;">Built for private, review-first engineering workflows.</h2>
           <p style="margin-bottom: 14px;">
-            Piton fails visibly if browser Origin Private File System (OPFS) storage is unavailable
-            rather than silently falling back to volatile memory. Failed geometry candidates never
-            overwrite accepted revisions, and restore-forward preserves immutable history.
+            Piton persists projects privately on your machine in SQLite rather than locking designs
+            in a proprietary cloud. Failed geometry candidates never overwrite accepted revisions,
+            and restore-forward preserves immutable history.
           </p>
           <p>
             No engineering approval issuance, CNC/G-code/CAM toolpathing, slicer actuation, or
@@ -292,8 +291,8 @@ import { MATE_CATEGORIES } from '../data/pitonData';
         </div>
 
         <div class="invariant-code">
-          <div>authority           = browser-typescript/v1</div>
-          <div>persistence         = SQLite WASM (OPFS)</div>
+          <div>authority           = local immutable revisions</div>
+          <div>persistence         = local SQLite custody</div>
           <div>review_state        = needs_human_review</div>
           <div>fabrication_release = false</div>
           <div>machine_actuation   = false</div>

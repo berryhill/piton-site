@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { SITE_META } from '../data/pitonData';
 
-const ROUTES = ['/', '/capabilities', '/ai-mcp', '/templates', '/quickstart'];
+const ROUTES = ['/', '/capabilities', '/ai-mcp', '/templates'];
 
 export const GET: APIRoute = ({ site }) => {
   const base = (site?.toString() || SITE_META.siteUrl).replace(/\/$/, '');
