@@ -52,7 +52,7 @@ test('all real captured Piton workbench WebP images exist (using USGS 3DEP terra
   assert.ok(!fs.existsSync(path.join(distDir, 'images/template-azuero-terrain.webp')), 'Retired Azuero terrain image must be removed');
 });
 
-test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, capabilities, 6 harnesses, and 38 MCP tools', () => {
+test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, 12 capability cards, 6 harnesses, and 49 MCP tools', () => {
   const html = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
   assert.match(html, /Piton Studio/);
   assert.match(html, /OpenCASCADE/i);
@@ -68,13 +68,57 @@ test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, capabil
   assert.match(html, /Red Rocks Foothills/i);
   assert.match(html, /Keep your existing AI tools/i);
 
+  const expectedCards = [
+    '01 / B-REP KERNEL',
+    '02 / SE(3) ASSEMBLIES',
+    '03 / GLOBAL EQUATIONS',
+    '04 / VERIFICATION &amp; SECTIONING',
+    '05 / STRUCTURAL CONCRETE',
+    '06 / ARCHITECTURAL FRAMING',
+    '07 / ARCHITECTURAL OPENINGS',
+    '08 / CODE-CHECKED MEP',
+    '09 / LIDAR TERRAIN &amp; SITING',
+    '10 / ARCHITECTURAL VISUALIZATION',
+    '11 / OPENBIM, DRAWINGS &amp; 3D PRINT',
+    '12 / AGENT HARNESSES &amp; CUSTODY',
+  ];
+  for (const card of expectedCards) {
+    assert.ok(html.includes(card), `Missing capability card "${card}" on landing page`);
+  }
+
   for (const harness of ['Claude Code', 'Codex CLI', 'OpenCode CLI', 'Antigravity', 'Hermes', 'OpenClaw']) {
     assert.ok(html.includes(harness), `Missing harness "${harness}" on landing page`);
   }
-  assert.match(html, /piton_propose_features/);
-  assert.match(html, /piton_verify_acceptance/);
-  assert.match(html, /piton_place_assembly_on_terrain/);
-  assert.match(html, /piton_export_print_plates/);
+
+  // Exact 1:1 count parity between headline/badges/drawer and #mcp-tools-table rows (49 tools)
+  const toolRows = [...html.matchAll(/data-row-cat="/g)].length;
+  assert.equal(toolRows, 49, `Expected 49 MCP tool rows, found ${toolRows}`);
+  assert.match(html, /49 MCP \/ CLI Tools/);
+  assert.match(html, /49 typed tools/);
+  assert.match(html, /Inspect all 49 shipped/);
+  assert.match(html, /49 MCP ↔ CLI Tools/);
+  assert.ok(!html.includes('38 MCP'), 'Stale "38 MCP" count still present');
+  assert.ok(!html.includes('38 typed'), 'Stale "38 typed" count still present');
+
+  for (const tool of [
+    'piton_propose_features',
+    'piton_verify_acceptance',
+    'piton_place_assembly_on_terrain',
+    'piton_export_print_plates',
+    'piton_build_foundation',
+    'piton_build_opening',
+    'piton_frame_opening',
+    'piton_build_plumbing',
+    'piton_validate_plumbing',
+    'piton_build_electrical',
+    'piton_validate_electrical',
+    'piton_build_gas',
+    'piton_validate_gas',
+    'piton_import_cad',
+    'piton_manage_assembly_layers',
+  ]) {
+    assert.ok(html.includes(tool), `Missing MCP tool "${tool}" in #mcp-tools-table`);
+  }
 });
 
 test('built site omits Azuero references, hidden subpage links, install docs, internal safety flags, browser-only framing, and leaks', () => {

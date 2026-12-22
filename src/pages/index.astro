@@ -9,7 +9,7 @@ import {
   WORKBENCH_SLIDES,
 } from '../data/pitonData';
 
-const toolCategories = ['All', 'Parts', 'Assemblies', 'Verification', 'Library & Rules', 'Terrain', 'Viewport & Exports'] as const;
+const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Verification', 'Library & Rules', 'Terrain', 'Viewport & Exports'] as const;
 ---
 
 <Layout
@@ -171,7 +171,7 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Verification', 'Library &
           <div class="telemetry-lbl">Closed-loop solver + kinematics</div>
         </div>
         <div class="telemetry-cell">
-          <div class="telemetry-val">38 MCP / CLI Tools</div>
+          <div class="telemetry-val">{MCP_TOOLS.length} MCP / CLI Tools</div>
           <div class="telemetry-lbl">Works with your existing AI harnesses</div>
         </div>
         <div class="telemetry-cell">
@@ -285,7 +285,7 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Verification', 'Library &
             <p>{domain.summary}</p>
             <ul class="spec-list">
               {domain.highlights.map((item) => (
-                <li>{item}</li>
+                <li set:html={item} />
               ))}
             </ul>
           </article>
@@ -486,7 +486,7 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Verification', 'Library &
           <div class="arch-layer">
             <div class="arch-layer-head">
               <span class="arch-layer-tag">02 · Open MCP &amp; CLI Protocol</span>
-              <span class="pill">38 typed tools</span>
+              <span class="pill">{MCP_TOOLS.length} typed tools</span>
             </div>
             <p>Scriptable JSON-RPC MCP server, companion CLI, portable CAD skills, and strict supplier catalog rules.</p>
           </div>
