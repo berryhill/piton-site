@@ -8,7 +8,7 @@ Single-page flagship website for **Piton Studio** (`https://pitonstudio.com`) �
   - Auto-scanning 6-stop camera-zoom Workbench Tour (Modular Steel Frame, Piton AI + MCP inline schematics, Parts/Assemblies/Outputs tree, Rebar X-Ray Foundation, public-domain **USGS 3DEP Red Rocks Foothills, CO** LiDAR Terrain, Exploded Flange Coupling)
   - Interactive 4-scenario Agent-to-CAD MCP loop
   - 12-card Unified Engineering Capabilities grid (Mechanical Core, Global Equations, Verification, Structural Concrete, Framing, Openings, Code-Checked MEP, LiDAR Terrain, PBR Visualization, OpenBIM/Drawings/Print Plates, AI Harnesses) + 14 SE(3) Mates & Open Interchange strip
-  - Supported AI Harnesses matrix (Claude Code, Codex CLI, OpenCode, Antigravity, Hermes, OpenClaw), Multimodal Spatial Collaboration cards, and collapsible/filterable 49-tool `piton-mcp` ↔ `piton` CLI reference
+  - Supported AI Harnesses (Claude Code, Codex CLI, OpenCode, Antigravity, Hermes, OpenClaw), Multimodal Spatial Collaboration cards, and collapsible/filterable 49-tool `piton-mcp` ↔ `piton` CLI reference
   - Open-Source · Extensible · Bring Your Own Harness 3-layer architecture section
   - Pre-Open-Source Beta modal wired to the site-wide **Join Beta** CTA redirecting to Discord (`https://discord.gg/xJGBRC7xz`)
 

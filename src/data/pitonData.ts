@@ -401,79 +401,14 @@ export const MATE_GROUPS = [
   },
 ] as const;
 
-export interface HarnessEntry {
-  id: string;
-  name: string;
-  cli: string;
-  mode: 'mcp-enabled' | 'gateway' | 'conversation-only';
-  liveCad: string;
-  sessionResume: string;
-  dynamicModels: string;
-  notes: string;
-}
-
-export const HARNESS_ENTRIES: readonly HarnessEntry[] = [
-  {
-    id: 'claude',
-    name: 'Claude Code',
-    cli: 'claude',
-    mode: 'mcp-enabled',
-    liveCad: 'Yes (live MCP)',
-    sessionResume: 'Warm --resume',
-    dynamicModels: 'Static',
-    notes: 'Scoped MCP tool access with streaming parity and strict per-session permissions.',
-  },
-  {
-    id: 'codex',
-    name: 'Codex CLI',
-    cli: 'codex',
-    mode: 'mcp-enabled',
-    liveCad: 'Yes (live MCP)',
-    sessionResume: 'Warm exec resume',
-    dynamicModels: 'Static',
-    notes: 'Zero-mutation scoped MCP wiring preserving your existing local Codex configuration.',
-  },
-  {
-    id: 'opencode',
-    name: 'OpenCode CLI',
-    cli: 'opencode',
-    mode: 'mcp-enabled',
-    liveCad: 'Yes (live MCP)',
-    sessionResume: 'Per adapter',
-    dynamicModels: 'Dynamic',
-    notes: 'Structured JSON streaming with dynamic model selection scoped cleanly to piton-mcp.',
-  },
-  {
-    id: 'antigravity',
-    name: 'Antigravity',
-    cli: 'agy',
-    mode: 'mcp-enabled',
-    liveCad: 'Yes (live MCP)',
-    sessionResume: 'Warm --conversation',
-    dynamicModels: 'Dynamic',
-    notes: 'Native portable Piton skillset discovery with dynamic model catalog and session resume.',
-  },
-  {
-    id: 'hermes',
-    name: 'Hermes',
-    cli: 'hermes',
-    mode: 'mcp-enabled',
-    liveCad: 'External MCP / In-app chat',
-    sessionResume: 'External session',
-    dynamicModels: 'Static',
-    notes: 'Attach piton-mcp externally for live CAD tools; built-in restricted Hermes ACP stays conversation-only.',
-  },
-  {
-    id: 'openclaw',
-    name: 'OpenClaw',
-    cli: 'openclaw',
-    mode: 'gateway',
-    liveCad: 'Yes (via gateway MCP)',
-    sessionResume: 'Per adapter',
-    dynamicModels: 'Per adapter',
-    notes: 'Connects via OpenClaw ACP/Gateway streaming with scoped Piton MCP and per-project isolation.',
-  },
-];
+export const SUPPORTED_HARNESSES = [
+  'Claude Code',
+  'Codex CLI',
+  'OpenCode CLI',
+  'Antigravity',
+  'Hermes',
+  'OpenClaw',
+] as const;
 
 export interface McpToolRow {
   category: 'Parts' | 'Assemblies' | 'Architecture & MEP' | 'Verification' | 'Library & Rules' | 'Terrain' | 'Viewport & Exports';

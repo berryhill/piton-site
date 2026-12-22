@@ -3,9 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import {
   AGENT_SCENARIOS,
   CORE_DOMAINS,
-  HARNESS_ENTRIES,
   MATE_GROUPS,
   MCP_TOOLS,
+  SUPPORTED_HARNESSES,
   WORKBENCH_SLIDES,
 } from '../data/pitonData';
 
@@ -316,44 +316,14 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
         </div>
         <h2>Bring your existing AI coding harnesses directly into 3D CAD.</h2>
         <p>
-          Piton Studio plugs into the coding agents and subscriptions you already use—advertising
-          each harness’s real MCP, streaming, and session-resume capabilities transparently inside
-          Runtime Settings.
+          Piton Studio plugs straight into the coding agents, local workflows, and subscriptions you
+          already use via a typed MCP server and companion CLI.
         </p>
-      </div>
-
-      <div class="table-wrap" style="margin-bottom: 24px;">
-        <table>
-          <thead>
-            <tr>
-              <th>Harness</th>
-              <th>Mode</th>
-              <th>Live MCP CAD</th>
-              <th>Session Resume</th>
-              <th>Models</th>
-              <th>Integration Notes</th>
-            </tr>
-          </thead>
-          <tbody>
-            {HARNESS_ENTRIES.map((h) => (
-              <tr>
-                <td>
-                  <strong style="color: var(--text);">{h.name}</strong>
-                  <div class="mono" style="font-size: 0.76rem; color: var(--text-dim);">{h.cli}</div>
-                </td>
-                <td>
-                  <span class={`pill ${h.mode === 'mcp-enabled' ? 'pill-emerald' : 'pill-cyan'}`}>
-                    {h.mode}
-                  </span>
-                </td>
-                <td style="color: var(--text);">{h.liveCad}</td>
-                <td>{h.sessionResume}</td>
-                <td>{h.dynamicModels}</td>
-                <td>{h.notes}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div class="anchor-nav" aria-label="Supported AI coding harnesses">
+          {SUPPORTED_HARNESSES.map((name) => (
+            <span class="pill pill-cyan">{name}</span>
+          ))}
+        </div>
       </div>
 
       <div class="grid-3" id="multimodal">
