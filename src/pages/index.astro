@@ -42,12 +42,12 @@ import {
           >
             GitHub ↗
           </button>
-          <a href="/templates" class="btn btn-ghost">Explore 5 Starter Templates →</a>
+          <a href="/capabilities" class="btn btn-ghost">Explore Capabilities →</a>
         </div>
       </div>
 
       <div class="workbench-showcase" id="workbench-showcase">
-        <div class="showcase-tabs" role="tablist" aria-label="Piton Studio Workbench views">
+        <div class="showcase-tabs" role="tablist" aria-label="Piton Studio Workbench tour">
           {WORKBENCH_SLIDES.map((slide, idx) => (
             <button
               type="button"
@@ -55,7 +55,8 @@ import {
               class="showcase-tab"
               id={`tab-${slide.id}`}
               aria-selected={idx === 0 ? 'true' : 'false'}
-              aria-controls={`panel-${slide.id}`}
+              aria-controls="workbench-stage-panel"
+              data-slide-index={idx}
               data-slide-target={slide.id}
             >
               <span class="tab-dot" aria-hidden="true"></span>
@@ -64,41 +65,91 @@ import {
           ))}
         </div>
 
-        <div class="workbench-frame">
-          {WORKBENCH_SLIDES.map((slide, idx) => (
-            <div
-              id={`panel-${slide.id}`}
-              role="tabpanel"
-              aria-labelledby={`tab-${slide.id}`}
-              data-slide-panel={slide.id}
-              hidden={idx !== 0}
-            >
-              <div class="workbench-chrome">
-                <div class="chrome-left">
-                  <span class="chrome-dots" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </span>
-                  <span class="chrome-title">{slide.chromeTitle}</span>
-                </div>
-                <span class="pill pill-cyan">{slide.badge}</span>
-              </div>
-              <div class="workbench-stage">
+        <div class="workbench-frame" id="workbench-frame">
+          <div class="workbench-chrome">
+            <div class="chrome-left">
+              <span class="chrome-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </span>
+              <span class="chrome-title" id="tour-chrome-title">{WORKBENCH_SLIDES[0].chromeTitle}</span>
+            </div>
+            <div class="chrome-right">
+              <span class="pill pill-cyan" id="tour-chrome-badge">{WORKBENCH_SLIDES[0].badge}</span>
+              <button
+                type="button"
+                class="tour-ctrl-btn"
+                id="tour-zoom-toggle"
+                aria-pressed="true"
+                title="Toggle camera focus zoom vs. full workbench view"
+              >
+                Focus Zoom
+              </button>
+              <button
+                type="button"
+                class="tour-ctrl-btn"
+                id="tour-play-toggle"
+                aria-pressed="true"
+                title="Pause or resume automatic workbench tour"
+              >
+                ⏸ Pause
+              </button>
+              <button type="button" class="tour-ctrl-btn" id="tour-prev-btn" aria-label="Previous project">
+                ←
+              </button>
+              <button type="button" class="tour-ctrl-btn" id="tour-next-btn" aria-label="Next project">
+                →
+              </button>
+            </div>
+          </div>
+
+          <div class="tour-progress-track" aria-hidden="true">
+            <div class="tour-progress-fill" id="tour-progress-fill"></div>
+          </div>
+
+          <div class="workbench-stage" id="workbench-stage-panel" role="tabpanel" aria-live="polite">
+            {WORKBENCH_SLIDES.map((slide, idx) => (
+              <div
+                class={`workbench-slide ${idx === 0 ? 'is-active is-zoomed' : ''}`}
+                id={`panel-${slide.id}`}
+                data-slide-panel={slide.id}
+                data-slide-idx={idx}
+                data-chrome-title={slide.chromeTitle}
+                data-chrome-badge={slide.badge}
+                data-focus-label={`${slide.step} / 0${WORKBENCH_SLIDES.length} · ${slide.focusLabel}`}
+                data-focus-region={slide.focusRegion}
+                data-hud-corner={slide.hudCorner}
+                data-caption-title={slide.captionTitle}
+                data-caption-body={slide.captionBody}
+                style={`--zoom-scale: ${slide.zoomScale}; --zoom-origin: ${slide.zoomOrigin};`}
+              >
                 <img
                   src={slide.image}
                   alt={slide.alt}
                   width="1600"
                   height="1000"
-                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  loading={idx <= 1 ? 'eager' : 'lazy'}
                 />
               </div>
-              <div class="workbench-caption">
-                <div class="workbench-caption-text">
-                  <strong>{slide.captionTitle}:</strong> {slide.captionBody}
-                </div>
-                <a href="/templates" class="btn btn-ghost btn-sm">Inspect Full Gallery →</a>
-              </div>
+            ))}
+
+            <div
+              class="tour-hud"
+              id="tour-hud"
+              data-corner={WORKBENCH_SLIDES[0].hudCorner}
+              data-region={WORKBENCH_SLIDES[0].focusRegion}
+            >
+              <span class="tour-hud-dot" aria-hidden="true"></span>
+              <span id="tour-hud-label">01 / 0{WORKBENCH_SLIDES.length} · {WORKBENCH_SLIDES[0].focusLabel}</span>
             </div>
-          ))}
+          </div>
+
+          <div class="workbench-caption">
+            <div class="workbench-caption-text">
+              <strong id="tour-caption-title">{WORKBENCH_SLIDES[0].captionTitle}:</strong>{' '}
+              <span id="tour-caption-body">{WORKBENCH_SLIDES[0].captionBody}</span>
+            </div>
+            <a href="/capabilities" class="btn btn-ghost btn-sm">Explore Capabilities →</a>
+          </div>
         </div>
       </div>
     </div>
@@ -244,44 +295,57 @@ import {
     </div>
   </section>
 
-  <section class="section section-border">
+  <section class="section section-border" id="architecture">
     <div class="container">
-      <div class="safety-band">
+      <div class="arch-band">
         <div>
-          <div class="kicker kicker-amber">
+          <div class="kicker kicker-cyan">
             <span class="kicker-dot"></span>
-            <span>Deterministic Authority &amp; Engineering Safety</span>
+            <span>Open-Source · Extensible · Bring Your Own Harness</span>
           </div>
           <h2 style="margin-bottom: 14px;">
-            Local-owned revisions. Explicit human review. Zero silent release.
+            Keep your existing AI tools. Own every model, script, and export.
           </h2>
           <p style="margin-bottom: 18px;">
-            Piton treats CAD geometry with strict custody boundaries. Every Part, Assembly, and
-            Terrain document is persisted locally as immutable source in SQLite—exportable at any
-            moment as portable <code>.piton-custody.json</code>. Agents stage previews and run
-            deterministic checks, but no preview, commit, STEP export, or drawing ever authorizes
-            fabrication or machine actuation.
+            Piton Studio isn’t a walled-garden SaaS CAD suite or another closed AI chatbot wrapper.
+            Its geometry kernel, local SQLite storage, and typed MCP/CLI surface are designed from
+            day one to plug directly into the AI coding harnesses, custom scripts, and supplier
+            catalogs you already rely on—with portable STEP, OpenBIM IFC, SVG/PDF, and{' '}
+            <code>.3mf</code> interchange at every step.
           </p>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <a href="/capabilities#safety" class="btn btn-sm">Read Safety Architecture</a>
+            <a href="/ai-mcp" class="btn btn-sm">Explore MCP &amp; Harnesses →</a>
             <button
               type="button"
               class="btn btn-ghost btn-sm"
               data-open-beta-modal="get-started"
             >
-              Join Pre-Open-Source Beta →
+              Join Pre-Open-Source Beta
             </button>
           </div>
         </div>
 
-        <div class="invariant-code" aria-label="Piton hard engineering safety invariants">
-          <div># Enforced across UI, CLI &amp; MCP</div>
-          <div>review_state        = needs_human_review</div>
-          <div>fabrication_release = false</div>
-          <div>machine_actuation   = false</div>
-          <div>release_state       = unreleased</div>
-          <div style="margin-top: 10px; color: #34d399;">
-            authority = local immutable revisions (SQLite)
+        <div class="arch-stack" aria-label="Piton Studio open three-layer architecture">
+          <div class="arch-layer">
+            <div class="arch-layer-head">
+              <span class="arch-layer-tag orange">01 · Your AI Harnesses</span>
+              <span class="pill">Zero vendor lock-in</span>
+            </div>
+            <p>Claude Code, Codex CLI, OpenCode, Antigravity, Hermes &amp; OpenClaw connect using your own models and subscriptions.</p>
+          </div>
+          <div class="arch-layer">
+            <div class="arch-layer-head">
+              <span class="arch-layer-tag">02 · Open MCP &amp; CLI Protocol</span>
+              <span class="pill">38 typed tools</span>
+            </div>
+            <p>Scriptable JSON-RPC MCP server, companion CLI, portable CAD skills, and strict supplier catalog rules.</p>
+          </div>
+          <div class="arch-layer">
+            <div class="arch-layer-head">
+              <span class="arch-layer-tag emerald">03 · Local CAD &amp; Storage Engine</span>
+              <span class="pill">SQLite + STEP / IFC</span>
+            </div>
+            <p>Exact OpenCASCADE B-rep solids, SE(3) assemblies, LiDAR terrain, and immutable local revision history on your machine.</p>
           </div>
         </div>
       </div>
@@ -328,19 +392,136 @@ import {
 
   <script is:inline>
     (() => {
-      const slideTabs = document.querySelectorAll('[data-slide-target]');
-      const slidePanels = document.querySelectorAll('[data-slide-panel]');
-      slideTabs.forEach((tab) => {
+      const DURATION_MS = 5400;
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const frame = document.getElementById('workbench-frame');
+      const stage = document.getElementById('workbench-stage-panel');
+      const slideTabs = Array.from(document.querySelectorAll('[data-slide-target]'));
+      const slideEls = Array.from(document.querySelectorAll('[data-slide-panel]'));
+      const chromeTitle = document.getElementById('tour-chrome-title');
+      const chromeBadge = document.getElementById('tour-chrome-badge');
+      const hud = document.getElementById('tour-hud');
+      const hudLabel = document.getElementById('tour-hud-label');
+      const capTitle = document.getElementById('tour-caption-title');
+      const capBody = document.getElementById('tour-caption-body');
+      const progressFill = document.getElementById('tour-progress-fill');
+      const playBtn = document.getElementById('tour-play-toggle');
+      const zoomBtn = document.getElementById('tour-zoom-toggle');
+      const prevBtn = document.getElementById('tour-prev-btn');
+      const nextBtn = document.getElementById('tour-next-btn');
+
+      let currentIdx = 0;
+      let isPlaying = !reducedMotion;
+      let isHoverPaused = false;
+      let isZoomEnabled = true;
+      let elapsedMs = 0;
+      let lastTick = performance.now();
+
+      const updateControls = () => {
+        if (playBtn) {
+          playBtn.setAttribute('aria-pressed', String(isPlaying));
+          playBtn.textContent = isPlaying ? '⏸ Pause' : '▶ Auto Tour';
+        }
+        if (zoomBtn) {
+          zoomBtn.setAttribute('aria-pressed', String(isZoomEnabled));
+          zoomBtn.textContent = isZoomEnabled ? 'Focus Zoom' : 'Full Frame';
+        }
+        if (stage) {
+          stage.classList.toggle('is-full-frame', !isZoomEnabled);
+        }
+      };
+
+      const activateSlide = (nextIdx) => {
+        const count = slideEls.length;
+        if (!count) return;
+        currentIdx = ((nextIdx % count) + count) % count;
+        elapsedMs = 0;
+
+        slideTabs.forEach((t, i) => {
+          t.setAttribute('aria-selected', String(i === currentIdx));
+        });
+
+        slideEls.forEach((el, i) => {
+          const active = i === currentIdx;
+          el.classList.toggle('is-active', active);
+          el.classList.remove('is-zoomed');
+          if (active) {
+            // Trigger smooth camera push-in on the next animation frame
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                if (i === currentIdx) el.classList.add('is-zoomed');
+              });
+            });
+          }
+        });
+
+        const activeEl = slideEls[currentIdx];
+        if (activeEl) {
+          if (chromeTitle) chromeTitle.textContent = activeEl.getAttribute('data-chrome-title') || '';
+          if (chromeBadge) chromeBadge.textContent = activeEl.getAttribute('data-chrome-badge') || '';
+          if (hud) {
+            hud.setAttribute('data-corner', activeEl.getAttribute('data-hud-corner') || 'bottom-left');
+            hud.setAttribute('data-region', activeEl.getAttribute('data-focus-region') || 'full');
+          }
+          if (hudLabel) hudLabel.textContent = activeEl.getAttribute('data-focus-label') || '';
+          if (capTitle) capTitle.textContent = `${activeEl.getAttribute('data-caption-title') || ''}:`;
+          if (capBody) capBody.textContent = activeEl.getAttribute('data-caption-body') || '';
+        }
+
+        if (progressFill) progressFill.style.width = '0%';
+      };
+
+      slideTabs.forEach((tab, idx) => {
         tab.addEventListener('click', () => {
-          const target = tab.getAttribute('data-slide-target');
-          slideTabs.forEach((t) =>
-            t.setAttribute('aria-selected', String(t.getAttribute('data-slide-target') === target))
-          );
-          slidePanels.forEach((p) => {
-            p.hidden = p.getAttribute('data-slide-panel') !== target;
-          });
+          activateSlide(idx);
         });
       });
+
+      if (prevBtn) prevBtn.addEventListener('click', () => activateSlide(currentIdx - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => activateSlide(currentIdx + 1));
+
+      if (playBtn) {
+        playBtn.addEventListener('click', () => {
+          isPlaying = !isPlaying;
+          lastTick = performance.now();
+          updateControls();
+        });
+      }
+
+      if (zoomBtn) {
+        zoomBtn.addEventListener('click', () => {
+          isZoomEnabled = !isZoomEnabled;
+          updateControls();
+        });
+      }
+
+      if (frame) {
+        frame.addEventListener('mouseenter', () => {
+          isHoverPaused = true;
+        });
+        frame.addEventListener('mouseleave', () => {
+          isHoverPaused = false;
+          lastTick = performance.now();
+        });
+      }
+
+      const tick = (now) => {
+        const dt = Math.min(now - lastTick, 120);
+        lastTick = now;
+        if (isPlaying && !isHoverPaused && !document.hidden) {
+          elapsedMs += dt;
+          const pct = Math.min(100, (elapsedMs / DURATION_MS) * 100);
+          if (progressFill) progressFill.style.width = `${pct.toFixed(1)}%`;
+          if (elapsedMs >= DURATION_MS) {
+            activateSlide(currentIdx + 1);
+          }
+        }
+        requestAnimationFrame(tick);
+      };
+
+      updateControls();
+      requestAnimationFrame(tick);
 
       const loopTabs = document.querySelectorAll('[data-loop-target]');
       const loopPanels = document.querySelectorAll('[data-loop-panel]');

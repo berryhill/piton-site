@@ -25,7 +25,7 @@ import { MATE_CATEGORIES } from '../data/pitonData';
         <a href="#terrain" class="pill pill-emerald">03 · LiDAR Terrain</a>
         <a href="#foundations" class="pill pill-orange">04 · Foundations, Openings &amp; MEP</a>
         <a href="#deliverables" class="pill pill-cyan">05 · Import &amp; Deliverables</a>
-        <a href="#safety" class="pill pill-amber">06 · Custody &amp; Safety</a>
+        <a href="#extensibility" class="pill pill-emerald">06 · Open Architecture</a>
       </div>
     </div>
   </section>
@@ -227,9 +227,9 @@ import { MATE_CATEGORIES } from '../data/pitonData';
         </div>
         <h2>STEP / OpenBIM IFC import, ISO A3 drawings &amp; slicer-safe 3D print plates.</h2>
         <p>
-          Import supplier geometry cleanly and export standards-compliant review drafts directly
-          from your local workspace via the unified <code>Export ▾</code> menu,{' '}
-          <code>piton-mcp</code>, or <code>piton</code> CLI.
+          Import supplier geometry cleanly and export standards-compliant drawings, STEP, STL, and
+          print plates directly from your local workspace via the unified <code>Export ▾</code>{' '}
+          menu, <code>piton-mcp</code>, or <code>piton</code> CLI.
         </p>
       </div>
 
@@ -270,33 +270,49 @@ import { MATE_CATEGORIES } from '../data/pitonData';
     </div>
   </section>
 
-  <section class="section section-shell section-border" id="safety">
+  <section class="section section-shell section-border" id="extensibility">
     <div class="container">
-      <div class="safety-band">
+      <div class="arch-band">
         <div>
-          <div class="kicker kicker-amber">
+          <div class="kicker kicker-cyan">
             <span class="kicker-dot"></span>
-            <span>06 · Local-First Custody &amp; Safety Invariants</span>
+            <span>06 · Open Architecture, Local Storage &amp; Extensibility</span>
           </div>
-          <h2 style="margin-bottom: 14px;">Built for private, review-first engineering workflows.</h2>
+          <h2 style="margin-bottom: 14px;">Built to integrate with your tools—not replace them.</h2>
           <p style="margin-bottom: 14px;">
-            Piton persists projects privately on your machine in SQLite rather than locking designs
-            in a proprietary cloud. Failed geometry candidates never overwrite accepted revisions,
-            and restore-forward preserves immutable history.
+            Every Part, Assembly, Terrain dataset, and Global Parameter lives locally on your
+            machine in SQLite with immutable revision history and portable JSON/STEP/IFC export—no
+            cloud lock-in and no proprietary file traps.
           </p>
           <p>
-            No engineering approval issuance, CNC/G-code/CAM toolpathing, slicer actuation, or
-            silent fabrication release exists inside Piton Studio.
+            Connect any MCP-capable coding agent or automate engineering checks through the
+            companion CLI while keeping full control over your models, supplier catalogs, and
+            standing project design rules.
           </p>
         </div>
 
-        <div class="invariant-code">
-          <div>authority           = local immutable revisions</div>
-          <div>persistence         = local SQLite custody</div>
-          <div>review_state        = needs_human_review</div>
-          <div>fabrication_release = false</div>
-          <div>machine_actuation   = false</div>
-          <div>release_state       = unreleased</div>
+        <div class="arch-stack">
+          <div class="arch-layer">
+            <div class="arch-layer-head">
+              <span class="arch-layer-tag orange">Pluggable AI Harnesses</span>
+              <span class="pill">6 native adapters</span>
+            </div>
+            <p>Claude Code, Codex CLI, OpenCode, Antigravity, Hermes &amp; OpenClaw via scoped MCP.</p>
+          </div>
+          <div class="arch-layer">
+            <div class="arch-layer-head">
+              <span class="arch-layer-tag">Typed CAD Automation</span>
+              <span class="pill">piton-mcp + CLI</span>
+            </div>
+            <p>Stage previews, inspect real B-rep topology, run acceptance gates, and batch-export drawings.</p>
+          </div>
+          <div class="arch-layer">
+            <div class="arch-layer-head">
+              <span class="arch-layer-tag emerald">Open Interchange</span>
+              <span class="pill">STEP · IFC · SVG · .3mf</span>
+            </div>
+            <p>Round-trip standard CAD and BIM formats alongside portable project custody archives.</p>
+          </div>
         </div>
       </div>
     </div>
