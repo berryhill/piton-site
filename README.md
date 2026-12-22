@@ -27,4 +27,7 @@ npm run verify    # astro check + astro build + node --test suite
 Production deploys to Linode LKE (`https://pitonstudio.com`) via `.github/workflows/deploy.yml`:
 
 - **Container image:** `ghcr.io/berryhill/piton-site-app` (multi-stage Astro static build + `nginx:1.27-alpine` with strict CSP/security headers, `www` → apex 301 redirect, and `/healthz` probes)
+- **Analytics build variables (GitHub Actions repository variables):**
+  - `PUBLIC_CF_ANALYTICS_TOKEN` — Cloudflare Web Analytics site token (renders `static.cloudflareinsights.com/beacon.min.js` on prod builds)
+  - `PUBLIC_GA_MEASUREMENT_ID` — Google Analytics 4 Measurement ID (`G-...`), powering `gtag` pageviews plus click, scroll depth, section visibility, and engaged-time events (`join_beta_click`, `discord_invite_click`, `scroll_depth`, `section_view`, `engaged_time`, `workbench_tour_select`, `agent_loop_select`, `mcp_drawer_toggle`, `mcp_tool_filter`)
 - **Helm chart:** `helm/` (`ingressClassName: nginx`, `cert-manager.io/cluster-issuer: "letsencrypt-http"`, TLS secret `piton-site-tls`)
