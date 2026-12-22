@@ -3,7 +3,7 @@
 ## Product & Positioning Invariants
 - **Single-page flagship (pre-open-source beta):** Keep `/quickstart`, `/templates`, `/capabilities`, and `/ai-mcp` hidden until launch; present the complete story cleanly on `/` with anchor navigation.
 - **Value proposition:** Piton Studio is open-source, local-first parametric CAD that runs on your own machine and works natively with your existing AI agent harnesses (Claude Code, Codex CLI, OpenCode, Antigravity, Hermes, OpenClaw). Do **not** position Piton Studio as "runs in browser" / "browser-local" / "no Python environment".
-- **Pre-Open-Source Beta CTAs:** Both `Get Started` and `GitHub` CTAs must open the Pre-Open-Source Beta modal redirecting visitors to Discord (`https://discord.gg/xJGBRC7xz`).
+- **Pre-Open-Source Beta CTA:** Use a single unified `Join Beta` CTA across the site opening the Pre-Open-Source Beta modal redirecting visitors to Discord (`https://discord.gg/xJGBRC7xz`).
 - **Public-domain LiDAR showcase only:** Use public-domain USGS 3DEP / NAIP terrain imagery (`USGS 3DEP · Red Rocks Foothills, CO`); never reference Azuero or non-owned private terrain datasets.
 - **No internal safety flag banners on public marketing pages:** Do not expose internal repo flags (`review_state`, `fabrication_release`, `machine_actuation`) on public pages or footers; highlight open architecture, local SQLite model ownership, and bring-your-own-harness extensibility instead.
 - **Zero secrets or private host leaks:** Never commit tokens, credentials, Tailscale hostnames, local workstation paths, or private operational details to public pages, configs, or tests.

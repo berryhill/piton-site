@@ -70,17 +70,10 @@ const navItems = [
         <div class="header-actions">
           <button
             type="button"
-            class="btn btn-ghost btn-sm"
-            data-open-beta-modal="github"
-          >
-            GitHub ↗
-          </button>
-          <button
-            type="button"
             class="btn btn-primary btn-sm"
-            data-open-beta-modal="get-started"
+            data-open-beta-modal="join-beta"
           >
-            Get Started
+            Join Beta
           </button>
         </div>
 
@@ -112,16 +105,9 @@ const navItems = [
           <button
             type="button"
             class="btn btn-primary btn-sm"
-            data-open-beta-modal="get-started"
+            data-open-beta-modal="join-beta"
           >
-            Get Started
-          </button>
-          <button
-            type="button"
-            class="btn btn-ghost btn-sm"
-            data-open-beta-modal="github"
-          >
-            GitHub ↗
+            Join Beta
           </button>
         </div>
       </div>
@@ -169,13 +155,8 @@ const navItems = [
             <h4>Beta &amp; Community</h4>
             <ul>
               <li>
-                <a href={SITE_META.discordInvite} data-open-beta-modal="get-started">
-                  Get Started (Beta)
-                </a>
-              </li>
-              <li>
-                <a href={SITE_META.discordInvite} data-open-beta-modal="github">
-                  GitHub (Pre-Open-Source Beta)
+                <a href={SITE_META.discordInvite} data-open-beta-modal="join-beta">
+                  Join Beta
                 </a>
               </li>
               <li>
@@ -265,29 +246,11 @@ const navItems = [
         }
 
         const betaModal = document.getElementById('beta-modal');
-        const betaKicker = document.getElementById('beta-modal-kicker');
-        const betaTitle = document.getElementById('beta-modal-title');
-        const betaDesc = document.getElementById('beta-modal-desc');
         const betaClose = document.getElementById('beta-modal-close');
         const betaDiscordLink = document.getElementById('beta-modal-discord-link');
 
-        const openBetaModal = (source) => {
+        const openBetaModal = () => {
           if (!betaModal) return;
-          if (source === 'github') {
-            if (betaKicker) betaKicker.textContent = 'GitHub · Pre-Open-Source Beta';
-            if (betaTitle) betaTitle.textContent = 'Join Discord for early GitHub & beta access.';
-            if (betaDesc) {
-              betaDesc.textContent =
-                'Piton Studio is in its pre-open-source beta testing phase ahead of opening the public repository. Join our Discord to request beta repository access, test Piton on your own machine with your existing AI harnesses, and help harden the public release.';
-            }
-          } else {
-            if (betaKicker) betaKicker.textContent = 'Pre-Open-Source Beta Program';
-            if (betaTitle) betaTitle.textContent = 'Join the Piton Studio beta on Discord.';
-            if (betaDesc) {
-              betaDesc.textContent =
-                'Piton Studio is gearing up for its public open-source release. Join our Discord server to enter the pre-open-source beta testing program, get early builds for your machine, connect your existing AI coding harnesses, and give direct feedback to the core team.';
-            }
-          }
           if (drawer && drawer.classList.contains('open')) {
             drawer.classList.remove('open');
             if (btn) btn.setAttribute('aria-expanded', 'false');
@@ -303,7 +266,7 @@ const navItems = [
         document.querySelectorAll('[data-open-beta-modal]').forEach((trigger) => {
           trigger.addEventListener('click', (e) => {
             e.preventDefault();
-            openBetaModal(trigger.getAttribute('data-open-beta-modal') || 'get-started');
+            openBetaModal();
           });
         });
 

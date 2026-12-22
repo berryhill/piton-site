@@ -58,8 +58,8 @@ test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, capabil
   assert.match(html, /OpenCASCADE/i);
   assert.match(html, /id="beta-modal"/);
   assert.match(html, /https:\/\/discord\.gg\/xJGBRC7xz/);
-  assert.match(html, /data-open-beta-modal="get-started"/);
-  assert.match(html, /data-open-beta-modal="github"/);
+  assert.match(html, /data-open-beta-modal="join-beta"/);
+  assert.match(html, />Join Beta</);
   assert.match(html, /id="tour-play-toggle"/);
   assert.match(html, /id="tour-zoom-toggle"/);
   assert.match(html, /workbench-ai-mcp\.webp/);
@@ -118,6 +118,10 @@ test('built site omits Azuero references, hidden subpage links, install docs, in
     'fabrication_release',
     'machine_actuation',
     'Zero silent release',
+    'Get Started',
+    'GitHub ↗',
+    'data-open-beta-modal="github"',
+    'data-open-beta-modal="get-started"',
   ];
   const walk = (dir) => {
     const out = [];
