@@ -957,6 +957,11 @@ code:not(pre code) {
   color: var(--text-muted);
 }
 
+.spec-list li strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
 .spec-list li::before {
   content: '›';
   position: absolute;
@@ -1664,6 +1669,19 @@ tbody tr:hover {
 }
 
 /* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 1040px) {
+  .brand-tag {
+    display: none;
+  }
+  .header-inner {
+    gap: 12px;
+  }
+  .nav-link {
+    padding: 6px 9px;
+    font-size: 0.85rem;
+  }
+}
 
 @media (max-width: 980px) {
   .telemetry-grid {

@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE_META } from '../data/pitonData';
+import { MCP_TOOLS, SITE_META } from '../data/pitonData';
 
 export interface Props {
   title: string;
@@ -147,7 +147,7 @@ const navItems = [
               <li><a href="#agent-loop">Live Agent-to-CAD Loop</a></li>
               <li><a href="#harnesses">Claude, Codex &amp; OpenCode</a></li>
               <li><a href="#multimodal">Voice, Phone &amp; Visual UX</a></li>
-              <li><a href="#tools-drawer">38 MCP ↔ CLI Tools</a></li>
+              <li><a href="#tools-drawer">{MCP_TOOLS.length} MCP ↔ CLI Tools</a></li>
             </ul>
           </div>
 

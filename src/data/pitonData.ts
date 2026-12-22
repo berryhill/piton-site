@@ -254,9 +254,9 @@ export const CORE_DOMAINS: readonly DomainOverview[] = [
     title: 'Parametric B-Rep Parts',
     summary: 'Exact OpenCASCADE (OCCT) solid modeling running locally on your machine—zero cloud geometry servers and zero mesh approximations.',
     highlights: [
-      '2D Sketcher with constraints, arcs, splines & polygons',
-      'Extrude, Cut, Revolve, Hole Wizard, Shell, Rib & Mirror',
-      'Selective Edge Fillet/Chamfer, bentBar sweep & exact mass/CoM',
+      '2D Sketcher with constraints, arcs, splines &amp; polygons',
+      'Extrude, Cut, Revolve, Hole Wizard, Shell, Rib &amp; Mirror',
+      'Selective Edge Fillet/Chamfer, <code>bentBar</code> sweep &amp; exact mass/CoM',
     ],
   },
   {
@@ -265,53 +265,119 @@ export const CORE_DOMAINS: readonly DomainOverview[] = [
     title: 'Assemblies & Kinematics',
     summary: 'Closed-loop 3D SE(3) mate solver with sparse Jacobian and chirality pre-check supporting nested rigid & flexible sub-assemblies.',
     highlights: [
-      '14 mate types including Gear, Screw, Hinge, Slot & Limits',
-      'Exact OCCT Interference Detection & BRepExtrema Clearance',
-      'Exploded views, Motion Driver, BOM, Cut List & Strict Catalogs',
+      '14 mate types including Gear, Screw, Hinge, Slot &amp; Limits',
+      'Live kinematic Motion Driver, 3D drag &amp; sequential Exploded Views',
+      'Nested sub-assemblies, component patterns, BOM &amp; Tube Cut Lists',
     ],
   },
   {
-    index: '03 / LIDAR TERRAIN',
+    index: '03 / GLOBAL EQUATIONS',
     accent: 'emerald',
-    title: 'Terrain & Site Engineering',
-    summary: 'GPU-accelerated heightfield viewport with GLSL engineering & realistic PBR shaders, whole-folder GeoTIFF + GeoJSON ingest, and 1:1 Assembly siting.',
+    title: 'Project-Wide Parameters & 100 m Engine',
+    summary: 'Drive mechanical assemblies or full-scale buildings from one shared equation table instead of editing parts one by one.',
     highlights: [
-      'Bare-earth DTM + EPSG:3857/4326 → UTM orthophoto drape & surfaceZones (dirt/gravel/asphalt)',
-      'Slope buildability buckets, GPU contours, real shadows & A→B cross-sections',
-      'Steepest-descent runoff tracing & 4-corner pier siting readouts',
+      'Shared <code>ƒx</code> global equations (<code>min</code>, <code>max</code>, <code>sqrt</code>, <code>sin</code>, <code>cos</code>) in canonical millimeters',
+      'One-click atomic regeneration across every bound Part, connector, and mated Assembly',
+      'True <code>100,000 mm</code> (100 m) architectural &amp; structural scale with instant <code>MMGS</code> / <code>IPS</code> unit switching',
     ],
   },
   {
-    index: '04 / STRUCTURAL, OPENINGS & MEP',
-    accent: 'orange',
-    title: 'Foundations, Openings & MEP',
-    summary: 'Smart builders for reinforced concrete foundations, architectural doors/windows, and full Plumbing, Electrical & Fuel Gas MEP systems.',
-    highlights: [
-      'OCCT bentBar #3/#4/#5 rebar cages, Rebar X-Ray & concrete/anchor takeoffs',
-      'Doors, Windows & Hinges with wall framing, schedules & 2D plan swing arcs',
-      'First-class Plumbing, Electrical & Fuel Gas (IFGC / NFPA 54 / 58) routing',
-    ],
-  },
-  {
-    index: '05 / CAD IMPORT & DELIVERABLES',
-    accent: 'cyan',
-    title: 'STEP / IFC Import, Drawings & Plates',
-    summary: 'Native OCCT STEP & OpenBIM IFC import alongside standards-compliant 2D drawings, STEP AP214, scaled STL, and .3mf print plates.',
-    highlights: [
-      'Native OCCT STEP B-rep, mesh & OpenBIM IFC import with multi-solid splitting',
-      'ISO A3 Third-Angle 4-view & 6-view SVG/PDF + unique-part .zip packs',
-      'Multi-body STEP AP214, scaled STL & bed-packed .3mf Print Plates',
-    ],
-  },
-  {
-    index: '06 / AGENT HARNESSES',
+    index: '04 / VERIFICATION & SECTIONING',
     accent: 'amber',
-    title: 'Native MCP, CLI & Multimodal AI',
-    summary: 'Plug your existing AI coding harnesses—Claude Code, Codex CLI, OpenCode, Antigravity, Hermes, or OpenClaw—straight into your live Piton workspace.',
+    title: 'Multi-Color Sections, Clearance & Acceptance Gates',
+    summary: 'Inspect internal assemblies visually and catch clashes, floating members, or stock violations deterministically before committing.',
     highlights: [
-      '38 typed piton_* MCP tools mirrored by the piton CLI',
-      'Spatial Voice overlay & QR phone capture (video, photo + voiceover)',
-      'Zero-compute inline diagrams, annotated options & durable rules',
+      'Live multi-color 3D stencil Section Slices plus instant zero-rebuild Visibility (<code>hide</code>, <code>isolate</code>, <code>transparent</code>)',
+      'Exact OCCT solid Interference Detection, minimum 3D surface Clearance (<code>BRepExtrema</code>) &amp; MateXpert diagnostics',
+      'Deterministic Acceptance Gate verifying envelopes, zero clashes, zero disconnected members &amp; strict catalog rules',
+    ],
+  },
+  {
+    index: '05 / STRUCTURAL CONCRETE',
+    accent: 'orange',
+    title: 'Reinforced Concrete Foundations & Steel Subframes',
+    summary: 'Generate clash-free reinforced concrete foundations and structural steel subframes with live Rebar X-Ray and material takeoffs.',
+    highlights: [
+      'Spread footings, piers &amp; pedestals, strip/stem walls, monolithic slabs &amp; AISC W-flange steel girders (<code>W6x15</code>–<code>W12x26</code>)',
+      'Parametric <code>#3–#8</code> <code>bentBar</code> rebar mats, L-dowels, 135°/90° stirrups, J/L anchor bolts, drilled base plates &amp; grout pads',
+      'Auto-derives column grids from a house frame or solves variable hillside pier heights on LiDAR terrain with Concrete (<code>m³</code>/<code>yd³</code>) &amp; Rebar schedules',
+    ],
+  },
+  {
+    index: '06 / ARCHITECTURAL FRAMING',
+    accent: 'cyan',
+    title: 'Wall Framing, Modular Structures & Strict Stock Catalogs',
+    summary: 'Frame walls, roofs, and modular structures in real lumber or structural steel constrained to stock sizes you can actually buy.',
+    highlights: [
+      'Zero-clash rough-opening wall framing (<code>2×4</code> / <code>2×6</code> lumber, steel SHS &amp; C-channel): king/jack/cripple studs, double headers, plates &amp; cut sheathing',
+      'Workspace Part Library (<code>stock-1d</code> profiles, <code>stock-2d</code> sheets &amp; reusable static parts) with durable <code>strict_catalog</code> policies across AI turns',
+      'Automated Supplier Cut Lists with 1D First-Fit Decreasing bar counts and 2D kerf-adjusted sheet takeoffs',
+    ],
+  },
+  {
+    index: '07 / ARCHITECTURAL OPENINGS',
+    accent: 'emerald',
+    title: 'Parametric Doors, Windows & Glazing',
+    summary: 'Drop in clash-free architectural doors, windows, and hinges with live swing/slide kinematics, realistic glazing, and clearance keep-outs.',
+    highlights: [
+      '14 builders: single/French/sliding/pocket/barn doors, fixed/casement/awning/hung/slider windows &amp; butt/strap/pivot hinges',
+      'Live <code>0–110°</code>/<code>180°</code> hinge swings and linear slide tracks, LH/RH/LHR/RHR handing, Low-E/tempered/frosted glass &amp; wood/anodized finishes',
+      'Clash-checked Swing Clearance Keep-Out envelopes (excluded from fabrication BOM), opening schedules &amp; 2D plan swing arcs',
+    ],
+  },
+  {
+    index: '08 / CODE-CHECKED MEP',
+    accent: 'amber',
+    title: 'Plumbing (IPC), Electrical (NEC) & Fuel Gas (IFGC)',
+    summary: 'Model coordinated, slope-aware mechanical, electrical, and plumbing systems with built-in code validators and framing penetration specs.',
+    highlights: [
+      '<strong>Plumbing (IPC):</strong> slope-aware Sch 40 PVC DWV, PEX-A/B &amp; Type L copper runs, manifolds, shutoffs, fixtures &amp; IPC §704/706/710/909 checks',
+      '<strong>Electrical (NEC):</strong> 100A–200A load centers, translucent NEC 110.26 working-clearance zones, EMT/PVC/MC conduits, CFS boxes &amp; split-phase load calcs',
+      '<strong>Fuel Gas (IFGC / NFPA 54 &amp; 58):</strong> LP tanks or NG meters, clearance envelopes, 2-stage regulators, Black Iron/CSST/PE-2708 piping &amp; BTU/h sizing',
+    ],
+  },
+  {
+    index: '09 / LIDAR TERRAIN & SITING',
+    accent: 'emerald',
+    title: 'LiDAR Terrain, Drainage & 1:1 Building Siting',
+    summary: 'Ingest real bare-earth GeoTIFF DTMs, orthophotos, and parcel boundaries, then site full building assemblies onto sloped ground at 1:1 scale.',
+    highlights: [
+      'Whole-folder GeoTIFF DTM + <code>EPSG:3857</code>/<code>4326</code> → UTM orthophoto drape &amp; WGS84 GeoJSON parcel polygons',
+      'Slope buildability buckets, GPU contours, real sun shadows, A→B elevation cross-sections &amp; steepest-descent runoff tracing',
+      'Cross-project 1:1 Assembly siting with live 4-corner pier/stilt heights (<code>SW</code>/<code>SE</code>/<code>NE</code>/<code>NW</code>), cross-slope drop &amp; cut/fill volume (<code>m³</code>)',
+    ],
+  },
+  {
+    index: '10 / ARCHITECTURAL VISUALIZATION',
+    accent: 'cyan',
+    title: 'Realistic PBR Display, Site Ground & 3D Grass',
+    summary: 'Switch effortlessly between precision engineering view and client-ready architectural site visuals—without polluting your CAD model.',
+    highlights: [
+      'Zero-rebuild display modes (<code>engineering</code>, <code>shaded</code>, <code>realistic</code> triplanar PBR) across Dark CAD, Daylight &amp; Studio lighting',
+      'Declarative <code>siteGround</code> and synthetic terrain with GPU-instanced 3D grass blades that auto-clear under structural footprints',
+      'Feathered dirt, gravel, tosca &amp; asphalt pads/driveways with 3D pebble scatter—strictly excluded from BOM, STEP &amp; clash checks',
+    ],
+  },
+  {
+    index: '11 / OPENBIM, DRAWINGS & 3D PRINT',
+    accent: 'orange',
+    title: 'STEP / IFC Import, Drawings & .3mf Print Plates',
+    summary: 'Import supplier CAD and OpenBIM IFC models, export 6-view engineering drawings, and pack assemblies for mechanical or architectural scale 3D printing.',
+    highlights: [
+      'Native OCCT STEP B-rep &amp; OpenBIM <code>.ifc</code> (<code>IfcDoor</code>/<code>IfcWindow</code> + mateable datum planes) import with Supplier/SKU/Price BOM provenance',
+      'ISO A3 Third-Angle 4-view &amp; 6-view SVG/PDF drawings with BOM/Cut Lists, unique-part <code>.zip</code> packs &amp; multi-body STEP AP214',
+      'Plan-first <code>.3mf</code> Print Plates &amp; scaled STL kits (<code>1:10</code>, <code>1:20</code>, <code>1:40</code>) with <code>Z = 0</code> auto-orientation, bridge-aware support splitting &amp; 45° diagonal bar packing',
+    ],
+  },
+  {
+    index: '12 / AGENT HARNESSES & CUSTODY',
+    accent: 'amber',
+    title: 'Native MCP, CLI, Multimodal AI & Local Custody',
+    summary: 'Plug your existing AI coding harnesses into a private, local-first workbench where every change previews cleanly into immutable SQLite history.',
+    highlights: [
+      'Works with Claude Code, Codex CLI, OpenCode, Antigravity, Hermes &amp; OpenClaw via typed <code>piton_*</code> MCP tools and the <code>piton</code> CLI',
+      'Spatial Voice overlay on clicked 3D faces/edges, QR phone field capture &amp; zero-compute inline diagrams / annotated options',
+      'Staged previews (<code>propose → inspect → commit</code>), immutable local SQLite WAL history, archive/restore &amp; portable <code>.piton-custody.json</code> backups',
     ],
   },
 ];
@@ -410,7 +476,7 @@ export const HARNESS_ENTRIES: readonly HarnessEntry[] = [
 ];
 
 export interface McpToolRow {
-  category: 'Parts' | 'Assemblies' | 'Verification' | 'Library & Rules' | 'Terrain' | 'Viewport & Exports';
+  category: 'Parts' | 'Assemblies' | 'Architecture & MEP' | 'Verification' | 'Library & Rules' | 'Terrain' | 'Viewport & Exports';
   mcpTool: string;
   cliEquiv: string;
   purpose: string;
@@ -435,7 +501,18 @@ export const MCP_TOOLS: readonly McpToolRow[] = [
   { category: 'Assemblies', mcpTool: 'piton_drive_motion', cliEquiv: 'piton drive <rotate|translate|reset>', purpose: 'Drive live SE(3) kinematics (screw, gear, hinge, limits) without mutating revisions' },
   { category: 'Assemblies', mcpTool: 'piton_set_exploded_view', cliEquiv: 'piton explode <0..1>', purpose: 'Interpolate sequential Exploded View with dashed trail lines' },
   { category: 'Assemblies', mcpTool: 'piton_set_assembly_visibility', cliEquiv: 'piton visibility --action <...>', purpose: 'Non-destructive hide/show/isolate/transparent overrides (e.g., Rebar X-Ray) with zero rebuild' },
+  { category: 'Assemblies', mcpTool: 'piton_manage_assembly_layers', cliEquiv: 'piton layers --action <list|set|upsert|remove|toggle>', purpose: 'Create, assign, solo, hide, or make transparent logical assembly layers across complex models with zero OCCT rebuild' },
   { category: 'Assemblies', mcpTool: 'piton_import_assembly', cliEquiv: 'piton import-assembly', purpose: 'Import a cross-project Assembly + transitive Sub-Assemblies, Parts & Global Parameters' },
+
+  { category: 'Architecture & MEP', mcpTool: 'piton_build_foundation', cliEquiv: 'piton build-foundation <kind>', purpose: 'Generate reinforced concrete footings, piers, strip/stem walls, slabs, rebar cages, J-anchors & W-flange steel girders with schedules' },
+  { category: 'Architecture & MEP', mcpTool: 'piton_build_opening', cliEquiv: 'piton build-opening <kind>', purpose: 'Build parametric doors, windows & hinges (14 builders) with live swing/slide kinematics, glazing, keep-out zones & schedules' },
+  { category: 'Architecture & MEP', mcpTool: 'piton_frame_opening', cliEquiv: 'piton frame-opening --opening-kind <door|window>', purpose: 'Generate zero-clash rough-opening wall framing (lumber 2×4/2×6, steel SHS/C-channel) with king/jack/cripple studs, headers & sheathing' },
+  { category: 'Architecture & MEP', mcpTool: 'piton_build_plumbing', cliEquiv: 'piton build-plumbing <kind>', purpose: 'Generate slope-aware IPC-validated Sch 40 PVC DWV, PEX-A/B & Type L copper assemblies with manifolds, shutoffs, fixtures & penetrations' },
+  { category: 'Architecture & MEP', mcpTool: 'piton_validate_plumbing', cliEquiv: 'piton validate-plumbing <kind>', purpose: 'Run read-only IPC §704/706/710/909 slope, trap-arm, DFU sizing, PEX bend radius & framing penetration checks' },
+  { category: 'Architecture & MEP', mcpTool: 'piton_build_electrical', cliEquiv: 'piton build-electrical <kind>', purpose: 'Generate NEC-validated 100A–200A load centers, NEC 110.26 working-clearance zones, EMT/PVC/MC conduits, CFS boxes & split-phase circuits' },
+  { category: 'Architecture & MEP', mcpTool: 'piton_validate_electrical', cliEquiv: 'piton validate-electrical <kind>', purpose: 'Run read-only NEC conduit fill, 360° bend limit, ampacity, voltage drop, working clearance, bonding & L1/L2 panel load calculations' },
+  { category: 'Architecture & MEP', mcpTool: 'piton_build_gas', cliEquiv: 'piton build-gas <kind>', purpose: 'Generate IFGC / NFPA 54 & 58 Fuel Gas assemblies (LP tank or NG meter, 2-stage regulators, Black Iron/CSST/PE-2708 piping & shutoffs)' },
+  { category: 'Architecture & MEP', mcpTool: 'piton_validate_gas', cliEquiv: 'piton validate-gas <kind>', purpose: 'Run read-only IFGC BTU/h longest-length pipe sizing, NFPA 58 tank clearances, CSST bonding, drip-leg & penetration checks' },
 
   { category: 'Verification', mcpTool: 'piton_check_interference', cliEquiv: 'piton interference', purpose: 'Exact pairwise OpenCASCADE BRepAlgoAPI_Common solid-overlap detection' },
   { category: 'Verification', mcpTool: 'piton_measure_clearance', cliEquiv: 'piton clearance <occA> <occB>', purpose: 'Exact OCCT BRepExtrema minimum 3D surface clearance + witness segment' },
@@ -456,6 +533,7 @@ export const MCP_TOOLS: readonly McpToolRow[] = [
   { category: 'Viewport & Exports', mcpTool: 'piton_capture_viewport', cliEquiv: 'piton screenshot --preset <...>', purpose: 'Capture live 3D renders (isometric, ortho presets, current view, or 6-view orthographic_sheet)' },
   { category: 'Viewport & Exports', mcpTool: 'piton_set_section_view', cliEquiv: 'piton section --enable --plane XZ', purpose: 'Toggle stencil-capped 3D cross-section cutaway (Part or multi-color Assembly)' },
   { category: 'Viewport & Exports', mcpTool: 'piton_set_display_units', cliEquiv: 'piton units <mm|in>', purpose: 'Toggle viewport display between MMGS and IPS while keeping canonical mm source' },
+  { category: 'Viewport & Exports', mcpTool: 'piton_import_cad', cliEquiv: 'piton import-cad <file.{step,stl,3mf,glb,obj,ifc}>', purpose: 'Import native OCCT STEP B-rep, supplier mesh, or OpenBIM IFC models with multi-solid splitting & SKU/Price BOM provenance' },
   { category: 'Viewport & Exports', mcpTool: 'piton_export_step', cliEquiv: 'piton export-step --out model.step', purpose: 'Export exact OpenCASCADE STEP AP214 geometry (Part or multi-body Assembly)' },
   { category: 'Viewport & Exports', mcpTool: 'piton_export_stl', cliEquiv: 'piton export-stl --scale 1:20', purpose: 'Export scaled binary STL or auto-oriented BOM kit ZIP grounded flush on Z=0' },
   { category: 'Viewport & Exports', mcpTool: 'piton_export_print_plates', cliEquiv: 'piton export-print-plates', purpose: 'Plan & export bed-packed .3mf Assembly print plates with 45° bar nesting and per_bed_zip packaging' },
