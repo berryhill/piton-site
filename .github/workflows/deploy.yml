@@ -46,8 +46,14 @@ jobs:
             -t "${IMAGE}:${GITHUB_SHA}" \
             -t "${IMAGE}:latest" \
             .
-          docker push "${IMAGE}:${GITHUB_SHA}"
-          docker push "${IMAGE}:latest"
+          for attempt in 1 2 3; do
+            if docker push "${IMAGE}:${GITHUB_SHA}" && docker push "${IMAGE}:latest"; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            echo "Transient registry push error on attempt ${attempt}, retrying in 5s..."
+            sleep 5
+          done
 
   deploy:
     name: Helm Deploy to LKE

@@ -10,7 +10,7 @@ Single-page flagship website for **Piton Studio** (`https://pitonstudio.com`) �
   - 6-domain Unified Engineering Capabilities + 14 SE(3) Mates & Open Interchange strip
   - Supported AI Harnesses matrix (Claude Code, Codex CLI, OpenCode, Antigravity, Hermes, OpenClaw), Multimodal Spatial Collaboration cards, and collapsible/filterable 38-tool `piton-mcp` ↔ `piton` CLI reference
   - Open-Source · Extensible · Bring Your Own Harness 3-layer architecture section
-  - Pre-Open-Source Beta modal wired to all **Get Started** and **GitHub** CTAs redirecting to Discord (`https://discord.gg/xJGBRC7xz`)
+  - Pre-Open-Source Beta modal wired to the site-wide **Join Beta** CTA redirecting to Discord (`https://discord.gg/xJGBRC7xz`)
 
 ## Local Development & Verification
 
