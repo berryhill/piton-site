@@ -5,7 +5,8 @@ image:
   tag: latest
   pullPolicy: IfNotPresent
 
-imagePullSecrets: []
+imagePullSecrets:
+  - name: ghcr-secret
 
 service:
   name: piton-site
@@ -17,7 +18,9 @@ ingress:
   enabled: true
   className: nginx
   name: piton-site
-  host: piton.studio
+  host: pitonstudio.com
+  additionalHosts:
+    - www.pitonstudio.com
   tlsSecretName: piton-site-tls
   clusterIssuer: letsencrypt-http
 

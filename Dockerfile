@@ -7,7 +7,7 @@ RUN npm ci
 
 COPY . .
 
-ARG SITE_URL=https://piton.studio
+ARG SITE_URL=https://pitonstudio.com
 ENV SITE_URL=$SITE_URL
 
 RUN npm run build

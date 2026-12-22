@@ -12,6 +12,9 @@ spec:
   tls:
     - hosts:
         - {{ .Values.ingress.host }}
+        {{- range .Values.ingress.additionalHosts }}
+        - {{ . }}
+        {{- end }}
       secretName: {{ .Values.ingress.tlsSecretName }}
   rules:
     - host: {{ .Values.ingress.host }}
@@ -24,4 +27,16 @@ spec:
                 name: {{ .Values.service.name }}
                 port:
                   number: {{ .Values.service.port }}
+    {{- range .Values.ingress.additionalHosts }}
+    - host: {{ . }}
+      http:
+        paths:
+          - pathType: Prefix
+            path: "/"
+            backend:
+              service:
+                name: {{ $.Values.service.name }}
+                port:
+                  number: {{ $.Values.service.port }}
+    {{- end }}
 {{- end }}

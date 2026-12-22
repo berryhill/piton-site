@@ -18,7 +18,7 @@ env:
   DOCKER_REGISTRY: ghcr.io
   DOCKER_ORG: berryhill
   DOCKER_IMAGE: piton-site-app
-  SITE_URL: https://piton.studio
+  SITE_URL: https://pitonstudio.com
 
 jobs:
   build-push:

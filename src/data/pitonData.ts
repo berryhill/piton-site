@@ -4,7 +4,7 @@ export const SITE_META = {
   tagline: 'Open-source browser-local parametric CAD, LiDAR terrain, and AI-agent engineering workbench.',
   githubRepo: 'https://github.com/berryhill/piton',
   siteRepo: 'https://github.com/berryhill/piton-site',
-  siteUrl: 'https://piton.studio',
+  siteUrl: 'https://pitonstudio.com',
 };
 
 export interface WorkbenchSlide {
