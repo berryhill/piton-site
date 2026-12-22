@@ -3,8 +3,13 @@ import Layout from '../layouts/Layout.astro';
 import {
   AGENT_SCENARIOS,
   CORE_DOMAINS,
+  HARNESS_ENTRIES,
+  MATE_GROUPS,
+  MCP_TOOLS,
   WORKBENCH_SLIDES,
 } from '../data/pitonData';
+
+const toolCategories = ['All', 'Parts', 'Assemblies', 'Verification', 'Library & Rules', 'Terrain', 'Viewport & Exports'] as const;
 ---
 
 <Layout
@@ -42,7 +47,7 @@ import {
           >
             GitHub ↗
           </button>
-          <a href="/capabilities" class="btn btn-ghost">Explore Capabilities →</a>
+          <a href="#capabilities" class="btn btn-ghost">Explore Capabilities ↓</a>
         </div>
       </div>
 
@@ -148,7 +153,13 @@ import {
               <strong id="tour-caption-title">{WORKBENCH_SLIDES[0].captionTitle}:</strong>{' '}
               <span id="tour-caption-body">{WORKBENCH_SLIDES[0].captionBody}</span>
             </div>
-            <a href="/capabilities" class="btn btn-ghost btn-sm">Explore Capabilities →</a>
+            <button
+              type="button"
+              class="btn btn-ghost btn-sm"
+              data-open-beta-modal="get-started"
+            >
+              Join Beta →
+            </button>
           </div>
         </div>
       </div>
@@ -171,7 +182,7 @@ import {
           <div class="telemetry-lbl">Works with your existing AI harnesses</div>
         </div>
         <div class="telemetry-cell">
-          <div class="telemetry-val">Local SQLite Custody</div>
+          <div class="telemetry-val">Local SQLite Storage</div>
           <div class="telemetry-lbl">100% private models &amp; revisions</div>
         </div>
         <div class="telemetry-cell">
@@ -182,7 +193,7 @@ import {
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="agent-loop">
     <div class="container">
       <div class="section-header">
         <div class="kicker kicker-cyan">
@@ -198,7 +209,7 @@ import {
         </p>
       </div>
 
-      <div class="agent-loop-box" id="agent-loop">
+      <div class="agent-loop-box">
         <div class="loop-tabs" role="tablist" aria-label="Agent workflow examples">
           {AGENT_SCENARIOS.map((sc, idx) => (
             <button
@@ -240,7 +251,7 @@ import {
               </div>
 
               <div style="margin-top: auto;">
-                <a href="/ai-mcp" class="btn btn-sm">See All 6 Supported Harnesses →</a>
+                <a href="#harnesses" class="btn btn-sm">See All 6 Supported Harnesses ↓</a>
               </div>
             </div>
 
@@ -258,7 +269,7 @@ import {
     </div>
   </section>
 
-  <section class="section section-shell section-border">
+  <section class="section section-shell section-border" id="capabilities">
     <div class="container">
       <div class="section-header">
         <div class="kicker">
@@ -269,7 +280,7 @@ import {
         <p>
           Piton unifies mechanical B-rep parts, kinematic multi-level assemblies, reinforced concrete
           foundations, openings &amp; MEP systems, and LiDAR site engineering inside one local
-          workspace with shared global equations and deterministic deliverables.
+          workspace with shared global equations and standards-compliant deliverables.
         </p>
       </div>
 
@@ -284,18 +295,165 @@ import {
                 <li>{item}</li>
               ))}
             </ul>
-            <div style="margin-top: auto; padding-top: 10px;">
-              <a href={domain.href} class="mono" style="font-size: 0.82rem; font-weight: 600;">
-                Explore specs →
-              </a>
-            </div>
           </article>
+        ))}
+      </div>
+
+      <div class="mates-strip" id="mates-formats" aria-label="Shipped SE(3) mate types and interchange formats">
+        {MATE_GROUPS.map((group) => (
+          <div class="mates-group">
+            <h4>{group.label}</h4>
+            <div class="mates-pills">
+              {group.items.map((item) => (
+                <span class="pill">{item}</span>
+              ))}
+            </div>
+          </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section section-border" id="architecture">
+  <section class="section section-border" id="harnesses">
+    <div class="container">
+      <div class="section-header">
+        <div class="kicker kicker-cyan">
+          <span class="kicker-dot"></span>
+          <span>Pluggable Multi-Harness Protocol · piton-mcp &amp; piton CLI</span>
+        </div>
+        <h2>Bring your existing AI coding harnesses directly into 3D CAD.</h2>
+        <p>
+          Piton Studio plugs into the coding agents and subscriptions you already use—advertising
+          each harness’s real MCP, streaming, and session-resume capabilities transparently inside
+          Runtime Settings.
+        </p>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom: 24px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Harness</th>
+              <th>Mode</th>
+              <th>Live MCP CAD</th>
+              <th>Session Resume</th>
+              <th>Models</th>
+              <th>Integration Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {HARNESS_ENTRIES.map((h) => (
+              <tr>
+                <td>
+                  <strong style="color: var(--text);">{h.name}</strong>
+                  <div class="mono" style="font-size: 0.76rem; color: var(--text-dim);">{h.cli}</div>
+                </td>
+                <td>
+                  <span class={`pill ${h.mode === 'mcp-enabled' ? 'pill-emerald' : 'pill-cyan'}`}>
+                    {h.mode}
+                  </span>
+                </td>
+                <td style="color: var(--text);">{h.liveCad}</td>
+                <td>{h.sessionResume}</td>
+                <td>{h.dynamicModels}</td>
+                <td>{h.notes}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-3" id="multimodal">
+        <article class="card">
+          <span class="card-index orange">Voice &amp; Field Capture</span>
+          <h3>Spatial Voice &amp; QR Phone Capture</h3>
+          <ul class="spec-list">
+            <li>Spatial Voice Overlay paired with clicked 3D B-rep faces, edges, and viewport markups</li>
+            <li>QR Phone Capture for field video, photo + voiceover, or library uploads</li>
+            <li>Automatic keyframe extraction and transcription piped straight into project context</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="card-index cyan">Zero-Compute Visual Chat</span>
+          <h3>Inline Diagrams &amp; Annotated Options</h3>
+          <ul class="spec-list">
+            <li>Typed <code>piton-diagram</code> 2D engineering schematics in true millimeter coordinates</li>
+            <li>30 ms annotated viewport snapshots (<code>piton-choices</code>) with a full-width Compare Lightbox</li>
+            <li>Explore geometry trade-offs cleanly before staging or committing any solid edit</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="card-index emerald">Durable Memory &amp; Gates</span>
+          <h3>Persistent Rules &amp; Acceptance Checks</h3>
+          <ul class="spec-list">
+            <li>Standing design rules &amp; strict supplier catalogs persisted in SQLite across every turn</li>
+            <li>Deterministic <code>piton_verify_acceptance</code> gate checking clashes, floating parts &amp; stock limits</li>
+            <li>Agents inspect real OCCT faces &amp; edges—never guessing blind coordinates</li>
+          </ul>
+        </article>
+      </div>
+
+      <details class="tools-drawer" id="tools-drawer">
+        <summary>
+          <span>Inspect all {MCP_TOOLS.length} shipped <code>piton-mcp</code> ↔ <code>piton</code> CLI tools</span>
+          <span class="pill pill-cyan">Click to expand &amp; filter ▾</span>
+        </summary>
+        <div class="tools-drawer-body">
+          <div class="filter-bar">
+            <div class="filter-pills" role="group" aria-label="Filter tools by domain">
+              {toolCategories.map((cat, idx) => (
+                <button
+                  type="button"
+                  class="filter-pill"
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  data-tool-cat={cat}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+            <label class="sr-only" for="tool-search">Search MCP tools</label>
+            <input
+              id="tool-search"
+              type="search"
+              class="search-input"
+              placeholder="Filter by tool name or keyword..."
+            />
+          </div>
+
+          <div class="table-wrap">
+            <table id="mcp-tools-table">
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>MCP Tool (<code>piton-mcp</code>)</th>
+                  <th>CLI Equivalent</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                {MCP_TOOLS.map((row) => (
+                  <tr
+                    data-row-cat={row.category}
+                    data-row-search={`${row.category} ${row.mcpTool} ${row.cliEquiv} ${row.purpose}`.toLowerCase()}
+                  >
+                    <td><span class="pill">{row.category}</span></td>
+                    <td><code>{row.mcpTool}</code></td>
+                    <td class="mono" style="font-size: 0.8rem; color: var(--text-muted);">{row.cliEquiv}</td>
+                    <td>{row.purpose}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section section-shell section-border" id="architecture">
     <div class="container">
       <div class="arch-band">
         <div>
@@ -314,13 +472,19 @@ import {
             <code>.3mf</code> interchange at every step.
           </p>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <a href="/ai-mcp" class="btn btn-sm">Explore MCP &amp; Harnesses →</a>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              data-open-beta-modal="get-started"
+            >
+              Get Started
+            </button>
             <button
               type="button"
               class="btn btn-ghost btn-sm"
-              data-open-beta-modal="get-started"
+              data-open-beta-modal="github"
             >
-              Join Pre-Open-Source Beta
+              GitHub ↗
             </button>
           </div>
         </div>
@@ -352,7 +516,7 @@ import {
     </div>
   </section>
 
-  <section class="section section-shell section-border">
+  <section class="section section-border">
     <div class="container">
       <div class="beta-cta-band">
         <div>
@@ -447,7 +611,6 @@ import {
           el.classList.toggle('is-active', active);
           el.classList.remove('is-zoomed');
           if (active) {
-            // Trigger smooth camera push-in on the next animation frame
             requestAnimationFrame(() => {
               requestAnimationFrame(() => {
                 if (i === currentIdx) el.classList.add('is-zoomed');
@@ -473,14 +636,10 @@ import {
       };
 
       slideTabs.forEach((tab, idx) => {
-        tab.addEventListener('click', () => {
-          activateSlide(idx);
-        });
+        tab.addEventListener('click', () => activateSlide(idx));
       });
-
       if (prevBtn) prevBtn.addEventListener('click', () => activateSlide(currentIdx - 1));
       if (nextBtn) nextBtn.addEventListener('click', () => activateSlide(currentIdx + 1));
-
       if (playBtn) {
         playBtn.addEventListener('click', () => {
           isPlaying = !isPlaying;
@@ -488,18 +647,14 @@ import {
           updateControls();
         });
       }
-
       if (zoomBtn) {
         zoomBtn.addEventListener('click', () => {
           isZoomEnabled = !isZoomEnabled;
           updateControls();
         });
       }
-
       if (frame) {
-        frame.addEventListener('mouseenter', () => {
-          isHoverPaused = true;
-        });
+        frame.addEventListener('mouseenter', () => { isHoverPaused = true; });
         frame.addEventListener('mouseleave', () => {
           isHoverPaused = false;
           lastTick = performance.now();
@@ -536,6 +691,39 @@ import {
           });
         });
       });
+
+      let activeCat = 'All';
+      let query = '';
+      const catBtns = document.querySelectorAll('[data-tool-cat]');
+      const searchInput = document.getElementById('tool-search');
+      const rows = document.querySelectorAll('#mcp-tools-table tbody tr');
+
+      const applyFilter = () => {
+        rows.forEach((row) => {
+          const rCat = row.getAttribute('data-row-cat');
+          const hay = row.getAttribute('data-row-search') || '';
+          const catMatch = activeCat === 'All' || rCat === activeCat;
+          const qMatch = !query || hay.includes(query);
+          row.hidden = !(catMatch && qMatch);
+        });
+      };
+
+      catBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.getAttribute('data-tool-cat') || 'All';
+          catBtns.forEach((b) =>
+            b.setAttribute('aria-pressed', String(b.getAttribute('data-tool-cat') === activeCat))
+          );
+          applyFilter();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          query = (e.target.value || '').trim().toLowerCase();
+          applyFilter();
+        });
+      }
     })();
   </script>
 </Layout>
