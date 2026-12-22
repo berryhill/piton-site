@@ -16,13 +16,29 @@ const expectedImages = [
   'images/drawing-iso-a3.webp',
 ];
 
-test('single-page flagship build outputs index.html, sitemap, robots.txt, favicon, _headers, and hides subpages', () => {
+test('flagship build outputs index.html, terms/index.html, sitemap, robots.txt, favicon, _headers, and hides pre-launch subpages', () => {
   const indexFull = path.join(distDir, 'index.html');
   assert.ok(fs.existsSync(indexFull), 'Missing built index.html');
   const html = fs.readFileSync(indexFull, 'utf8');
   assert.match(html, /<title>[^<]+<\/title>/, 'index.html missing <title>');
   assert.match(html, /<meta name="description" content="[^"]+"/, 'index.html missing description');
   assert.match(html, /<link rel="canonical" href="https:\/\/pitonstudio\.com\/"/, 'index.html missing canonical');
+  assert.match(html, /href="\/terms"[^>]*>Terms of Service<\/a>/, 'index.html missing Terms of Service link');
+
+  const termsFull = path.join(distDir, 'terms/index.html');
+  assert.ok(fs.existsSync(termsFull), 'Missing built terms/index.html');
+  const termsHtml = fs.readFileSync(termsFull, 'utf8');
+  assert.match(termsHtml, /<title>Terms of Service · Piton Studio<\/title>/);
+  assert.match(termsHtml, /<link rel="canonical" href="https:\/\/pitonstudio\.com\/terms"/);
+  assert.match(termsHtml, /Pineapple Workshop LLC/);
+  assert.match(termsHtml, /State of Colorado, United States/);
+  assert.match(termsHtml, /matt@berryhill\.dev/);
+  assert.match(termsHtml, /1\. ELIGIBILITY/);
+  assert.match(termsHtml, /7\. CRITICAL ENGINEERING, FABRICATION &amp; SAFETY DISCLAIMER/);
+  assert.match(termsHtml, /19\. CHANGES TO THESE TERMS &amp; CONTACT/);
+  for (const placeholder of ['[ENTITY_NAME]', '[JURISDICTION]', '[CONTACT_EMAIL]']) {
+    assert.ok(!termsHtml.includes(placeholder), `Unreplaced placeholder "${placeholder}" in terms/index.html`);
+  }
 
   for (const hidden of ['quickstart/index.html', 'templates/index.html', 'capabilities/index.html', 'ai-mcp/index.html']) {
     assert.ok(!fs.existsSync(path.join(distDir, hidden)), `${hidden} must remain hidden`);
@@ -30,6 +46,7 @@ test('single-page flagship build outputs index.html, sitemap, robots.txt, favico
 
   const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
   assert.match(sitemap, /https:\/\/pitonstudio\.com\//);
+  assert.match(sitemap, /https:\/\/pitonstudio\.com\/terms/);
   for (const hiddenRoute of ['/quickstart', '/templates', '/capabilities', '/ai-mcp']) {
     assert.ok(!sitemap.includes(hiddenRoute), `sitemap must not include ${hiddenRoute}`);
   }
@@ -209,16 +226,19 @@ test('built site omits Azuero references, hidden subpage links, install docs, in
 });
 
 test('all internal links and image src paths resolve cleanly', () => {
-  const html = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
-  for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
-    const target = m[1];
-    if (target.startsWith('/_astro/') || target === '/favicon.svg' || target === '/sitemap.xml' || target === '/') {
-      continue;
+  const allowedStaticRoutes = new Set(['/', '/terms', '/favicon.svg', '/sitemap.xml']);
+  for (const page of ['index.html', 'terms/index.html']) {
+    const html = fs.readFileSync(path.join(distDir, page), 'utf8');
+    for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
+      const target = m[1];
+      if (target.startsWith('/_astro/') || allowedStaticRoutes.has(target)) {
+        continue;
+      }
+      assert.fail(`Unexpected internal link "${target}" found in ${page}`);
     }
-    assert.fail(`Unexpected non-root internal link "${target}" found in single-page index.html`);
-  }
-  for (const m of html.matchAll(/src="(\/images\/[^"]+)"/g)) {
-    const imgPath = path.join(distDir, m[1].replace(/^\//, ''));
-    assert.ok(fs.existsSync(imgPath), `Broken image src "${m[1]}" found in index.html`);
+    for (const m of html.matchAll(/src="(\/images\/[^"]+)"/g)) {
+      const imgPath = path.join(distDir, m[1].replace(/^\//, ''));
+      assert.ok(fs.existsSync(imgPath), `Broken image src "${m[1]}" found in ${page}`);
+    }
   }
 });

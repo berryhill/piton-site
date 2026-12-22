@@ -6,10 +6,18 @@ export interface Props {
   title: string;
   description: string;
   ogImage?: string;
+  canonicalPath?: string;
 }
 
-const { title, description, ogImage = '/images/workbench-modular-frame.webp' } = Astro.props;
-const canonicalUrl = new URL('/', Astro.site ?? SITE_META.siteUrl).toString();
+const {
+  title,
+  description,
+  ogImage = '/images/workbench-modular-frame.webp',
+  canonicalPath = '/',
+} = Astro.props;
+const isHome = canonicalPath === '/';
+const anchorPrefix = isHome ? '' : '/';
+const canonicalUrl = new URL(canonicalPath, Astro.site ?? SITE_META.siteUrl).toString();
 const ogImageUrl = new URL(ogImage, Astro.site ?? SITE_META.siteUrl).toString();
 
 const gaMeasurementId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID || '').trim();
@@ -25,11 +33,11 @@ gtag('config', ${JSON.stringify(gaMeasurementId)}, { send_page_view: true, anony
   : '';
 
 const navItems = [
-  { href: '#top', label: 'Overview' },
-  { href: '#capabilities', label: 'Capabilities' },
-  { href: '#agent-loop', label: 'Agent Loop' },
-  { href: '#harnesses', label: 'AI Harnesses' },
-  { href: '#architecture', label: 'Architecture' },
+  { href: isHome ? '#top' : '/', label: 'Overview' },
+  { href: `${anchorPrefix}#capabilities`, label: 'Capabilities' },
+  { href: `${anchorPrefix}#agent-loop`, label: 'Agent Loop' },
+  { href: `${anchorPrefix}#harnesses`, label: 'AI Harnesses' },
+  { href: `${anchorPrefix}#architecture`, label: 'Architecture' },
 ];
 ---
 
@@ -85,7 +93,7 @@ const navItems = [
   <body id="top">
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#top" class="brand-link" aria-label="Piton Studio Home" data-nav-surface="header">
+        <a href={isHome ? '#top' : '/'} class="brand-link" aria-label="Piton Studio Home" data-nav-surface="header">
           <span class="brand-mark" aria-hidden="true">P</span>
           <span>PITON STUDIO</span>
           <span class="brand-tag">Open Source</span>
@@ -155,7 +163,7 @@ const navItems = [
       <div class="container">
         <div class="footer-grid">
           <div class="footer-col">
-            <a href="#top" class="brand-link" style="margin-bottom: 12px;" data-nav-surface="footer">
+            <a href={isHome ? '#top' : '/'} class="brand-link" style="margin-bottom: 12px;" data-nav-surface="footer">
               <span class="brand-mark" aria-hidden="true">P</span>
               <span>PITON STUDIO</span>
             </a>
@@ -168,25 +176,25 @@ const navItems = [
           <div class="footer-col">
             <h4>Product</h4>
             <ul>
-              <li><a href="#workbench-showcase" data-nav-surface="footer">Workbench Tour</a></li>
-              <li><a href="#capabilities" data-nav-surface="footer">Engineering Capabilities</a></li>
-              <li><a href="#mates-formats" data-nav-surface="footer">14 SE(3) Mates &amp; Formats</a></li>
-              <li><a href="#architecture" data-nav-surface="footer">Open Architecture</a></li>
+              <li><a href={`${anchorPrefix}#workbench-showcase`} data-nav-surface="footer">Workbench Tour</a></li>
+              <li><a href={`${anchorPrefix}#capabilities`} data-nav-surface="footer">Engineering Capabilities</a></li>
+              <li><a href={`${anchorPrefix}#mates-formats`} data-nav-surface="footer">14 SE(3) Mates &amp; Formats</a></li>
+              <li><a href={`${anchorPrefix}#architecture`} data-nav-surface="footer">Open Architecture</a></li>
             </ul>
           </div>
 
           <div class="footer-col">
             <h4>AI &amp; Automation</h4>
             <ul>
-              <li><a href="#agent-loop" data-nav-surface="footer">Live Agent-to-CAD Loop</a></li>
-              <li><a href="#harnesses" data-nav-surface="footer">Claude, Codex &amp; OpenCode</a></li>
-              <li><a href="#multimodal" data-nav-surface="footer">Voice, Phone &amp; Visual UX</a></li>
-              <li><a href="#tools-drawer" data-nav-surface="footer">{MCP_TOOLS.length} MCP ↔ CLI Tools</a></li>
+              <li><a href={`${anchorPrefix}#agent-loop`} data-nav-surface="footer">Live Agent-to-CAD Loop</a></li>
+              <li><a href={`${anchorPrefix}#harnesses`} data-nav-surface="footer">Claude, Codex &amp; OpenCode</a></li>
+              <li><a href={`${anchorPrefix}#multimodal`} data-nav-surface="footer">Voice, Phone &amp; Visual UX</a></li>
+              <li><a href={`${anchorPrefix}#tools-drawer`} data-nav-surface="footer">{MCP_TOOLS.length} MCP ↔ CLI Tools</a></li>
             </ul>
           </div>
 
           <div class="footer-col">
-            <h4>Beta &amp; Community</h4>
+            <h4>Beta &amp; Legal</h4>
             <ul>
               <li>
                 <a href={SITE_META.discordInvite} data-open-beta-modal="join-beta" data-cta-location="footer">
@@ -203,12 +211,20 @@ const navItems = [
                   Join Piton Discord ↗
                 </a>
               </li>
+              <li>
+                <a href="/terms" data-nav-surface="footer" aria-current={canonicalPath === '/terms' ? 'page' : undefined}>
+                  Terms of Service
+                </a>
+              </li>
             </ul>
           </div>
         </div>
 
         <div class="footer-bottom">
-          <span>Piton Studio · Open-Source Local-First CAD &amp; AI Workbench · Sample LiDAR via USGS 3DEP &amp; NAIP (Public Domain)</span>
+          <span>
+            Piton Studio · Open-Source Local-First CAD &amp; AI Workbench · Sample LiDAR via USGS 3DEP &amp; NAIP (Public Domain) ·{' '}
+            <a href="/terms" data-nav-surface="footer_bottom">Terms of Service</a>
+          </span>
           <span class="pill pill-cyan">
             Open-Source · Runs on Your Machine · Native MCP &amp; CLI
           </span>
@@ -263,6 +279,8 @@ const navItems = [
           </div>
           <div class="beta-modal-note">
             Invite link: <code>discord.gg/xJGBRC7xz</code> · Early beta testers receive repository access &amp; local builds first.
+            By joining the beta or using Piton Studio, you agree to our{' '}
+            <a href="/terms" data-nav-surface="beta_modal">Terms of Service</a>.
           </div>
         </div>
       </div>
