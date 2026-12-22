@@ -3,41 +3,45 @@ import Layout from '../layouts/Layout.astro';
 import {
   AGENT_SCENARIOS,
   CORE_DOMAINS,
-  SITE_META,
   WORKBENCH_SLIDES,
 } from '../data/pitonData';
 ---
 
 <Layout
-  title="Piton Studio — Open-Source Browser-Local CAD & AI Engineering Workbench"
-  description="Parametric OpenCASCADE B-rep CAD, SE(3) assemblies, WebGL2 LiDAR terrain, reinforced concrete foundations, and native MCP agent workflows—running 100% locally in your browser."
+  title="Piton Studio — Open-Source Local-First CAD & AI Engineering Workbench"
+  description="Open-source parametric OpenCASCADE CAD, SE(3) assemblies, LiDAR terrain, and concrete/MEP workflows running locally on your machine—built to work natively with your existing AI agent harnesses."
 >
   <section class="hero">
     <div class="container">
       <div class="hero-top">
         <div class="kicker">
           <span class="kicker-dot"></span>
-          <span>Open-Source · Browser-Local · OpenCASCADE WASM + MCP</span>
+          <span>Open-Source · Local on Your Machine · Native MCP + AI Harnesses</span>
         </div>
         <h1>
           Parametric 3D CAD built for <span class="hero-accent">humans and AI agents.</span>
         </h1>
         <p class="hero-lead">
-          Piton Studio runs an exact OpenCASCADE B-rep kernel, closed-loop SE(3) assembly solver,
-          and WebGL2 LiDAR terrain engine directly in your browser—persisted privately in SQLite
-          OPFS and drivable live from Claude Code, Codex CLI, OpenCode, Antigravity, and Hermes via
-          MCP.
+          Piton Studio is an open-source engineering workbench that runs locally on your own
+          machine—combining an exact OpenCASCADE B-rep kernel, closed-loop SE(3) assembly solver,
+          and LiDAR terrain engine that plugs straight into your existing AI coding harnesses
+          (Claude Code, Codex CLI, OpenCode, Antigravity, Hermes, and OpenClaw).
         </p>
         <div class="hero-actions">
-          <a href="/quickstart" class="btn btn-primary">Run Locally in 2 Minutes</a>
-          <a
-            href={SITE_META.githubRepo}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn"
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-open-beta-modal="get-started"
           >
-            View Source on GitHub ↗
-          </a>
+            Get Started
+          </button>
+          <button
+            type="button"
+            class="btn"
+            data-open-beta-modal="github"
+          >
+            GitHub ↗
+          </button>
           <a href="/templates" class="btn btn-ghost">Explore 5 Starter Templates →</a>
         </div>
       </div>
@@ -104,8 +108,8 @@ import {
     <div class="container">
       <div class="telemetry-grid">
         <div class="telemetry-cell">
-          <div class="telemetry-val">OpenCASCADE WASM</div>
-          <div class="telemetry-lbl">Exact B-rep solids in Web Worker</div>
+          <div class="telemetry-val">OpenCASCADE B-Rep</div>
+          <div class="telemetry-lbl">Exact parametric solids on your machine</div>
         </div>
         <div class="telemetry-cell">
           <div class="telemetry-val">14 SE(3) Mates</div>
@@ -113,11 +117,11 @@ import {
         </div>
         <div class="telemetry-cell">
           <div class="telemetry-val">38 MCP / CLI Tools</div>
-          <div class="telemetry-lbl">Live agent control over loopback relay</div>
+          <div class="telemetry-lbl">Works with your existing AI harnesses</div>
         </div>
         <div class="telemetry-cell">
-          <div class="telemetry-val">SQLite WASM OPFS</div>
-          <div class="telemetry-lbl">100% browser-local project custody</div>
+          <div class="telemetry-val">Local SQLite Custody</div>
+          <div class="telemetry-lbl">100% private models &amp; revisions</div>
         </div>
         <div class="telemetry-cell">
           <div class="telemetry-val">100 m Engine</div>
@@ -136,10 +140,10 @@ import {
         </div>
         <h2>AI agents model real B-rep geometry—never raw OpenSCAD guesses.</h2>
         <p>
-          Instead of emitting fragile code snippets you have to paste elsewhere, your coding agent
-          connects directly to a live Piton browser tab via <code>piton-mcp</code> or the{' '}
+          Instead of emitting fragile code snippets you have to paste elsewhere, your existing
+          coding agent drives your live Piton Studio workspace via <code>piton-mcp</code> or the{' '}
           <code>piton</code> CLI. Every change stages a verified preview, inspects real OCCT faces
-          and clashes, captures screenshots, and commits an immutable revision only when ready.
+          and clashes, captures 3D views, and commits an immutable revision only when ready.
         </p>
       </div>
 
@@ -210,11 +214,11 @@ import {
           <span class="kicker-dot"></span>
           <span>Unified Engineering Surface</span>
         </div>
-        <h2>One browser workbench from parametric brackets to hillside siting.</h2>
+        <h2>One local workbench from parametric brackets to hillside siting.</h2>
         <p>
           Piton unifies mechanical B-rep parts, kinematic multi-level assemblies, reinforced concrete
-          foundations, and WebGL2 LiDAR site engineering inside one local workspace with shared
-          global equations and deterministic deliverables.
+          foundations, openings &amp; MEP systems, and LiDAR site engineering inside one local
+          workspace with shared global equations and deterministic deliverables.
         </p>
       </div>
 
@@ -249,30 +253,35 @@ import {
             <span>Deterministic Authority &amp; Engineering Safety</span>
           </div>
           <h2 style="margin-bottom: 14px;">
-            Browser-owned revisions. Explicit human review. Zero silent release.
+            Local-owned revisions. Explicit human review. Zero silent release.
           </h2>
           <p style="margin-bottom: 18px;">
             Piton treats CAD geometry with strict custody boundaries. Every Part, Assembly, and
-            Terrain document is stored as immutable <code>browser-typescript/v1</code> source in
-            your browser’s SQLite WASM OPFS—exportable at any moment as portable{' '}
-            <code>.piton-custody.json</code>. Agents stage previews and run deterministic checks,
-            but no preview, commit, STEP export, or drawing ever authorizes fabrication or machine
-            actuation.
+            Terrain document is persisted locally as immutable source in SQLite—exportable at any
+            moment as portable <code>.piton-custody.json</code>. Agents stage previews and run
+            deterministic checks, but no preview, commit, STEP export, or drawing ever authorizes
+            fabrication or machine actuation.
           </p>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
             <a href="/capabilities#safety" class="btn btn-sm">Read Safety Architecture</a>
-            <a href="/quickstart" class="btn btn-ghost btn-sm">Launch Locally →</a>
+            <button
+              type="button"
+              class="btn btn-ghost btn-sm"
+              data-open-beta-modal="get-started"
+            >
+              Join Pre-Open-Source Beta →
+            </button>
           </div>
         </div>
 
         <div class="invariant-code" aria-label="Piton hard engineering safety invariants">
-          <div># Enforced across browser UI, CLI &amp; MCP</div>
+          <div># Enforced across UI, CLI &amp; MCP</div>
           <div>review_state        = needs_human_review</div>
           <div>fabrication_release = false</div>
           <div>machine_actuation   = false</div>
           <div>release_state       = unreleased</div>
           <div style="margin-top: 10px; color: #34d399;">
-            authority = browser-typescript/v1 (SQLite OPFS)
+            authority = local immutable revisions (SQLite)
           </div>
         </div>
       </div>
@@ -281,35 +290,37 @@ import {
 
   <section class="section section-shell section-border">
     <div class="container">
-      <div class="grid-2" style="align-items: center; gap: 32px;">
+      <div class="beta-cta-band">
         <div>
           <div class="kicker kicker-emerald">
             <span class="kicker-dot"></span>
-            <span>Fresh-Clone Quickstart</span>
+            <span>Pre-Open-Source Beta Testing Program</span>
           </div>
-          <h2 style="margin-bottom: 14px;">No cloud account. No Python environment.</h2>
-          <p style="margin-bottom: 22px;">
-            Clone the open-source repository and run <code>pnpm start</code>. Vite serves the
-            required cross-origin isolation headers for SQLite OPFS, boots OpenCASCADE WASM in a
-            Web Worker, and unlocks all five built-in Starter Templates immediately.
+          <h2 style="margin-bottom: 12px;">
+            Open-source CAD on your machine, driven by the AI harnesses you already use.
+          </h2>
+          <p>
+            Zero cloud lock-in, full ownership of your models, and native MCP/CLI integration with
+            Claude Code, Codex CLI, OpenCode, Antigravity, Hermes, and OpenClaw. Join our Discord to
+            get early beta access ahead of the public open-source launch.
           </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <a href="/quickstart" class="btn btn-primary">Full Quickstart Guide</a>
-            <a href="/ai-mcp" class="btn">Connect Your AI Harness</a>
-          </div>
         </div>
 
-        <div class="code-card">
-          <div class="code-header">
-            <span>Terminal · Node 22.22.3 + pnpm 11.1.3 + Chromium</span>
-            <button type="button" class="copy-btn" data-copy-target="home-quickstart-cmd">
-              Copy
-            </button>
-          </div>
-          <pre><code id="home-quickstart-cmd">{`git clone https://github.com/berryhill/piton.git
-cd piton
-pnpm start
-# Open http://127.0.0.1:5173/projects`}</code></pre>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-open-beta-modal="get-started"
+          >
+            Get Started
+          </button>
+          <button
+            type="button"
+            class="btn"
+            data-open-beta-modal="github"
+          >
+            GitHub ↗
+          </button>
         </div>
       </div>
     </div>

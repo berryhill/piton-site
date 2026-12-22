@@ -10,7 +10,6 @@ const expectedHtmlFiles = [
   'capabilities/index.html',
   'ai-mcp/index.html',
   'templates/index.html',
-  'quickstart/index.html',
 ];
 
 const expectedImages = [
@@ -23,7 +22,7 @@ const expectedImages = [
   'images/drawing-iso-a3.webp',
 ];
 
-test('all expected static HTML pages, sitemap, robots.txt, favicon, and Cloudflare _headers exist', () => {
+test('all expected static HTML pages, sitemap, robots.txt, favicon, and Cloudflare _headers exist (no /quickstart)', () => {
   for (const rel of expectedHtmlFiles) {
     const full = path.join(distDir, rel);
     assert.ok(fs.existsSync(full), `Missing built page: ${rel}`);
@@ -33,11 +32,13 @@ test('all expected static HTML pages, sitemap, robots.txt, favicon, and Cloudfla
     assert.match(html, /<link rel="canonical" href="https:\/\/pitonstudio\.com/, `${rel} missing canonical`);
   }
 
+  assert.ok(!fs.existsSync(path.join(distDir, 'quickstart/index.html')), '/quickstart page must remain removed during pre-open-source beta');
+
   const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
   assert.match(sitemap, /\/capabilities/);
   assert.match(sitemap, /\/ai-mcp/);
   assert.match(sitemap, /\/templates/);
-  assert.match(sitemap, /\/quickstart/);
+  assert.ok(!sitemap.includes('/quickstart'), 'sitemap must not include /quickstart');
 
   const headers = fs.readFileSync(path.join(distDir, '_headers'), 'utf8');
   assert.match(headers, /Content-Security-Policy:/);
@@ -56,11 +57,18 @@ test('all real captured Piton workbench WebP images exist in dist/ and are non-e
   }
 });
 
-test('built pages accurately preserve Piton capabilities, harnesses, templates, and safety invariants', () => {
+test('every page ships the Pre-Open-Source Beta Discord modal and accurate Piton Studio content', () => {
+  for (const rel of expectedHtmlFiles) {
+    const html = fs.readFileSync(path.join(distDir, rel), 'utf8');
+    assert.match(html, /id="beta-modal"/, `${rel} missing pre-open-source beta modal`);
+    assert.match(html, /https:\/\/discord\.gg\/xJGBRC7xz/, `${rel} missing Discord invite URL`);
+    assert.match(html, /data-open-beta-modal="get-started"/, `${rel} missing Get Started modal trigger`);
+    assert.match(html, /data-open-beta-modal="github"/, `${rel} missing GitHub modal trigger`);
+  }
+
   const home = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
   assert.match(home, /Piton Studio/);
   assert.match(home, /OpenCASCADE/i);
-  assert.match(home, /SQLite WASM OPFS/i);
   assert.match(home, /needs_human_review/);
   assert.match(home, /fabrication_release/);
   assert.match(home, /machine_actuation/);
@@ -86,8 +94,9 @@ test('built pages accurately preserve Piton capabilities, harnesses, templates, 
   }
 });
 
-test('built site contains zero private hostnames, workstation paths, or credentials', () => {
+test('built HTML omits installation instructions, browser-only positioning, and private host/secret leaks', () => {
   const forbidden = [
+    // Private host / secret safety
     'silas-workstation',
     'taild7c550.ts.net',
     '/home/javi',
@@ -96,6 +105,22 @@ test('built site contains zero private hostnames, workstation paths, or credenti
     'static_creds',
     'ghp_',
     'sk-ant-',
+    // Retired install instructions & browser-only positioning
+    'Run Locally',
+    'No Python environment',
+    'Runs in Browser',
+    'runs directly in your browser',
+    'in your browser',
+    'browser-local',
+    'Browser-Local',
+    'browser tab',
+    'browser kernel',
+    'git clone',
+    'pnpm start',
+    'pnpm build:chat',
+    'PITON_CHAT_STATE',
+    'mcpServers',
+    '/quickstart',
   ];
   const walk = (dir) => {
     const out = [];
@@ -109,7 +134,7 @@ test('built site contains zero private hostnames, workstation paths, or credenti
   for (const file of walk(distDir)) {
     const content = fs.readFileSync(file, 'utf8');
     for (const token of forbidden) {
-      assert.ok(!content.includes(token), `Forbidden private token "${token}" found in ${file}`);
+      assert.ok(!content.includes(token), `Forbidden string "${token}" found in ${file}`);
     }
   }
 });
@@ -120,7 +145,6 @@ test('all internal href links and image src paths resolve to built assets or val
     '/capabilities',
     '/ai-mcp',
     '/templates',
-    '/quickstart',
   ]);
   for (const rel of expectedHtmlFiles) {
     const html = fs.readFileSync(path.join(distDir, rel), 'utf8');

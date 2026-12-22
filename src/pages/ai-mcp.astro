@@ -7,7 +7,7 @@ const categories = ['All', 'Parts', 'Assemblies', 'Verification', 'Library & Rul
 
 <Layout
   title="AI Harnesses, MCP & CLI — Piton Studio"
-  description="Drive a live Piton Studio OpenCASCADE + WebGL2 CAD workbench from Claude Code, Codex CLI, OpenCode, Antigravity, Hermes, or OpenClaw via piton-mcp and the piton CLI."
+  description="Drive a live Piton Studio OpenCASCADE CAD workspace from your existing AI coding harnesses—Claude Code, Codex CLI, OpenCode, Antigravity, Hermes, or OpenClaw—via piton-mcp and the piton CLI."
 >
   <section class="page-hero">
     <div class="container">
@@ -15,16 +15,15 @@ const categories = ['All', 'Parts', 'Assemblies', 'Verification', 'Library & Rul
         <span class="kicker-dot"></span>
         <span>Agent-Native CAD Protocol · piton-mcp &amp; piton CLI</span>
       </div>
-      <h1>Bring your own AI coding harness directly into 3D CAD.</h1>
+      <h1>Bring your existing AI coding harnesses directly into 3D CAD.</h1>
       <p>
-        Piton Studio exposes a typed JSON-RPC 2.0 stdio MCP server (<code>piton-mcp</code>) and
-        shell CLI (<code>piton</code>) bridged to your live browser tab over a loopback SSE relay.
-        Host credentials never enter the browser, and browser-local immutable revisions remain the
-        sole writable authority.
+        Piton Studio exposes a typed JSON-RPC 2.0 MCP server (<code>piton-mcp</code>) and shell CLI
+        (<code>piton</code>) wired straight to your live local workspace. Keep your own subscriptions,
+        models, and agent workflows while immutable local revisions remain the sole writable CAD
+        authority.
       </p>
       <div class="anchor-nav">
         <a href="#harnesses" class="pill pill-orange">Supported Harnesses (6)</a>
-        <a href="#configs" class="pill pill-cyan">Copy-Paste Setup</a>
         <a href="#multimodal" class="pill pill-emerald">Voice, Phone &amp; Visual UX</a>
         <a href="#tools" class="pill pill-amber">All {MCP_TOOLS.length} MCP ↔ CLI Tools</a>
       </div>
@@ -40,10 +39,10 @@ const categories = ['All', 'Parts', 'Assemblies', 'Verification', 'Library & Rul
         </div>
         <h2>Honest capability parity across every supported harness.</h2>
         <p>
-          Each server-owned harness adapter advertises its real capabilities truthfully inside
-          Piton’s <strong>Runtime Settings</strong> drawer—including explicit disclosure when a
-          harness runs in <code>conversation-only</code> mode (such as Direct OpenAI-compatible API
-          or restricted in-app Hermes ACP).
+          Each harness adapter advertises its real capabilities truthfully inside Piton’s{' '}
+          <strong>Runtime Settings</strong> drawer—including explicit disclosure when a runtime runs
+          in <code>conversation-only</code> mode (such as Direct OpenAI-compatible API or restricted
+          in-app Hermes ACP).
         </p>
       </div>
 
@@ -94,88 +93,7 @@ const categories = ['All', 'Parts', 'Assemblies', 'Verification', 'Library & Rul
     </div>
   </section>
 
-  <section class="section section-shell section-border" id="configs">
-    <div class="container">
-      <div class="section-header">
-        <div class="kicker kicker-cyan">
-          <span class="kicker-dot"></span>
-          <span>Zero-Secret Loopback Relay Configuration</span>
-        </div>
-        <h2>Wire up <code>piton-mcp</code> and the portable CAD skill in 30 seconds.</h2>
-        <p>
-          Point <code>PITON_CHAT_STATE</code> at your Piton runtime state directory so{' '}
-          <code>piton-mcp</code> reads the rotating <code>0o600</code> relay token on demand—never
-          hardcode bearer tokens in config files.
-        </p>
-      </div>
-
-      <div class="agent-loop-box">
-        <div class="loop-tabs" role="tablist" aria-label="Harness configuration tabs">
-          {HARNESS_ENTRIES.map((h, idx) => (
-            <button
-              type="button"
-              role="tab"
-              class="loop-tab"
-              id={`harness-tab-${h.id}`}
-              aria-selected={idx === 0 ? 'true' : 'false'}
-              aria-controls={`harness-panel-${h.id}`}
-              data-harness-target={h.id}
-            >
-              {h.name}
-            </button>
-          ))}
-        </div>
-
-        {HARNESS_ENTRIES.map((h, idx) => (
-          <div
-            id={`harness-panel-${h.id}`}
-            role="tabpanel"
-            aria-labelledby={`harness-tab-${h.id}`}
-            data-harness-panel={h.id}
-            hidden={idx !== 0}
-            style="padding: 24px;"
-          >
-            <div class="grid-2" style="gap: 20px;">
-              <div>
-                <h3 style="margin-bottom: 8px;">1. Install Portable Piton CAD Skill</h3>
-                <p style="font-size: 0.9rem; margin-bottom: 14px;">
-                  Symlinking <code>skills/piton</code> gives your agent the complete OpenCASCADE
-                  feature schemas, SE(3) assembly recipes, and safety guardrails with zero drift.
-                </p>
-                <div class="code-card">
-                  <div class="code-header">
-                    <span>Shell</span>
-                    <button type="button" class="copy-btn" data-copy-target={`skill-cmd-${h.id}`}>
-                      Copy
-                    </button>
-                  </div>
-                  <pre><code id={`skill-cmd-${h.id}`}>{h.installCmd}</code></pre>
-                </div>
-              </div>
-
-              <div>
-                <h3 style="margin-bottom: 8px;">2. Register <code>piton-mcp</code> Server</h3>
-                <p style="font-size: 0.9rem; margin-bottom: 14px;">
-                  {h.notes}
-                </p>
-                <div class="code-card">
-                  <div class="code-header">
-                    <span>{h.configTitle}</span>
-                    <button type="button" class="copy-btn" data-copy-target={`mcp-cfg-${h.id}`}>
-                      Copy
-                    </button>
-                  </div>
-                  <pre><code id={`mcp-cfg-${h.id}`}>{h.configSnippet}</code></pre>
-                </div>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-border" id="multimodal">
+  <section class="section section-shell section-border" id="multimodal">
     <div class="container">
       <div class="section-header">
         <div class="kicker kicker-emerald">
@@ -195,8 +113,8 @@ const categories = ['All', 'Parts', 'Assemblies', 'Verification', 'Library & Rul
           <h3>Spatial Voice &amp; QR Phone Capture</h3>
           <ul class="spec-list">
             <li>Spatial Voice Overlay paired with clicked 3D B-rep faces, edges, and viewport markups</li>
-            <li>Tailscale QR Phone Capture for field video, photo + voiceover, or library uploads</li>
-            <li>Automatic ffmpeg keyframe extraction and audio transcription piped into project context</li>
+            <li>QR Phone Capture for field video, photo + voiceover, or library uploads</li>
+            <li>Automatic keyframe extraction and audio transcription piped into project context</li>
           </ul>
         </article>
 
@@ -214,7 +132,7 @@ const categories = ['All', 'Parts', 'Assemblies', 'Verification', 'Library & Rul
           <span class="card-index emerald">Durable Memory &amp; Gates</span>
           <h3>Persistent Rules &amp; Acceptance Checks</h3>
           <ul class="spec-list">
-            <li>Standing design rules &amp; strict supplier catalogs persisted in SQLite and injected into <code>frozenContext</code> on every turn</li>
+            <li>Standing design rules &amp; strict supplier catalogs persisted in SQLite and injected into agent context on every turn</li>
             <li>6-stage Big-Spec workflow from spec audit to <code>piton_verify_acceptance</code> pass/fail verification</li>
             <li>Never invents face/edge IDs—agents inspect real OCCT topology before proposing secondary features</li>
           </ul>
@@ -223,7 +141,7 @@ const categories = ['All', 'Parts', 'Assemblies', 'Verification', 'Library & Rul
     </div>
   </section>
 
-  <section class="section section-shell section-border" id="tools">
+  <section class="section section-border" id="tools">
     <div class="container">
       <div class="section-header">
         <div class="kicker kicker-amber">
@@ -233,7 +151,7 @@ const categories = ['All', 'Parts', 'Assemblies', 'Verification', 'Library & Rul
         <h2>MCP ↔ CLI Reference</h2>
         <p>
           Every live CAD, Assembly, Terrain, Library, and Export operation available through{' '}
-          <code>piton-mcp</code> and the companion <code>piton</code> command-line tool.
+          <code>piton-mcp</code> and the companion <code>piton</code> command-line interface.
         </p>
       </div>
 
@@ -287,22 +205,35 @@ const categories = ['All', 'Parts', 'Assemblies', 'Verification', 'Library & Rul
     </div>
   </section>
 
+  <section class="section section-shell section-border">
+    <div class="container">
+      <div class="beta-cta-band">
+        <div>
+          <div class="kicker">
+            <span class="kicker-dot"></span>
+            <span>Pre-Open-Source Beta Access</span>
+          </div>
+          <h2 style="margin-bottom: 10px;">Want to wire your AI harness into Piton Studio?</h2>
+          <p>
+            Join our Discord to enter the pre-open-source beta testing program, access early builds
+            and the portable Piton CAD skillset, and test your favorite coding harness live on real
+            3D geometry.
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button type="button" class="btn btn-primary" data-open-beta-modal="get-started">
+            Get Started
+          </button>
+          <button type="button" class="btn" data-open-beta-modal="github">
+            GitHub ↗
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <script is:inline>
     (() => {
-      const hTabs = document.querySelectorAll('[data-harness-target]');
-      const hPanels = document.querySelectorAll('[data-harness-panel]');
-      hTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const target = tab.getAttribute('data-harness-target');
-          hTabs.forEach((t) =>
-            t.setAttribute('aria-selected', String(t.getAttribute('data-harness-target') === target))
-          );
-          hPanels.forEach((p) => {
-            p.hidden = p.getAttribute('data-harness-panel') !== target;
-          });
-        });
-      });
-
       let activeCat = 'All';
       let query = '';
       const catBtns = document.querySelectorAll('[data-tool-cat]');

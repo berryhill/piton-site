@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { SITE_META, STARTER_TEMPLATES_DATA } from '../data/pitonData';
+import { STARTER_TEMPLATES_DATA } from '../data/pitonData';
 ---
 
 <Layout
@@ -11,13 +11,13 @@ import { SITE_META, STARTER_TEMPLATES_DATA } from '../data/pitonData';
     <div class="container">
       <div class="kicker">
         <span class="kicker-dot"></span>
-        <span>Real Captures from the Live Browser Workbench</span>
+        <span>Real Captures from the Live Piton Studio Workbench</span>
       </div>
       <h1>Five built-in Starter Templates. One click from zero to 3D.</h1>
       <p>
-        Every screenshot below was rendered directly by Piton Studio’s OpenCASCADE WASM kernel and
-        WebGL2 viewport—no external Blender renders, no mocked marketing graphics. Launch any
-        template in one click from the Projects Hub (<code>/projects</code>).
+        Every screenshot below was rendered directly by Piton Studio’s OpenCASCADE kernel and 3D
+        viewport—no external Blender renders, no mocked marketing graphics. Launch any template in
+        one click directly inside Piton Studio.
       </p>
       <div class="anchor-nav">
         {STARTER_TEMPLATES_DATA.map((tpl) => (
@@ -66,15 +66,20 @@ import { SITE_META, STARTER_TEMPLATES_DATA } from '../data/pitonData';
               ))}
             </ul>
             <div style="padding-top: 6px; display: flex; flex-wrap: wrap; gap: 10px;">
-              <a href="/quickstart" class="btn btn-sm">Launch Locally</a>
-              <a
-                href={`${SITE_META.githubRepo}/blob/main/src/starterTemplates.ts`}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-ghost btn-sm"
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                data-open-beta-modal="get-started"
               >
-                Inspect Template Source ↗
-              </a>
+                Get Started
+              </button>
+              <button
+                type="button"
+                class="btn btn-ghost btn-sm"
+                data-open-beta-modal="github"
+              >
+                GitHub ↗
+              </button>
             </div>
           </div>
         </article>
@@ -106,9 +111,9 @@ import { SITE_META, STARTER_TEMPLATES_DATA } from '../data/pitonData';
           </div>
           <h2>2D Orthographic Engineering Drawings</h2>
           <p>
-            Generated directly in-browser from the active Part or Assembly via adaptive OCCT HLR or
-            fast mesh-HLR—complete with overall dimensions, untruncated BOM &amp; Tube Cut Lists,
-            and review-only title blocks.
+            Generated directly from the active Part or Assembly via adaptive OCCT HLR or fast
+            mesh-HLR—complete with overall dimensions, untruncated BOM &amp; Tube Cut Lists, and
+            review-only title blocks.
           </p>
           <ul class="spec-list">
             <li>Switch between 4-view standard sheets and 6-view untruncated sheets (Front, Top, Right, Back, Left, Iso)</li>
