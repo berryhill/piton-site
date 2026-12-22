@@ -30,7 +30,7 @@ test('all expected static HTML pages, sitemap, robots.txt, favicon, and Cloudfla
     const html = fs.readFileSync(full, 'utf8');
     assert.match(html, /<title>[^<]+<\/title>/, `${rel} missing <title>`);
     assert.match(html, /<meta name="description" content="[^"]+"/, `${rel} missing description`);
-    assert.match(html, /<link rel="canonical" href="https?:\/\/[^"]+"/, `${rel} missing canonical`);
+    assert.match(html, /<link rel="canonical" href="https:\/\/pitonstudio\.com/, `${rel} missing canonical`);
   }
 
   const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');

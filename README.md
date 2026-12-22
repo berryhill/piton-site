@@ -24,7 +24,7 @@ npm run verify    # astro check + astro build + node --test suite
 
 ## Kubernetes / Helm Deployment
 
-Supports Linode LKE deployment (`https://piton.studio`) via `.github/workflows/deploy.yml`:
+Supports Linode LKE deployment (`https://pitonstudio.com`) via `.github/workflows/deploy.yml`:
 
 - **Container image:** `ghcr.io/berryhill/piton-site-app` (multi-stage Astro static build + `nginx:1.27-alpine` with strict CSP/security headers and `/healthz` probes)
 - **Helm chart:** `helm/` (`ingressClassName: nginx`, `cert-manager.io/cluster-issuer: "letsencrypt-http"`, TLS secret `piton-site-tls`)
@@ -42,4 +42,4 @@ This repo also supports zero-config static Cloudflare Pages deployment (`public/
 - **Framework preset:** `Astro`
 - **Build command:** `npm run build`
 - **Build output directory:** `dist`
-- **Environment variable (optional):** `SITE_URL=https://piton.studio`
+- **Environment variable (optional):** `SITE_URL=https://pitonstudio.com`

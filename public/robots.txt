@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://piton.studio/sitemap.xml
+Sitemap: https://pitonstudio.com/sitemap.xml
