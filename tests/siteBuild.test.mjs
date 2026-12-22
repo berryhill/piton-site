@@ -166,6 +166,9 @@ test('built site omits Azuero references, hidden subpage links, install docs, in
     'GitHub ↗',
     'data-open-beta-modal="github"',
     'data-open-beta-modal="get-started"',
+    'Session Resume',
+    'Integration Notes',
+    'Warm --resume',
   ];
   const walk = (dir) => {
     const out = [];
