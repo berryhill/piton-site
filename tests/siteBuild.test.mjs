@@ -67,6 +67,10 @@ test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, 12 capa
   assert.match(html, /USGS 3DEP/i);
   assert.match(html, /Red Rocks Foothills/i);
   assert.match(html, /Keep your existing AI tools/i);
+  assert.ok(
+    html.indexOf('id="capabilities"') < html.indexOf('id="agent-loop"'),
+    '#capabilities section must appear before #agent-loop'
+  );
 
   const expectedCards = [
     '01 / B-REP KERNEL',
