@@ -36,6 +36,8 @@ test('single-page flagship build outputs index.html, sitemap, robots.txt, favico
 
   const headers = fs.readFileSync(path.join(distDir, '_headers'), 'utf8');
   assert.match(headers, /Content-Security-Policy:/);
+  assert.match(headers, /static\.cloudflareinsights\.com/);
+  assert.match(headers, /www\.googletagmanager\.com/);
   assert.match(headers, /X-Frame-Options: DENY/);
 
   assert.ok(fs.existsSync(path.join(distDir, 'robots.txt')));
@@ -71,6 +73,21 @@ test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, 12 capa
     html.indexOf('id="capabilities"') < html.indexOf('id="agent-loop"'),
     '#capabilities section must appear before #agent-loop'
   );
+  for (const ev of [
+    'join_beta_click',
+    'discord_invite_click',
+    'beta_modal_dismiss',
+    'workbench_tour_select',
+    'workbench_tour_toggle',
+    'agent_loop_select',
+    'mcp_drawer_toggle',
+    'mcp_tool_filter',
+    'scroll_depth',
+    'section_view',
+    'engaged_time',
+  ]) {
+    assert.ok(html.includes(ev), `Missing analytics event instrumentation "${ev}"`);
+  }
 
   const expectedCards = [
     '01 / B-REP KERNEL',

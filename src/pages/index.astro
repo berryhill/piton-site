@@ -16,7 +16,7 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
   title="Piton Studio — Open-Source Local-First CAD & AI Engineering Workbench"
   description="Open-source parametric OpenCASCADE CAD, SE(3) assemblies, LiDAR terrain, and concrete/MEP workflows running locally on your machine—built to work natively with your existing AI agent harnesses."
 >
-  <section class="hero">
+  <section class="hero" data-track-section="hero">
     <div class="container">
       <div class="hero-top">
         <div class="kicker">
@@ -37,10 +37,11 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
             type="button"
             class="btn btn-primary"
             data-open-beta-modal="join-beta"
+            data-cta-location="hero"
           >
             Join Beta
           </button>
-          <a href="#capabilities" class="btn btn-ghost">Explore Capabilities ↓</a>
+          <a href="#capabilities" class="btn btn-ghost" data-nav-surface="hero">Explore Capabilities ↓</a>
         </div>
       </div>
 
@@ -150,6 +151,7 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
               type="button"
               class="btn btn-ghost btn-sm"
               data-open-beta-modal="join-beta"
+              data-cta-location="workbench_caption"
             >
               Join Beta →
             </button>
@@ -186,7 +188,7 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
     </div>
   </section>
 
-  <section class="section" id="capabilities">
+  <section class="section" id="capabilities" data-track-section="capabilities">
     <div class="container">
       <div class="section-header">
         <div class="kicker">
@@ -231,7 +233,7 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
     </div>
   </section>
 
-  <section class="section section-shell section-border" id="agent-loop">
+  <section class="section section-shell section-border" id="agent-loop" data-track-section="agent_loop">
     <div class="container">
       <div class="section-header">
         <div class="kicker kicker-cyan">
@@ -289,7 +291,7 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
               </div>
 
               <div style="margin-top: auto;">
-                <a href="#harnesses" class="btn btn-sm">See All 6 Supported Harnesses ↓</a>
+                <a href="#harnesses" class="btn btn-sm" data-nav-surface="agent_loop">See All 6 Supported Harnesses ↓</a>
               </div>
             </div>
 
@@ -307,7 +309,7 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
     </div>
   </section>
 
-  <section class="section section-border" id="harnesses">
+  <section class="section section-border" id="harnesses" data-track-section="harnesses">
     <div class="container">
       <div class="section-header">
         <div class="kicker kicker-cyan">
@@ -416,7 +418,7 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
     </div>
   </section>
 
-  <section class="section section-shell section-border" id="architecture">
+  <section class="section section-shell section-border" id="architecture" data-track-section="architecture">
     <div class="container">
       <div class="arch-band">
         <div>
@@ -439,6 +441,7 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
               type="button"
               class="btn btn-primary btn-sm"
               data-open-beta-modal="join-beta"
+              data-cta-location="architecture"
             >
               Join Beta
             </button>
@@ -472,7 +475,7 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
     </div>
   </section>
 
-  <section class="section section-border">
+  <section class="section section-border" data-track-section="closing_cta">
     <div class="container">
       <div class="beta-cta-band">
         <div>
@@ -495,6 +498,7 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
             type="button"
             class="btn btn-primary"
             data-open-beta-modal="join-beta"
+            data-cta-location="closing_cta"
           >
             Join Beta
           </button>
@@ -584,22 +588,43 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
         if (progressFill) progressFill.style.width = '0%';
       };
 
+      const emit = (name, params) => {
+        if (typeof window.pitonTrack === 'function') window.pitonTrack(name, params);
+      };
+
       slideTabs.forEach((tab, idx) => {
-        tab.addEventListener('click', () => activateSlide(idx));
+        tab.addEventListener('click', () => {
+          activateSlide(idx);
+          emit('workbench_tour_select', { slide_id: tab.getAttribute('data-slide-target') || String(idx), trigger: 'tab' });
+        });
       });
-      if (prevBtn) prevBtn.addEventListener('click', () => activateSlide(currentIdx - 1));
-      if (nextBtn) nextBtn.addEventListener('click', () => activateSlide(currentIdx + 1));
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          activateSlide(currentIdx - 1);
+          const id = slideEls[currentIdx]?.getAttribute('data-slide-panel') || String(currentIdx);
+          emit('workbench_tour_select', { slide_id: id, trigger: 'prev' });
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          activateSlide(currentIdx + 1);
+          const id = slideEls[currentIdx]?.getAttribute('data-slide-panel') || String(currentIdx);
+          emit('workbench_tour_select', { slide_id: id, trigger: 'next' });
+        });
+      }
       if (playBtn) {
         playBtn.addEventListener('click', () => {
           isPlaying = !isPlaying;
           lastTick = performance.now();
           updateControls();
+          emit('workbench_tour_toggle', { control: isPlaying ? 'play' : 'pause' });
         });
       }
       if (zoomBtn) {
         zoomBtn.addEventListener('click', () => {
           isZoomEnabled = !isZoomEnabled;
           updateControls();
+          emit('workbench_tour_toggle', { control: isZoomEnabled ? 'focus_zoom' : 'full_frame' });
         });
       }
       if (frame) {
@@ -638,23 +663,36 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
           loopPanels.forEach((p) => {
             p.hidden = p.getAttribute('data-loop-panel') !== target;
           });
+          emit('agent_loop_select', { scenario_id: target || '' });
         });
       });
 
+      const toolsDrawer = document.getElementById('tools-drawer');
+      if (toolsDrawer) {
+        toolsDrawer.addEventListener('toggle', () => {
+          emit('mcp_drawer_toggle', { state: toolsDrawer.open ? 'open' : 'close' });
+        });
+      }
+
       let activeCat = 'All';
       let query = '';
+      let searchDebounce = 0;
       const catBtns = document.querySelectorAll('[data-tool-cat]');
       const searchInput = document.getElementById('tool-search');
       const rows = document.querySelectorAll('#mcp-tools-table tbody tr');
 
       const applyFilter = () => {
+        let visibleCount = 0;
         rows.forEach((row) => {
           const rCat = row.getAttribute('data-row-cat');
           const hay = row.getAttribute('data-row-search') || '';
           const catMatch = activeCat === 'All' || rCat === activeCat;
           const qMatch = !query || hay.includes(query);
-          row.hidden = !(catMatch && qMatch);
+          const visible = catMatch && qMatch;
+          row.hidden = !visible;
+          if (visible) visibleCount += 1;
         });
+        return visibleCount;
       };
 
       catBtns.forEach((btn) => {
@@ -663,14 +701,21 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
           catBtns.forEach((b) =>
             b.setAttribute('aria-pressed', String(b.getAttribute('data-tool-cat') === activeCat))
           );
-          applyFilter();
+          const visibleCount = applyFilter();
+          emit('mcp_tool_filter', { category: activeCat, result_count: visibleCount });
         });
       });
 
       if (searchInput) {
         searchInput.addEventListener('input', (e) => {
           query = (e.target.value || '').trim().toLowerCase();
-          applyFilter();
+          const visibleCount = applyFilter();
+          window.clearTimeout(searchDebounce);
+          if (query) {
+            searchDebounce = window.setTimeout(() => {
+              emit('mcp_tool_search', { query_length: query.length, result_count: visibleCount });
+            }, 600);
+          }
         });
       }
     })();

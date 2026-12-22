@@ -12,6 +12,18 @@ const { title, description, ogImage = '/images/workbench-modular-frame.webp' } =
 const canonicalUrl = new URL('/', Astro.site ?? SITE_META.siteUrl).toString();
 const ogImageUrl = new URL(ogImage, Astro.site ?? SITE_META.siteUrl).toString();
 
+const gaMeasurementId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID || '').trim();
+const cfAnalyticsToken = (import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN || '').trim();
+const enableProdAnalytics = import.meta.env.PROD;
+
+const gaInitScript = gaMeasurementId
+  ? `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.gtag = gtag;
+gtag('js', new Date());
+gtag('config', ${JSON.stringify(gaMeasurementId)}, { send_page_view: true, anonymize_ip: true });`
+  : '';
+
 const navItems = [
   { href: '#top', label: 'Overview' },
   { href: '#capabilities', label: 'Capabilities' },
@@ -49,11 +61,31 @@ const navItems = [
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
+
+    {enableProdAnalytics && gaMeasurementId && (
+      <>
+        <script
+          is:inline
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`}
+        />
+        <script is:inline set:html={gaInitScript} />
+      </>
+    )}
+
+    {enableProdAnalytics && cfAnalyticsToken && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+      />
+    )}
   </head>
   <body id="top">
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#top" class="brand-link" aria-label="Piton Studio Home">
+        <a href="#top" class="brand-link" aria-label="Piton Studio Home" data-nav-surface="header">
           <span class="brand-mark" aria-hidden="true">P</span>
           <span>PITON STUDIO</span>
           <span class="brand-tag">Open Source</span>
@@ -61,7 +93,7 @@ const navItems = [
 
         <nav class="site-nav" aria-label="Primary navigation">
           {navItems.map((item) => (
-            <a href={item.href} class="nav-link">
+            <a href={item.href} class="nav-link" data-nav-surface="header">
               {item.label}
             </a>
           ))}
@@ -72,6 +104,7 @@ const navItems = [
             type="button"
             class="btn btn-primary btn-sm"
             data-open-beta-modal="join-beta"
+            data-cta-location="header"
           >
             Join Beta
           </button>
@@ -96,7 +129,7 @@ const navItems = [
       <div class="mobile-drawer" id="mobile-drawer">
         <nav class="mobile-drawer-links" aria-label="Mobile navigation">
           {navItems.map((item) => (
-            <a href={item.href} class="nav-link" data-close-mobile-nav>
+            <a href={item.href} class="nav-link" data-close-mobile-nav data-nav-surface="mobile_drawer">
               {item.label}
             </a>
           ))}
@@ -106,6 +139,7 @@ const navItems = [
             type="button"
             class="btn btn-primary btn-sm"
             data-open-beta-modal="join-beta"
+            data-cta-location="mobile_drawer"
           >
             Join Beta
           </button>
@@ -121,7 +155,7 @@ const navItems = [
       <div class="container">
         <div class="footer-grid">
           <div class="footer-col">
-            <a href="#top" class="brand-link" style="margin-bottom: 12px;">
+            <a href="#top" class="brand-link" style="margin-bottom: 12px;" data-nav-surface="footer">
               <span class="brand-mark" aria-hidden="true">P</span>
               <span>PITON STUDIO</span>
             </a>
@@ -134,20 +168,20 @@ const navItems = [
           <div class="footer-col">
             <h4>Product</h4>
             <ul>
-              <li><a href="#workbench-showcase">Workbench Tour</a></li>
-              <li><a href="#capabilities">Engineering Capabilities</a></li>
-              <li><a href="#mates-formats">14 SE(3) Mates &amp; Formats</a></li>
-              <li><a href="#architecture">Open Architecture</a></li>
+              <li><a href="#workbench-showcase" data-nav-surface="footer">Workbench Tour</a></li>
+              <li><a href="#capabilities" data-nav-surface="footer">Engineering Capabilities</a></li>
+              <li><a href="#mates-formats" data-nav-surface="footer">14 SE(3) Mates &amp; Formats</a></li>
+              <li><a href="#architecture" data-nav-surface="footer">Open Architecture</a></li>
             </ul>
           </div>
 
           <div class="footer-col">
             <h4>AI &amp; Automation</h4>
             <ul>
-              <li><a href="#agent-loop">Live Agent-to-CAD Loop</a></li>
-              <li><a href="#harnesses">Claude, Codex &amp; OpenCode</a></li>
-              <li><a href="#multimodal">Voice, Phone &amp; Visual UX</a></li>
-              <li><a href="#tools-drawer">{MCP_TOOLS.length} MCP ↔ CLI Tools</a></li>
+              <li><a href="#agent-loop" data-nav-surface="footer">Live Agent-to-CAD Loop</a></li>
+              <li><a href="#harnesses" data-nav-surface="footer">Claude, Codex &amp; OpenCode</a></li>
+              <li><a href="#multimodal" data-nav-surface="footer">Voice, Phone &amp; Visual UX</a></li>
+              <li><a href="#tools-drawer" data-nav-surface="footer">{MCP_TOOLS.length} MCP ↔ CLI Tools</a></li>
             </ul>
           </div>
 
@@ -155,12 +189,17 @@ const navItems = [
             <h4>Beta &amp; Community</h4>
             <ul>
               <li>
-                <a href={SITE_META.discordInvite} data-open-beta-modal="join-beta">
+                <a href={SITE_META.discordInvite} data-open-beta-modal="join-beta" data-cta-location="footer">
                   Join Beta
                 </a>
               </li>
               <li>
-                <a href={SITE_META.discordInvite} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={SITE_META.discordInvite}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-discord="footer"
+                >
                   Join Piton Discord ↗
                 </a>
               </li>
@@ -214,6 +253,7 @@ const navItems = [
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-primary"
+              data-track-discord="beta_modal"
             >
               Join Piton Discord ↗
             </a>
@@ -230,12 +270,28 @@ const navItems = [
 
     <script is:inline>
       (() => {
+        // Unified lightweight telemetry helper -> GA4 gtag + test-inspectable ring buffer
+        window.__pitonEvents = window.__pitonEvents || [];
+        const track = (eventName, params = {}) => {
+          try {
+            window.__pitonEvents.push({ event: eventName, params, ts: Date.now() });
+            if (window.__pitonEvents.length > 100) window.__pitonEvents.shift();
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', eventName, params);
+            }
+          } catch {
+            // Never disrupt UX if analytics is blocked
+          }
+        };
+        window.pitonTrack = track;
+
         const btn = document.getElementById('mobile-menu-toggle');
         const drawer = document.getElementById('mobile-drawer');
         if (btn && drawer) {
           btn.addEventListener('click', () => {
             const open = drawer.classList.toggle('open');
             btn.setAttribute('aria-expanded', String(open));
+            track('mobile_menu_toggle', { state: open ? 'open' : 'close' });
           });
           document.querySelectorAll('[data-close-mobile-nav]').forEach((link) => {
             link.addEventListener('click', () => {
@@ -245,12 +301,26 @@ const navItems = [
           });
         }
 
+        // Section / anchor navigation clicks
+        document.querySelectorAll('a[data-nav-surface]').forEach((link) => {
+          link.addEventListener('click', () => {
+            track('section_nav_click', {
+              target: link.getAttribute('href') || '',
+              nav_surface: link.getAttribute('data-nav-surface') || 'unknown',
+            });
+          });
+        });
+
+        // Pre-Open-Source Beta modal triggers & dismiss tracking
         const betaModal = document.getElementById('beta-modal');
         const betaClose = document.getElementById('beta-modal-close');
         const betaDiscordLink = document.getElementById('beta-modal-discord-link');
+        let lastBetaLocation = 'unknown';
 
-        const openBetaModal = () => {
+        const openBetaModal = (location) => {
           if (!betaModal) return;
+          lastBetaLocation = location || 'unknown';
+          track('join_beta_click', { cta_location: lastBetaLocation });
           if (drawer && drawer.classList.contains('open')) {
             drawer.classList.remove('open');
             if (btn) btn.setAttribute('aria-expanded', 'false');
@@ -259,29 +329,106 @@ const navItems = [
           if (betaDiscordLink) betaDiscordLink.focus();
         };
 
-        const closeBetaModal = () => {
-          if (betaModal) betaModal.classList.remove('open');
+        const closeBetaModal = (method) => {
+          if (betaModal && betaModal.classList.contains('open')) {
+            betaModal.classList.remove('open');
+            track('beta_modal_dismiss', { method: method || 'unknown', cta_location: lastBetaLocation });
+          }
         };
 
         document.querySelectorAll('[data-open-beta-modal]').forEach((trigger) => {
           trigger.addEventListener('click', (e) => {
             e.preventDefault();
-            openBetaModal();
+            openBetaModal(trigger.getAttribute('data-cta-location') || 'unknown');
           });
         });
 
-        if (betaClose) betaClose.addEventListener('click', closeBetaModal);
+        document.querySelectorAll('[data-track-discord]').forEach((link) => {
+          link.addEventListener('click', () => {
+            track('discord_invite_click', {
+              cta_location: link.getAttribute('data-track-discord') || 'unknown',
+              opener_location: lastBetaLocation,
+            });
+          });
+        });
+
+        if (betaClose) betaClose.addEventListener('click', () => closeBetaModal('close_button'));
         document.querySelectorAll('[data-close-beta-modal]').forEach((el) => {
-          el.addEventListener('click', closeBetaModal);
+          el.addEventListener('click', () => closeBetaModal('later_button'));
         });
         if (betaModal) {
           betaModal.addEventListener('click', (e) => {
-            if (e.target === betaModal) closeBetaModal();
+            if (e.target === betaModal) closeBetaModal('backdrop');
           });
         }
         window.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') closeBetaModal();
+          if (e.key === 'Escape') closeBetaModal('escape');
         });
+
+        // Scroll depth milestones (once per milestone per pageview)
+        const scrollMilestones = [25, 50, 75, 90, 100];
+        const firedScroll = new Set();
+        let scrollRaf = 0;
+        const evaluateScroll = () => {
+          scrollRaf = 0;
+          const doc = document.documentElement;
+          const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+          const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / doc.scrollHeight) * 100));
+          const progressPct = window.scrollY <= 0 ? 0 : Math.min(100, Math.round((window.scrollY / maxScroll) * 100));
+          const effective = Math.max(pct, progressPct);
+          for (const m of scrollMilestones) {
+            if (effective >= m && !firedScroll.has(m)) {
+              firedScroll.add(m);
+              track('scroll_depth', { percent_scrolled: m });
+            }
+          }
+        };
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!scrollRaf) scrollRaf = requestAnimationFrame(evaluateScroll);
+          },
+          { passive: true }
+        );
+
+        // Section visibility tracking (once per section per pageview)
+        if ('IntersectionObserver' in window) {
+          const seenSections = new Set();
+          const observer = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (entry.isIntersecting) {
+                  const id = entry.target.getAttribute('data-track-section');
+                  if (id && !seenSections.has(id)) {
+                    seenSections.add(id);
+                    track('section_view', { section_id: id });
+                    observer.unobserve(entry.target);
+                  }
+                }
+              }
+            },
+            { threshold: 0.25 }
+          );
+          document.querySelectorAll('[data-track-section]').forEach((el) => observer.observe(el));
+        }
+
+        // Engaged visible reading time milestones (15s, 30s, 60s, 120s)
+        const timeMilestones = [15, 30, 60, 120];
+        const firedTime = new Set();
+        let visibleSeconds = 0;
+        const timerId = window.setInterval(() => {
+          if (document.visibilityState !== 'visible') return;
+          visibleSeconds += 5;
+          for (const sec of timeMilestones) {
+            if (visibleSeconds >= sec && !firedTime.has(sec)) {
+              firedTime.add(sec);
+              track('engaged_time', { seconds: sec });
+            }
+          }
+          if (firedTime.size === timeMilestones.length) {
+            window.clearInterval(timerId);
+          }
+        }, 5000);
       })();
     </script>
   </body>
