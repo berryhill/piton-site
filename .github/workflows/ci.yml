@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Typecheck, Build, and Test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Audit dependencies (moderate+)
+        run: npm audit --audit-level=moderate
+
+      - name: Run Astro & TypeScript checks
+        run: npm run check
+
+      - name: Build static site (Cloudflare Pages dist/)
+        run: npm run build
+
+      - name: Run unit and static build verification tests
+        run: npm test
+
+      - name: Set up Helm & lint chart
+        uses: azure/setup-helm@v4
+
+      - name: Lint Helm chart
+        run: helm lint ./helm && helm template piton-site ./helm >/dev/null
