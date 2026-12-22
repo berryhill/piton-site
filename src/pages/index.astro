@@ -186,7 +186,52 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
     </div>
   </section>
 
-  <section class="section" id="agent-loop">
+  <section class="section" id="capabilities">
+    <div class="container">
+      <div class="section-header">
+        <div class="kicker">
+          <span class="kicker-dot"></span>
+          <span>Unified Engineering Surface</span>
+        </div>
+        <h2>One local workbench from parametric brackets to hillside siting.</h2>
+        <p>
+          Piton unifies mechanical B-rep parts, kinematic multi-level assemblies, reinforced concrete
+          foundations, openings &amp; MEP systems, and LiDAR site engineering inside one local
+          workspace with shared global equations and standards-compliant deliverables.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        {CORE_DOMAINS.map((domain) => (
+          <article class="card">
+            <span class={`card-index ${domain.accent}`}>{domain.index}</span>
+            <h3>{domain.title}</h3>
+            <p>{domain.summary}</p>
+            <ul class="spec-list">
+              {domain.highlights.map((item) => (
+                <li set:html={item} />
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <div class="mates-strip" id="mates-formats" aria-label="Shipped SE(3) mate types and interchange formats">
+        {MATE_GROUPS.map((group) => (
+          <div class="mates-group">
+            <h4>{group.label}</h4>
+            <div class="mates-pills">
+              {group.items.map((item) => (
+                <span class="pill">{item}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-shell section-border" id="agent-loop">
     <div class="container">
       <div class="section-header">
         <div class="kicker kicker-cyan">
@@ -255,51 +300,6 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
                   <span class="pill pill-emerald">✓ {o}</span>
                 ))}
               </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-shell section-border" id="capabilities">
-    <div class="container">
-      <div class="section-header">
-        <div class="kicker">
-          <span class="kicker-dot"></span>
-          <span>Unified Engineering Surface</span>
-        </div>
-        <h2>One local workbench from parametric brackets to hillside siting.</h2>
-        <p>
-          Piton unifies mechanical B-rep parts, kinematic multi-level assemblies, reinforced concrete
-          foundations, openings &amp; MEP systems, and LiDAR site engineering inside one local
-          workspace with shared global equations and standards-compliant deliverables.
-        </p>
-      </div>
-
-      <div class="grid-3">
-        {CORE_DOMAINS.map((domain) => (
-          <article class="card">
-            <span class={`card-index ${domain.accent}`}>{domain.index}</span>
-            <h3>{domain.title}</h3>
-            <p>{domain.summary}</p>
-            <ul class="spec-list">
-              {domain.highlights.map((item) => (
-                <li set:html={item} />
-              ))}
-            </ul>
-          </article>
-        ))}
-      </div>
-
-      <div class="mates-strip" id="mates-formats" aria-label="Shipped SE(3) mate types and interchange formats">
-        {MATE_GROUPS.map((group) => (
-          <div class="mates-group">
-            <h4>{group.label}</h4>
-            <div class="mates-pills">
-              {group.items.map((item) => (
-                <span class="pill">{item}</span>
-              ))}
             </div>
           </div>
         ))}
