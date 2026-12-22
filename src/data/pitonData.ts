@@ -89,20 +89,20 @@ export const WORKBENCH_SLIDES: readonly WorkbenchSlide[] = [
     captionBody: 'Inspect #4/#5/#3 OCCT bentBar cages, J-anchor base plates, and W8×18 girders inside translucent concrete footings with instant Rebar X-Ray and 0-clash cover validation.',
   },
   {
-    id: 'azuero-terrain',
+    id: 'usgs-terrain',
     step: '05',
     tabLabel: '05 · LiDAR Terrain',
-    chromeTitle: 'PITON / Azuero Coastal Ridge · Terrain File, Section A→B & Runoff',
-    badge: 'EPSG:32617 · 10.80 ha · Section A→B',
-    focusLabel: 'ZOOM → TERRAIN TREE, DTM & A→B PROFILE',
+    chromeTitle: 'PITON / USGS 3DEP · Red Rocks Foothills, CO (Public Domain LiDAR)',
+    badge: 'EPSG:32613 · 25.97 ha · 172 m relief',
+    focusLabel: 'ZOOM → USGS 3DEP LIDAR, DTM & RUNOFF',
     focusRegion: 'left',
     zoomScale: 1.36,
-    zoomOrigin: '0% 66%',
+    zoomOrigin: '0% 62%',
     hudCorner: 'top-right',
-    image: '/images/template-azuero-terrain.webp',
-    alt: 'Piton Studio LiDAR Terrain viewport showing the left Terrain file tree alongside draped orthophoto hillshade, GPU contour lines, parcel boundaries, A to B elevation profile, and runoff trace',
-    captionTitle: 'LiDAR Terrain, Contours & 1:1 Siting',
-    captionBody: 'Load bare-earth GeoTIFF DTMs, orthophotos, and GeoJSON parcels straight into the left Terrain tree to cut live A→B elevation sections, trace drainage runoff, and site Assemblies at 1:1 scale.',
+    image: '/images/template-usgs-terrain.webp',
+    alt: 'Piton Studio LiDAR Terrain viewport rendering public-domain USGS 3DEP 1m bare-earth DTM and USGS NAIP orthophoto for Red Rocks Foothills, Colorado with left Terrain tree, GPU contour lines, A to B elevation profile, and runoff trace',
+    captionTitle: 'Public-Domain USGS 3DEP LiDAR & Site Analysis',
+    captionBody: 'Drop GeoTIFF bare-earth DTMs (shown: USGS 3DEP & NAIP imagery of Red Rocks Foothills, CO), orthophotos, and GeoJSON parcels into the Terrain tree to inspect GPU contours, A→B elevation profiles, drainage traces, and 1:1 Assembly siting.',
   },
   {
     id: 'flange-coupling',
@@ -190,21 +190,21 @@ $ piton-mcp -> piton_export_drawing({
   {
     id: 'terrain-siting',
     label: '03 · LiDAR Terrain & Pier Siting',
-    prompt: '“Analyze the Azuero ridge DTM, place our 20-ft modular frame on the west bench at true 1:1 scale, and report corner pier heights and slope runoff.”',
+    prompt: '“Analyze the USGS 3DEP Red Rocks Foothills DTM, site our 20-ft modular frame on the lower bench at true 1:1 scale, and report corner pier heights and slope runoff.”',
     steps: [
-      'Inspect live UTM 17N GeoTIFF DTM metrics, slope buildability buckets, and parcel boundaries.',
+      'Inspect live UTM 13N (EPSG:32613) USGS 3DEP GeoTIFF DTM metrics, slope buildability buckets, and elevation bounds.',
       'Place the cross-project Assembly directly on the terrain mesh at 1:1 scale with zero part duplication.',
       'Cut an A→B cross-section profile and steepest-descent drainage trace to verify foundation pier drops.',
     ],
     code: `$ piton-mcp -> piton_place_assembly_on_terrain({
     sourceProjectId: "proj_modular_frame",
     assemblyDocumentId: "asm_20ft_iso",
-    eastingM: 584171.0, northingM: 824629.0, yawDeg: 18
+    eastingM: 482350.0, northingM: 4390650.0, yawDeg: 18
   })
-✓ sited at 1:1 · piers SW=0.42m SE=1.18m NE=1.64m NW=0.89m
-  crossSlopeDrop=1.22 m · cutFillEstimate=+4.8 m³ fill
+✓ sited at 1:1 · piers SW=0.45m SE=1.12m NE=1.58m NW=0.84m
+  crossSlopeDrop=1.13 m · cutFillEstimate=+4.2 m³ fill
 $ piton-mcp -> piton_analyze_terrain({ action: "drainage", ... })
-✓ traced 198 m runoff path · ΔZ=-71.3 m`,
+✓ traced 167 m runoff path · ΔZ=-33.2 m`,
     outcomes: [
       'True 1:1 UTM siting',
       'Live 4-corner pier heights',
@@ -245,7 +245,6 @@ export interface DomainOverview {
   title: string;
   summary: string;
   highlights: readonly string[];
-  href: string;
 }
 
 export const CORE_DOMAINS: readonly DomainOverview[] = [
@@ -259,7 +258,6 @@ export const CORE_DOMAINS: readonly DomainOverview[] = [
       'Extrude, Cut, Revolve, Hole Wizard, Shell, Rib & Mirror',
       'Selective Edge Fillet/Chamfer, bentBar sweep & exact mass/CoM',
     ],
-    href: '/capabilities#parts',
   },
   {
     index: '02 / SE(3) ASSEMBLIES',
@@ -271,7 +269,6 @@ export const CORE_DOMAINS: readonly DomainOverview[] = [
       'Exact OCCT Interference Detection & BRepExtrema Clearance',
       'Exploded views, Motion Driver, BOM, Cut List & Strict Catalogs',
     ],
-    href: '/capabilities#assemblies',
   },
   {
     index: '03 / LIDAR TERRAIN',
@@ -283,7 +280,6 @@ export const CORE_DOMAINS: readonly DomainOverview[] = [
       'Slope buildability buckets, GPU contours, real shadows & A→B cross-sections',
       'Steepest-descent runoff tracing & 4-corner pier siting readouts',
     ],
-    href: '/capabilities#terrain',
   },
   {
     index: '04 / STRUCTURAL, OPENINGS & MEP',
@@ -295,7 +291,6 @@ export const CORE_DOMAINS: readonly DomainOverview[] = [
       'Doors, Windows & Hinges with wall framing, schedules & 2D plan swing arcs',
       'First-class Plumbing, Electrical & Fuel Gas (IFGC / NFPA 54 / 58) routing',
     ],
-    href: '/capabilities#foundations',
   },
   {
     index: '05 / CAD IMPORT & DELIVERABLES',
@@ -307,7 +302,6 @@ export const CORE_DOMAINS: readonly DomainOverview[] = [
       'ISO A3 Third-Angle 4-view & 6-view SVG/PDF + unique-part .zip packs',
       'Multi-body STEP AP214, scaled STL & bed-packed .3mf Print Plates',
     ],
-    href: '/capabilities#deliverables',
   },
   {
     index: '06 / AGENT HARNESSES',
@@ -319,46 +313,27 @@ export const CORE_DOMAINS: readonly DomainOverview[] = [
       'Spatial Voice overlay & QR phone capture (video, photo + voiceover)',
       'Zero-compute inline diagrams, annotated options & durable rules',
     ],
-    href: '/ai-mcp',
   },
 ];
 
-export interface MateCategory {
-  group: string;
-  mates: readonly { name: string; detail: string }[];
-}
-
-export const MATE_CATEGORIES: readonly MateCategory[] = [
+export const MATE_GROUPS = [
   {
-    group: 'Standard Geometric Mates (7)',
-    mates: [
-      { name: 'Coincident', detail: 'Flush or anti-aligned planar faces, axes, and points' },
-      { name: 'Concentric', detail: 'Coaxial cylindrical bores, shafts, pins, and fasteners' },
-      { name: 'Distance', detail: 'Exact signed offset between planes or axes (paramExpr-bound)' },
-      { name: 'Angle', detail: 'Exact angular alignment between planar faces or directions' },
-      { name: 'Parallel', detail: 'Maintain parallel face normals across components' },
-      { name: 'Perpendicular', detail: 'Enforce 90° orthogonal framing and bracket joints' },
-      { name: 'Width', detail: 'Auto-center a tab or block symmetrically between two faces' },
-    ],
+    label: 'Standard Mates (7)',
+    items: ['Coincident', 'Concentric', 'Distance', 'Angle', 'Parallel', 'Perpendicular', 'Width'],
   },
   {
-    group: 'Kinematic & Limit Mates (4)',
-    mates: [
-      { name: 'Limit Distance', detail: 'Bounded linear travel stops for slides, jaws, and pistons' },
-      { name: 'Limit Angle', detail: 'Bounded rotational swing stops (minDeg / maxDeg)' },
-      { name: 'Tangent', detail: 'Cylindrical cam-follower and rolling surface contact' },
-      { name: 'Slot', detail: 'Pin-in-slot constrained linear guidance along a slot axis' },
-    ],
+    label: 'Kinematic & Limit (4)',
+    items: ['Limit Distance', 'Limit Angle', 'Tangent', 'Slot'],
   },
   {
-    group: 'Mechanical Coupling Mates (3)',
-    mates: [
-      { name: 'Screw', detail: 'Coupled rotation + axial advance (pitchMmPerRev, reverse)' },
-      { name: 'Gear', detail: 'Coupled shaft rotation ratios for gear trains (ratio, reverse)' },
-      { name: 'Hinge', detail: 'Coaxial cylinder + axial plane lock with optional angular limits' },
-    ],
+    label: 'Mechanical Coupling (3)',
+    items: ['Screw', 'Gear', 'Hinge'],
   },
-];
+  {
+    label: 'Open Interchange & Outputs',
+    items: ['STEP AP214 (Import/Export)', 'OpenBIM IFC', 'ISO A3 SVG/PDF', 'Scaled STL', '.3mf Print Plates', 'GeoTIFF DTM & Ortho', 'WGS84 GeoJSON'],
+  },
+] as const;
 
 export interface HarnessEntry {
   id: string;
@@ -417,7 +392,7 @@ export const HARNESS_ENTRIES: readonly HarnessEntry[] = [
     name: 'Hermes',
     cli: 'hermes',
     mode: 'mcp-enabled',
-    liveCad: 'External MCP / In-app conversation-only',
+    liveCad: 'External MCP / In-app chat',
     sessionResume: 'External session',
     dynamicModels: 'Static',
     notes: 'Attach piton-mcp externally for live CAD tools; built-in restricted Hermes ACP stays conversation-only.',
@@ -472,7 +447,7 @@ export const MCP_TOOLS: readonly McpToolRow[] = [
   { category: 'Library & Rules', mcpTool: 'piton_set_project_rules', cliEquiv: 'MCP durable rules', purpose: 'Persist standing designRules and catalogPolicy (unrestricted / prefer_catalog / strict_catalog) in SQLite' },
   { category: 'Library & Rules', mcpTool: 'piton_save_to_library', cliEquiv: 'MCP opt-in promotion', purpose: 'Promote a committed Feature Part into the Workspace Part Library on explicit request' },
 
-  { category: 'Terrain', mcpTool: 'piton_create_terrain', cliEquiv: 'piton create-terrain <name> [--sample]', purpose: 'Create a LiDAR Terrain document (optionally seeded with Azuero Coastal Ridge)' },
+  { category: 'Terrain', mcpTool: 'piton_create_terrain', cliEquiv: 'piton create-terrain <name>', purpose: 'Create a LiDAR Terrain document from GeoTIFF bare-earth DTM, orthophoto & GeoJSON parcels' },
   { category: 'Terrain', mcpTool: 'piton_inspect_terrain', cliEquiv: 'piton inspect-terrain', purpose: 'Read CRS/EPSG, UTM bounds, area, relief, slope buildability buckets, parcels & overlays' },
   { category: 'Terrain', mcpTool: 'piton_set_terrain_display', cliEquiv: 'piton terrain-display', purpose: 'Update shader mode (ortho-hillshade/hillshade/slope/elevation), exaggeration, contours & sun' },
   { category: 'Terrain', mcpTool: 'piton_analyze_terrain', cliEquiv: 'piton analyze-terrain', purpose: 'Sample point elevation/slope/aspect, cut live A→B section profiles, or trace steepest-descent drainage' },
