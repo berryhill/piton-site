@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="piton-grad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f47a35" />
+      <stop offset="100%" stop-color="#fb923c" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#060b11" />
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="url(#piton-grad)" />
+  <path d="M22 16h14.5c7.2 0 12 4.3 12 10.7 0 6.5-4.8 10.8-12 10.8H29v10.5h-7V16zm7 6.2v9.1h7c3.3 0 5.4-1.7 5.4-4.6 0-2.8-2.1-4.5-5.4-4.5h-7z" fill="#070c12" />
+  <circle cx="48" cy="48" r="3" fill="#070c12" opacity="0.55" />
+</svg>

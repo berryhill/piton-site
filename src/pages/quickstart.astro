@@ -1,0 +1,273 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE_META } from '../data/pitonData';
+---
+
+<Layout
+  title="Quickstart & Developer Docs — Piton Studio"
+  description="Clone and run Piton Studio locally in 2 minutes. Prerequisites, SQLite OPFS cross-origin isolation, portable MCP skillset install, verification gate, and contributing workflow."
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="kicker kicker-emerald">
+        <span class="kicker-dot"></span>
+        <span>Fresh-Clone Quickstart · Zero Cloud Dependencies</span>
+      </div>
+      <h1>Run Piton Studio locally in under two minutes.</h1>
+      <p>
+        Piton Studio’s entire CAD engine runs inside your browser. No Python environment, no
+        external exact-CAD backend, and no cloud account is required for manual modeling.
+      </p>
+      <div class="anchor-nav">
+        <a href="#launch" class="pill pill-orange">1. Clone &amp; Launch</a>
+        <a href="#architecture" class="pill pill-cyan">2. Runtime Architecture</a>
+        <a href="#skillset" class="pill pill-emerald">3. MCP &amp; Skillset</a>
+        <a href="#verify" class="pill pill-amber">4. Verification &amp; Contributing</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="launch">
+    <div class="container">
+      <div class="grid-2" style="gap: 28px; align-items: start;">
+        <div>
+          <div class="kicker">
+            <span class="kicker-dot"></span>
+            <span>Step 1 · Prerequisites &amp; Boot</span>
+          </div>
+          <h2 style="margin-bottom: 14px;">Verified Local Environment</h2>
+          <p style="margin-bottom: 18px;">
+            Piton’s Vite server supplies the Cross-Origin-Opener-Policy (<code>COOP</code>) and
+            Cross-Origin-Embedder-Policy (<code>COEP</code>) headers required by SQLite WASM OPFS.
+            When OPFS is unavailable, Piton fails visibly rather than silently writing to volatile
+            memory.
+          </p>
+
+          <div class="card" style="margin-bottom: 16px;">
+            <span class="card-index cyan">Prerequisites</span>
+            <ul class="spec-list">
+              <li><strong>Node.js:</strong> <code>22.22.3</code> (Node 22 LTS)</li>
+              <li><strong>pnpm:</strong> <code>11.1.3</code></li>
+              <li><strong>Browser:</strong> Chromium 145+ (verified OPFS + WebGL2 + SharedArrayBuffer support)</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-index orange">Inside the Workbench</span>
+            <ul class="spec-list">
+              <li>Open <code>/projects</code> and click <strong>Create project</strong> or any of the 5 one-click <strong>Starter Templates</strong></li>
+              <li>Press <code>F</code> for unobstructed full-bleed <strong>Focus</strong> mode</li>
+              <li>Use <code>Open ↗</code> in the Assembly Model Tree to jump straight into a live Part tab</li>
+              <li>Edit shared equations in <code>ƒx Params</code> and export STEP, ISO A3 drawings, STL, <code>.3mf</code> plates, or Custody JSON via <code>Export ▾</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+          <div class="code-card">
+            <div class="code-header">
+              <span>1. Clone &amp; Launch Manual Workbench</span>
+              <button type="button" class="copy-btn" data-copy-target="qs-clone">Copy</button>
+            </div>
+            <pre><code id="qs-clone">{`git clone https://github.com/berryhill/piton.git
+cd piton
+pnpm start
+
+# Vite prints http://127.0.0.1:5173
+# Open http://127.0.0.1:5173/projects in Chromium`}</code></pre>
+          </div>
+
+          <div class="code-card">
+            <div class="code-header">
+              <span>2. Build piton-mcp &amp; piton CLI (Optional AI Agent Relay)</span>
+              <button type="button" class="copy-btn" data-copy-target="qs-mcp">Copy</button>
+            </div>
+            <pre><code id="qs-mcp">{`pnpm build:chat
+
+# Verify connected browser tabs from shell:
+pnpm cli -- sessions
+
+# Or run the stdio JSON-RPC 2.0 MCP server:
+pnpm mcp`}</code></pre>
+          </div>
+
+          <div class="code-card">
+            <div class="code-header">
+              <span>3. Full Canonical Verification Gate</span>
+              <button type="button" class="copy-btn" data-copy-target="qs-verify">Copy</button>
+            </div>
+            <pre><code id="qs-verify">{`# One-time Chromium install for Playwright E2E
+pnpm exec playwright install chromium
+
+# Typecheck + Vitest + Server Tests + Production Build + E2E
+pnpm verify`}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-shell section-border" id="architecture">
+    <div class="container">
+      <div class="section-header">
+        <div class="kicker kicker-cyan">
+          <span class="kicker-dot"></span>
+          <span>Step 2 · Local-First Architecture Boundary</span>
+        </div>
+        <h2>How the browser kernel and optional AI harnesses stay cleanly separated.</h2>
+        <p>
+          Manual modeling runs 100% inside the browser tab. Optional agent workflows communicate
+          through a loopback SSE bridge using a rotating <code>0o600</code> relay token—host
+          credentials never cross into browser state.
+        </p>
+      </div>
+
+      <div class="workbench-frame" style="padding: 24px;">
+        <svg
+          viewBox="0 0 1080 300"
+          role="img"
+          aria-label="Piton Studio local-first architecture diagram showing Browser Tab with OpenCASCADE Web Worker, Three.js WebGL2, and SQLite OPFS connected via loopback SSE relay to piton-mcp and external AI harnesses"
+          style="width: 100%; height: auto;"
+        >
+          <rect x="12" y="16" width="520" height="268" rx="12" fill="#0f1823" stroke="#59d8ff" stroke-opacity="0.45" stroke-width="1.5" />
+          <text x="34" y="46" fill="#59d8ff" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">BROWSER TAB · SOLE WRITABLE CAD AUTHORITY</text>
+
+          <rect x="34" y="66" width="228" height="86" rx="8" fill="#152130" stroke="#f47a35" stroke-opacity="0.55" />
+          <text x="50" y="94" fill="#eef5fc" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700">OpenCASCADE WASM</text>
+          <text x="50" y="116" fill="#9eb4ca" font-family="Inter, sans-serif" font-size="12">Web Worker · Exact B-rep solids</text>
+          <text x="50" y="135" fill="#9eb4ca" font-family="Inter, sans-serif" font-size="12">SE(3) solver · HLR · STEP AP214</text>
+
+          <rect x="282" y="66" width="228" height="86" rx="8" fill="#152130" stroke="#34d399" stroke-opacity="0.55" />
+          <text x="298" y="94" fill="#eef5fc" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700">Three.js WebGL2</text>
+          <text x="298" y="116" fill="#9eb4ca" font-family="Inter, sans-serif" font-size="12">Zero-flash viewport · Section caps</text>
+          <text x="298" y="135" fill="#9eb4ca" font-family="Inter, sans-serif" font-size="12">LiDAR GLSL shaders · Rebar X-Ray</text>
+
+          <rect x="34" y="172" width="476" height="90" rx="8" fill="#080f17" stroke="#fbbf24" stroke-opacity="0.5" />
+          <text x="50" y="200" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">SQLite WASM OPFS · Immutable Revisions (browser-typescript/v1)</text>
+          <text x="50" y="224" fill="#9eb4ca" font-family="Inter, sans-serif" font-size="12">Projects · Parts · Assemblies · Terrain Blobs · Part Library · Design Rules</text>
+          <text x="50" y="246" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="11.5">review_state=needs_human_review · fabrication_release=false · machine_actuation=false</text>
+
+          <line x1="532" y1="150" x2="620" y2="150" stroke="#59d8ff" stroke-width="2" stroke-dasharray="6 5" />
+          <polygon points="620,144 632,150 620,156" fill="#59d8ff" />
+          <polygon points="544,144 532,150 544,156" fill="#59d8ff" />
+          <text x="546" y="136" fill="#59d8ff" font-family="JetBrains Mono, monospace" font-size="11">SSE Relay</text>
+          <text x="545" y="172" fill="#6e859c" font-family="JetBrains Mono, monospace" font-size="10.5">127.0.0.1</text>
+
+          <rect x="634" y="16" width="434" height="268" rx="12" fill="#0f1823" stroke="#f47a35" stroke-opacity="0.45" stroke-width="1.5" />
+          <text x="656" y="46" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">OPTIONAL LOCAL AGENT RELAY (ZERO BROWSER SECRETS)</text>
+
+          <rect x="656" y="66" width="390" height="80" rx="8" fill="#152130" stroke="#94b3d1" stroke-opacity="0.3" />
+          <text x="672" y="94" fill="#eef5fc" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700">piton-mcp (stdio) &amp; piton CLI</text>
+          <text x="672" y="116" fill="#9eb4ca" font-family="Inter, sans-serif" font-size="12">38 typed CAD, Assembly, Terrain, Library &amp; Export tools</text>
+          <text x="672" y="135" fill="#6e859c" font-family="JetBrains Mono, monospace" font-size="11">Auth: rotating 0o600 relay-token in PITON_CHAT_STATE</text>
+
+          <rect x="656" y="166" width="390" height="96" rx="8" fill="#080f17" stroke="#34d399" stroke-opacity="0.4" />
+          <text x="672" y="194" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">External AI Harnesses + Portable skills/piton</text>
+          <text x="672" y="218" fill="#eef5fc" font-family="Inter, sans-serif" font-size="12.5">Claude Code · Codex CLI · OpenCode · Antigravity · Hermes · OpenClaw</text>
+          <text x="672" y="242" fill="#9eb4ca" font-family="Inter, sans-serif" font-size="12">Stages previews, verifies clashes &amp; visuals — never escalates release authority</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-border" id="skillset">
+    <div class="container">
+      <div class="grid-2" style="gap: 28px; align-items: center;">
+        <div>
+          <div class="kicker kicker-emerald">
+            <span class="kicker-dot"></span>
+            <span>Step 3 · Portable Agent Skillset</span>
+          </div>
+          <h2 style="margin-bottom: 14px;">Keep your AI harness aligned with shipped schemas.</h2>
+          <p style="margin-bottom: 18px;">
+            The repository ships a complete portable skillset under <code>skills/piton/</code>
+            including typed feature schemas, 14-mate assembly schemas, battle-tested OCCT modeling
+            recipes, and harness setup docs. Symlink it so your agent never drifts out of sync.
+          </p>
+          <a href="/ai-mcp#configs" class="btn">View Harness Config Snippets →</a>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span>Install skills/piton Symlink</span>
+            <button type="button" class="copy-btn" data-copy-target="qs-skill">Copy</button>
+          </div>
+          <pre><code id="qs-skill">{`mkdir -p ~/.agents/skills
+ln -sfn "$(pwd)/skills/piton" ~/.agents/skills/piton
+
+# Included reference docs:
+# - skills/piton/SKILL.md
+# - skills/piton/references/features-schema.md
+# - skills/piton/references/assemblies-schema.md
+# - skills/piton/references/modeling-recipes.md
+# - skills/piton/references/assembly-recipes.md
+# - skills/piton/references/harness-setup.md`}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-shell section-border" id="verify">
+    <div class="container">
+      <div class="section-header">
+        <div class="kicker kicker-amber">
+          <span class="kicker-dot"></span>
+          <span>Step 4 · Contributing &amp; Estate Rules</span>
+        </div>
+        <h2>Built for clean worktrees and fast, verified PRs.</h2>
+        <p>
+          Contributions to Piton follow a strict browser-only TypeScript repository estate enforced
+          by CI and Playwright E2E gates.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-index orange">Git Worktrees</span>
+          <h3>Isolated Feature Branches</h3>
+          <p>
+            Develop each change in an isolated <code>git worktree</code> branched from{' '}
+            <code>origin/main</code>, verify cleanly, open a concise PR, and prune the worktree
+            after merge.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-index cyan">Browser-Only Estate</span>
+          <h3>Zero Python Runtime</h3>
+          <p>
+            <code>repository-estate.test.ts</code> enforces zero tracked Python packaging or
+            external CAD backend code—keeping Piton runnable straight from Node + Chromium.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-index emerald">Open Source Repos</span>
+          <h3>Explore &amp; Contribute</h3>
+          <p style="margin-bottom: 12px;">
+            Inspect the OpenCASCADE CAD engine, starter templates, and MCP bridge directly on
+            GitHub.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto;">
+            <a
+              href={SITE_META.githubRepo}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-sm"
+            >
+              berryhill/piton ↗
+            </a>
+            <a
+              href={SITE_META.siteRepo}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost btn-sm"
+            >
+              berryhill/piton-site ↗
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</Layout>

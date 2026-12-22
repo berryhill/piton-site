@@ -1,0 +1,100 @@
+name: Deploy to Kubernetes
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: deploy-piton-site
+  cancel-in-progress: false
+
+env:
+  DOCKER_REGISTRY: ghcr.io
+  DOCKER_ORG: berryhill
+  DOCKER_IMAGE: piton-site-app
+  SITE_URL: https://piton.studio
+
+jobs:
+  build-push:
+    name: Build and Push Image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.DOCKER_REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        run: |
+          IMAGE="${DOCKER_REGISTRY}/${DOCKER_ORG}/${DOCKER_IMAGE}"
+          docker build \
+            --build-arg SITE_URL="${SITE_URL}" \
+            -t "${IMAGE}:${GITHUB_SHA}" \
+            -t "${IMAGE}:latest" \
+            .
+          docker push "${IMAGE}:${GITHUB_SHA}"
+          docker push "${IMAGE}:latest"
+
+  deploy:
+    name: Helm Deploy to LKE
+    needs: build-push
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Helm
+        uses: azure/setup-helm@v4
+
+      - name: Deploy with Helm (when LINODE_KUBECONFIG secret is configured)
+        env:
+          LINODE_KUBECONFIG: ${{ secrets.LINODE_KUBECONFIG }}
+        run: |
+          if [ -z "${LINODE_KUBECONFIG}" ]; then
+            echo "Skipping LKE cluster rollout: LINODE_KUBECONFIG secret is not configured on this repository yet."
+            echo "Container image ghcr.io/berryhill/piton-site-app:${GITHUB_SHA} was built and pushed cleanly."
+            exit 0
+          fi
+
+          mkdir -p ~/.kube
+          printf '%s' "${LINODE_KUBECONFIG}" | base64 -d > ~/.kube/config
+          chmod 600 ~/.kube/config
+
+          helm upgrade --install piton-site ./helm \
+            -f ./helm/values.yaml \
+            --set image.tag="${GITHUB_SHA}" \
+            --wait \
+            --timeout 180s
+          kubectl rollout status deployment/piton-site --timeout=180s
+          kubectl get pods -l app=piton-site -o wide
+
+          for i in $(seq 1 24); do
+            code="$(curl -sSI "${SITE_URL}/" | awk 'NR==1 {print $2}' || true)"
+            if [ "${code}" = "200" ]; then
+              echo "Live public HTTPS verified (HTTP 200) on attempt ${i}"
+              exit 0
+            fi
+            echo "Waiting for ${SITE_URL}/ HTTP 200 (got ${code:-none}, attempt ${i}/24)..."
+            sleep 5
+          done
+          echo "ERROR: ${SITE_URL}/ did not return HTTP 200 after 120s"
+          kubectl describe ingress piton-site || true
+          kubectl get certificate piton-site-tls -o wide || true
+          exit 1

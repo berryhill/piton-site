@@ -1,0 +1,143 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const distDir = path.resolve(process.cwd(), 'dist');
+
+const expectedHtmlFiles = [
+  'index.html',
+  'capabilities/index.html',
+  'ai-mcp/index.html',
+  'templates/index.html',
+  'quickstart/index.html',
+];
+
+const expectedImages = [
+  'images/workbench-modular-frame.webp',
+  'images/template-modular-frame.webp',
+  'images/template-flange-coupling.webp',
+  'images/template-bench-vise.webp',
+  'images/template-azuero-terrain.webp',
+  'images/template-pier-foundation.webp',
+  'images/drawing-iso-a3.webp',
+];
+
+test('all expected static HTML pages, sitemap, robots.txt, favicon, and Cloudflare _headers exist', () => {
+  for (const rel of expectedHtmlFiles) {
+    const full = path.join(distDir, rel);
+    assert.ok(fs.existsSync(full), `Missing built page: ${rel}`);
+    const html = fs.readFileSync(full, 'utf8');
+    assert.match(html, /<title>[^<]+<\/title>/, `${rel} missing <title>`);
+    assert.match(html, /<meta name="description" content="[^"]+"/, `${rel} missing description`);
+    assert.match(html, /<link rel="canonical" href="https?:\/\/[^"]+"/, `${rel} missing canonical`);
+  }
+
+  const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
+  assert.match(sitemap, /\/capabilities/);
+  assert.match(sitemap, /\/ai-mcp/);
+  assert.match(sitemap, /\/templates/);
+  assert.match(sitemap, /\/quickstart/);
+
+  const headers = fs.readFileSync(path.join(distDir, '_headers'), 'utf8');
+  assert.match(headers, /Content-Security-Policy:/);
+  assert.match(headers, /X-Frame-Options: DENY/);
+
+  assert.ok(fs.existsSync(path.join(distDir, 'robots.txt')));
+  assert.ok(fs.existsSync(path.join(distDir, 'favicon.svg')));
+});
+
+test('all real captured Piton workbench WebP images exist in dist/ and are non-empty', () => {
+  for (const rel of expectedImages) {
+    const full = path.join(distDir, rel);
+    assert.ok(fs.existsSync(full), `Missing image asset: ${rel}`);
+    const stat = fs.statSync(full);
+    assert.ok(stat.size > 5_000, `Image asset unexpectedly small (${stat.size} bytes): ${rel}`);
+  }
+});
+
+test('built pages accurately preserve Piton capabilities, harnesses, templates, and safety invariants', () => {
+  const home = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+  assert.match(home, /Piton Studio/);
+  assert.match(home, /OpenCASCADE/i);
+  assert.match(home, /SQLite WASM OPFS/i);
+  assert.match(home, /needs_human_review/);
+  assert.match(home, /fabrication_release/);
+  assert.match(home, /machine_actuation/);
+
+  const aiMcp = fs.readFileSync(path.join(distDir, 'ai-mcp/index.html'), 'utf8');
+  for (const harness of ['Claude Code', 'Codex CLI', 'OpenCode CLI', 'Antigravity', 'Hermes', 'OpenClaw']) {
+    assert.ok(aiMcp.includes(harness), `Missing harness "${harness}" in /ai-mcp`);
+  }
+  assert.match(aiMcp, /piton_propose_features/);
+  assert.match(aiMcp, /piton_verify_acceptance/);
+  assert.match(aiMcp, /piton_place_assembly_on_terrain/);
+  assert.match(aiMcp, /piton_export_print_plates/);
+
+  const templates = fs.readFileSync(path.join(distDir, 'templates/index.html'), 'utf8');
+  for (const tpl of [
+    '20-ft Modular Steel Frame',
+    'Reinforced Pier &amp; I-Beam Foundation',
+    'Azuero Coastal Ridge',
+    'Bolted Flange Coupling',
+    'Nested Bench Vise',
+  ]) {
+    assert.ok(templates.includes(tpl), `Missing template "${tpl}" in /templates`);
+  }
+});
+
+test('built site contains zero private hostnames, workstation paths, or credentials', () => {
+  const forbidden = [
+    'silas-workstation',
+    'taild7c550.ts.net',
+    '/home/javi',
+    '/home/silas',
+    'nick-mercer',
+    'static_creds',
+    'ghp_',
+    'sk-ant-',
+  ];
+  const walk = (dir) => {
+    const out = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) out.push(...walk(full));
+      else if (/\.(html|css|js|xml|txt)$/.test(entry.name)) out.push(full);
+    }
+    return out;
+  };
+  for (const file of walk(distDir)) {
+    const content = fs.readFileSync(file, 'utf8');
+    for (const token of forbidden) {
+      assert.ok(!content.includes(token), `Forbidden private token "${token}" found in ${file}`);
+    }
+  }
+});
+
+test('all internal href links and image src paths resolve to built assets or valid routes', () => {
+  const validRoutes = new Set([
+    '/',
+    '/capabilities',
+    '/ai-mcp',
+    '/templates',
+    '/quickstart',
+  ]);
+  for (const rel of expectedHtmlFiles) {
+    const html = fs.readFileSync(path.join(distDir, rel), 'utf8');
+    for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
+      const target = m[1];
+      if (
+        target.startsWith('/_astro/') ||
+        target === '/favicon.svg' ||
+        target === '/sitemap.xml'
+      ) {
+        continue;
+      }
+      assert.ok(validRoutes.has(target), `Broken internal link "${target}" found in ${rel}`);
+    }
+    for (const m of html.matchAll(/src="(\/images\/[^"]+)"/g)) {
+      const imgPath = path.join(distDir, m[1].replace(/^\//, ''));
+      assert.ok(fs.existsSync(imgPath), `Broken image src "${m[1]}" found in ${rel}`);
+    }
+  }
+});
