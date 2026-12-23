@@ -86,6 +86,8 @@ test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, 12 capa
   assert.match(html, /USGS 3DEP/i);
   assert.match(html, /Red Rocks Foothills/i);
   assert.match(html, /Keep your existing AI tools/i);
+  const navMatch = html.match(/<nav class="site-nav"[\s\S]*?<\/nav>/);
+  assert.ok(navMatch && !navMatch[0].includes('>Architecture<'), 'Top nav must not include misleading Architecture link');
   assert.ok(
     html.indexOf('id="capabilities"') < html.indexOf('id="agent-loop"'),
     '#capabilities section must appear before #agent-loop'
