@@ -14,6 +14,11 @@ const expectedImages = [
   'images/template-usgs-terrain.webp',
   'images/template-pier-foundation.webp',
   'images/drawing-iso-a3.webp',
+  'images/cap-04-section-verify.webp',
+  'images/cap-06-framing.webp',
+  'images/cap-07-openings.webp',
+  'images/cap-08-mep.webp',
+  'images/cap-10-pbr-viz.webp',
 ];
 
 test('flagship build outputs index.html, terms/index.html, sitemap, robots.txt, favicon, _headers, and hides pre-launch subpages', () => {
@@ -81,8 +86,26 @@ test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, 12 capa
   assert.match(html, />Join Beta</);
   assert.match(html, /id="tour-play-toggle"/);
   assert.match(html, /id="tour-zoom-toggle"/);
-  assert.match(html, /workbench-ai-mcp\.webp/);
-  assert.match(html, /template-usgs-terrain\.webp/);
+  assert.match(html, /01 \/ 12 ·/);
+  assert.ok(!html.includes('01 / 012'), 'Slide counter must be padded cleanly as 01 / 12');
+  const slideTabsCount = [...html.matchAll(/data-slide-target="/g)].length;
+  assert.equal(slideTabsCount, 12, `Expected 12 hero showcase tabs, found ${slideTabsCount}`);
+  for (const img of [
+    'template-bench-vise.webp',
+    'template-flange-coupling.webp',
+    'workbench-modular-frame.webp',
+    'cap-04-section-verify.webp',
+    'template-pier-foundation.webp',
+    'cap-06-framing.webp',
+    'cap-07-openings.webp',
+    'cap-08-mep.webp',
+    'template-usgs-terrain.webp',
+    'cap-10-pbr-viz.webp',
+    'drawing-iso-a3.webp',
+    'workbench-ai-mcp.webp',
+  ]) {
+    assert.ok(html.includes(img), `Hero showcase missing capability image "${img}"`);
+  }
   assert.match(html, /USGS 3DEP/i);
   assert.match(html, /Red Rocks Foothills/i);
   assert.match(html, /Keep your existing AI tools/i);

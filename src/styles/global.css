@@ -531,10 +531,9 @@ code:not(pre code) {
 }
 
 .showcase-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
   margin-bottom: 14px;
 }
 
@@ -543,17 +542,38 @@ code:not(pre code) {
   overflow: hidden;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 13px;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  padding: 7px 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   background: rgba(15, 24, 35, 0.85);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 500;
+  text-align: left;
   cursor: pointer;
   transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.showcase-tab span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .showcase-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .showcase-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .showcase-tab:hover {
