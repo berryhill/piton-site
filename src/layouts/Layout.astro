@@ -6,17 +6,22 @@ export interface Props {
   title: string;
   description: string;
   ogImage?: string;
+  ogImageAlt?: string;
   canonicalPath?: string;
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
   title,
   description,
   ogImage = '/images/workbench-modular-frame.webp',
+  ogImageAlt = 'Piton Studio open-source local-first 3D CAD and AI engineering workbench',
   canonicalPath = '/',
+  jsonLd,
 } = Astro.props;
 const isHome = canonicalPath === '/';
 const anchorPrefix = isHome ? '' : '/';
+const siteOrigin = (Astro.site?.toString() ?? SITE_META.siteUrl).replace(/\/$/, '');
 const canonicalUrl = new URL(canonicalPath, Astro.site ?? SITE_META.siteUrl).toString();
 const ogImageUrl = new URL(ogImage, Astro.site ?? SITE_META.siteUrl).toString();
 
@@ -48,19 +53,34 @@ const navItems = [
     <meta name="theme-color" content="#060b11" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="Piton Studio, 3D CAD, open-source CAD, AI CAD, OpenCASCADE, MCP CAD, Claude Code CAD, Codex CLI CAD, SE(3) assemblies, LiDAR terrain CAD, OpenBIM IFC, STEP AP214, 3MF print plates, architectural framing CAD, MEP CAD"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="Pineapple Workshop LLC" />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" type="application/xml" href={`${siteOrigin}/sitemap.xml`} />
+    <link rel="alternate" type="text/plain" title="LLMs.txt — Piton Studio AI Index" href={`${siteOrigin}/llms.txt`} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content={SITE_META.brand} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="1000" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

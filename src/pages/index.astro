@@ -5,6 +5,7 @@ import {
   CORE_DOMAINS,
   MATE_GROUPS,
   MCP_TOOLS,
+  SITE_META,
   SUPPORTED_HARNESSES,
   WORKBENCH_SLIDES,
   WORKFLOW_SPOTLIGHTS,
@@ -12,11 +13,107 @@ import {
 
 const totalSlidesLabel = String(WORKBENCH_SLIDES.length).padStart(2, '0');
 const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Verification', 'Library & Rules', 'Terrain', 'Viewport & Exports'] as const;
+
+const siteBase = SITE_META.siteUrl.replace(/\/$/, '');
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteBase}/#organization`,
+      name: 'Pineapple Workshop LLC',
+      alternateName: SITE_META.brand,
+      url: `${siteBase}/`,
+      email: 'matt@berryhill.dev',
+      sameAs: [SITE_META.discordInvite],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteBase}/#website`,
+      name: SITE_META.brand,
+      url: `${siteBase}/`,
+      description: SITE_META.tagline,
+      publisher: { '@id': `${siteBase}/#organization` },
+      inLanguage: 'en-US',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${siteBase}/#software`,
+      name: SITE_META.brand,
+      applicationCategory: 'DesignApplication',
+      applicationSubCategory: '3D CAD Software',
+      operatingSystem: 'macOS, Linux, Windows',
+      url: `${siteBase}/`,
+      description:
+        'Open-source, local-first 3D CAD, SE(3) assembly, architectural/structural/MEP, and LiDAR terrain engineering workbench that runs on your own machine and plugs natively into Claude Code, Codex CLI, OpenCode CLI, Antigravity, Hermes, and OpenClaw via MCP and CLI.',
+      publisher: { '@id': `${siteBase}/#organization` },
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/PreOrder',
+        description: 'Pre-Open-Source Beta testing program via Piton Studio Discord',
+        url: SITE_META.discordInvite,
+      },
+      screenshot: WORKBENCH_SLIDES.map((s) => `${siteBase}${s.image}`),
+      featureList: CORE_DOMAINS.map((d) => `${d.title}: ${d.summary}`),
+      softwareHelp: `${siteBase}/llms-full.txt`,
+      termsOfService: `${siteBase}/terms`,
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${siteBase}/#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'What is Piton Studio?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Piton Studio is an open-source, local-first 3D CAD and engineering workbench built for humans and AI agents. It combines an exact OpenCASCADE B-rep kernel, closed-loop 3D SE(3) assembly solver, structural concrete, framing, openings, and MEP builders, and a GeoTIFF LiDAR terrain engine.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Does Piton Studio run locally on my own machine?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Piton Studio runs locally on your own machine with immutable SQLite WAL project history and zero cloud geometry servers. You keep 100% ownership of all CAD models, drawings, and exports, and your local files are never used to train AI models.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Which AI coding harnesses work with Piton Studio?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `Piton Studio connects natively to ${SUPPORTED_HARNESSES.join(', ')}, and any MCP-compatible agent via ${MCP_TOOLS.length} typed piton_* MCP tools and the companion piton CLI using your own models and subscriptions.`,
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What CAD, OpenBIM, 3D printing, and terrain file formats does Piton Studio support?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Piton Studio imports native STEP AP214, OpenBIM .ifc, .stl, .3mf, .glb, and .obj supplier parts with BOM SKU/price provenance; exports multi-body STEP AP214, ISO A3 Third-Angle SVG/PDF drawings with BOM/Cut Lists, scaled .stl kits, and bed-packed .3mf Print Plates (1:1 to 1:40); and ingests GeoTIFF DTMs, orthophotos, and WGS84 GeoJSON parcels.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How do I get early access to Piton Studio?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `Piton Studio is in its Pre-Open-Source Beta program. Join the official Discord server (${SITE_META.discordInvite}) for early local builds and repository access ahead of the public open-source launch.`,
+          },
+        },
+      ],
+    },
+  ],
+};
 ---
 
 <Layout
-  title="Piton Studio — Open-Source Local-First CAD & AI Engineering Workbench"
-  description="Open-source parametric OpenCASCADE CAD, SE(3) assemblies, LiDAR terrain, and concrete/MEP workflows running locally on your machine—built to work natively with your existing AI agent harnesses."
+  title="Piton Studio — Open-Source Local-First 3D CAD & AI Engineering Workbench"
+  description="Open-source 3D OpenCASCADE CAD, SE(3) assemblies, architectural framing, MEP, LiDAR terrain, and scaled .3mf/.stl workflows running locally on your machine—built to work natively with your existing AI agent harnesses."
+  jsonLd={homeJsonLd}
 >
   <section class="hero" data-track-section="hero">
     <div class="container">

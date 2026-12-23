@@ -56,17 +56,49 @@ test('flagship build outputs index.html, terms/index.html, sitemap, robots.txt, 
   const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
   assert.match(sitemap, /https:\/\/pitonstudio\.com\//);
   assert.match(sitemap, /https:\/\/pitonstudio\.com\/terms/);
+  assert.match(sitemap, /https:\/\/pitonstudio\.com\/llms\.txt/);
+  assert.match(sitemap, /https:\/\/pitonstudio\.com\/llms-full\.txt/);
+  assert.match(sitemap, /<image:loc>https:\/\/pitonstudio\.com\/images\/workflow-ai-diagrams\.webp<\/image:loc>/);
   for (const hiddenRoute of ['/quickstart', '/templates', '/capabilities', '/ai-mcp']) {
     assert.ok(!sitemap.includes(hiddenRoute), `sitemap must not include ${hiddenRoute}`);
   }
+
+  const robots = fs.readFileSync(path.join(distDir, 'robots.txt'), 'utf8');
+  assert.match(robots, /Content-Signal: ai-train=yes, search=yes, ai-input=yes/);
+  for (const bot of ['Googlebot', 'GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Applebot', 'Bingbot']) {
+    assert.ok(robots.includes(`User-agent: ${bot}`), `robots.txt missing explicit allow for ${bot}`);
+  }
+
+  const llms = fs.readFileSync(path.join(distDir, 'llms.txt'), 'utf8');
+  assert.match(llms, /# Piton Studio/);
+  assert.match(llms, /https:\/\/pitonstudio\.com\/llms-full\.txt/);
+  assert.match(llms, /49 typed MCP and CLI tools/);
+
+  const llmsFull = fs.readFileSync(path.join(distDir, 'llms-full.txt'), 'utf8');
+  assert.match(llmsFull, /piton_propose_features/);
+  assert.match(llmsFull, /piton_import_cad/);
+  assert.match(llmsFull, /piton_export_print_plates/);
+  assert.ok(!llmsFull.includes('<code>'), 'llms-full.txt must strip HTML <code> tags into clean Markdown');
+
+  // Verify JSON-LD structured data parses cleanly and contains SoftwareApplication + FAQPage
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, 'index.html missing application/ld+json structured data');
+  const ld = JSON.parse(ldMatch[1]);
+  const graphTypes = (ld['@graph'] || []).map((n) => n['@type']);
+  for (const t of ['Organization', 'WebSite', 'SoftwareApplication', 'FAQPage']) {
+    assert.ok(graphTypes.includes(t), `JSON-LD @graph missing ${t}`);
+  }
+  assert.match(html, /rel="alternate" type="text\/plain"[^>]*href="https:\/\/pitonstudio\.com\/llms\.txt"/);
+  assert.match(html, /max-image-preview:large/);
 
   const headers = fs.readFileSync(path.join(distDir, '_headers'), 'utf8');
   assert.match(headers, /Content-Security-Policy:/);
   assert.match(headers, /static\.cloudflareinsights\.com/);
   assert.match(headers, /www\.googletagmanager\.com/);
+  assert.match(headers, /X-Robots-Tag: all/);
+  assert.match(headers, /llms\.txt>; rel="describedby"/);
   assert.match(headers, /X-Frame-Options: DENY/);
 
-  assert.ok(fs.existsSync(path.join(distDir, 'robots.txt')));
   assert.ok(fs.existsSync(path.join(distDir, 'favicon.svg')));
 });
 
@@ -265,7 +297,7 @@ test('built site omits Azuero references, hidden subpage links, install docs, in
 });
 
 test('all internal links and image src paths resolve cleanly', () => {
-  const allowedStaticRoutes = new Set(['/', '/terms', '/favicon.svg', '/sitemap.xml']);
+  const allowedStaticRoutes = new Set(['/', '/terms', '/favicon.svg', '/sitemap.xml', '/llms.txt', '/llms-full.txt']);
   for (const page of ['index.html', 'terms/index.html']) {
     const html = fs.readFileSync(path.join(distDir, page), 'utf8');
     for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
