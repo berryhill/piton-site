@@ -9,6 +9,7 @@ import {
   WORKBENCH_SLIDES,
 } from '../data/pitonData';
 
+const totalSlidesLabel = String(WORKBENCH_SLIDES.length).padStart(2, '0');
 const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Verification', 'Library & Rules', 'Terrain', 'Viewport & Exports'] as const;
 ---
 
@@ -114,7 +115,7 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
                 data-slide-idx={idx}
                 data-chrome-title={slide.chromeTitle}
                 data-chrome-badge={slide.badge}
-                data-focus-label={`${slide.step} / 0${WORKBENCH_SLIDES.length} · ${slide.focusLabel}`}
+                data-focus-label={`${slide.step} / ${totalSlidesLabel} · ${slide.focusLabel}`}
                 data-focus-region={slide.focusRegion}
                 data-hud-corner={slide.hudCorner}
                 data-caption-title={slide.captionTitle}
@@ -138,7 +139,7 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
               data-region={WORKBENCH_SLIDES[0].focusRegion}
             >
               <span class="tour-hud-dot" aria-hidden="true"></span>
-              <span id="tour-hud-label">01 / 0{WORKBENCH_SLIDES.length} · {WORKBENCH_SLIDES[0].focusLabel}</span>
+              <span id="tour-hud-label">01 / {totalSlidesLabel} · {WORKBENCH_SLIDES[0].focusLabel}</span>
             </div>
           </div>
 
