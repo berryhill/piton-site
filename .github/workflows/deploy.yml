@@ -44,15 +44,17 @@ jobs:
           PUBLIC_GA_MEASUREMENT_ID: ${{ vars.PUBLIC_GA_MEASUREMENT_ID }}
         run: |
           IMAGE="${DOCKER_REGISTRY}/${DOCKER_ORG}/${DOCKER_IMAGE}"
+          IMAGE_TAG="${GITHUB_SHA}-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
           docker build \
             --build-arg SITE_URL="${SITE_URL}" \
             --build-arg PUBLIC_CF_ANALYTICS_TOKEN="${PUBLIC_CF_ANALYTICS_TOKEN}" \
             --build-arg PUBLIC_GA_MEASUREMENT_ID="${PUBLIC_GA_MEASUREMENT_ID}" \
+            -t "${IMAGE}:${IMAGE_TAG}" \
             -t "${IMAGE}:${GITHUB_SHA}" \
             -t "${IMAGE}:latest" \
             .
           for attempt in 1 2 3; do
-            if docker push "${IMAGE}:${GITHUB_SHA}" && docker push "${IMAGE}:latest"; then
+            if docker push "${IMAGE}:${IMAGE_TAG}" && docker push "${IMAGE}:${GITHUB_SHA}" && docker push "${IMAGE}:latest"; then
               break
             fi
             if [ "$attempt" -eq 3 ]; then exit 1; fi
@@ -78,9 +80,10 @@ jobs:
         env:
           LINODE_KUBECONFIG: ${{ secrets.LINODE_KUBECONFIG }}
         run: |
+          IMAGE_TAG="${GITHUB_SHA}-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
           if [ -z "${LINODE_KUBECONFIG}" ]; then
             echo "Skipping LKE cluster rollout: LINODE_KUBECONFIG secret is not configured on this repository yet."
-            echo "Container image ghcr.io/berryhill/piton-site-app:${GITHUB_SHA} was built and pushed cleanly."
+            echo "Container image ghcr.io/berryhill/piton-site-app:${IMAGE_TAG} was built and pushed cleanly."
             exit 0
           fi
 
@@ -90,7 +93,7 @@ jobs:
 
           helm upgrade --install piton-site ./helm \
             -f ./helm/values.yaml \
-            --set image.tag="${GITHUB_SHA}" \
+            --set image.tag="${IMAGE_TAG}" \
             --wait \
             --timeout 180s
           kubectl rollout status deployment/piton-site --timeout=180s
