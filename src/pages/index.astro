@@ -7,6 +7,7 @@ import {
   MCP_TOOLS,
   SUPPORTED_HARNESSES,
   WORKBENCH_SLIDES,
+  WORKFLOW_SPOTLIGHTS,
 } from '../data/pitonData';
 
 const totalSlidesLabel = String(WORKBENCH_SLIDES.length).padStart(2, '0');
@@ -25,7 +26,7 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
           <span>Open-Source · Local on Your Machine · Native MCP + AI Harnesses</span>
         </div>
         <h1>
-          Parametric 3D CAD built for <span class="hero-accent">humans and AI agents.</span>
+          3D CAD built for <span class="hero-accent">humans and AI agents.</span>
         </h1>
         <p class="hero-lead">
           Piton Studio is an open-source engineering workbench that runs locally on your own
@@ -329,6 +330,32 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
         </div>
       </div>
 
+      <div class="workflow-grid" id="workflows" data-track-section="workflows">
+        {WORKFLOW_SPOTLIGHTS.map((wf) => (
+          <article class="workflow-card">
+            <button
+              type="button"
+              class="workflow-shot-btn"
+              data-open-lightbox-src={wf.image}
+              data-open-lightbox-alt={wf.alt}
+              data-open-lightbox-caption={wf.caption}
+              data-workflow-id={wf.id}
+              aria-label={`Inspect ${wf.title} screenshot full screen`}
+            >
+              <div class="workflow-shot-wrap">
+                <img src={wf.image} alt={wf.alt} width="1600" height="1000" loading="lazy" />
+                <span class="workflow-zoom-pill">Expand ↗</span>
+              </div>
+            </button>
+            <div class="workflow-card-body">
+              <span class={`card-index ${wf.tone}`}>{wf.tag}</span>
+              <h3>{wf.title}</h3>
+              <p>{wf.summary}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
       <div class="grid-3" id="multimodal">
         <article class="card">
           <span class="card-index orange">Voice &amp; Field Capture</span>
@@ -508,6 +535,24 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
     </div>
   </section>
 
+  <div
+    class="lightbox"
+    id="workflow-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="workflow-lightbox-caption"
+  >
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="workflow-lightbox-caption"></span>
+        <button type="button" class="btn btn-ghost btn-sm" id="workflow-lightbox-close" aria-label="Close screenshot preview">
+          Close
+        </button>
+      </div>
+      <img id="workflow-lightbox-img" class="lightbox-img" src="" alt="" width="1600" height="1000" />
+    </div>
+  </div>
+
   <script is:inline>
     (() => {
       const DURATION_MS = 5400;
@@ -674,6 +719,34 @@ const toolCategories = ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Ver
           emit('mcp_drawer_toggle', { state: toolsDrawer.open ? 'open' : 'close' });
         });
       }
+
+      const lightbox = document.getElementById('workflow-lightbox');
+      const lightboxImg = document.getElementById('workflow-lightbox-img');
+      const lightboxCap = document.getElementById('workflow-lightbox-caption');
+      const lightboxClose = document.getElementById('workflow-lightbox-close');
+      const closeLightbox = () => {
+        if (lightbox && lightbox.classList.contains('open')) lightbox.classList.remove('open');
+      };
+      document.querySelectorAll('[data-open-lightbox-src]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!lightbox || !lightboxImg || !lightboxCap) return;
+          lightboxImg.setAttribute('src', btn.getAttribute('data-open-lightbox-src') || '');
+          lightboxImg.setAttribute('alt', btn.getAttribute('data-open-lightbox-alt') || '');
+          lightboxCap.textContent = btn.getAttribute('data-open-lightbox-caption') || '';
+          lightbox.classList.add('open');
+          emit('workflow_lightbox_open', { workflow_id: btn.getAttribute('data-workflow-id') || '' });
+          if (lightboxClose) lightboxClose.focus();
+        });
+      });
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
 
       let activeCat = 'All';
       let query = '';

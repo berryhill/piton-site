@@ -19,6 +19,10 @@ const expectedImages = [
   'images/cap-07-openings.webp',
   'images/cap-08-mep.webp',
   'images/cap-10-pbr-viz.webp',
+  'images/workflow-ai-diagrams.webp',
+  'images/workflow-supplier-import.webp',
+  'images/workflow-supplier-directory.webp',
+  'images/workflow-3mf-stl-export.webp',
 ];
 
 test('flagship build outputs index.html, terms/index.html, sitemap, robots.txt, favicon, _headers, and hides pre-launch subpages', () => {
@@ -79,7 +83,12 @@ test('all real captured Piton workbench WebP images exist (using USGS 3DEP terra
 test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, 12 capability cards, 6 harnesses, and 49 MCP tools', () => {
   const html = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
   assert.match(html, /Piton Studio/);
+  assert.match(html, /3D CAD built for <span class="hero-accent">humans and AI agents\.<\/span>/);
+  assert.ok(!html.includes('Parametric 3D CAD built for'), 'Hero H1 must drop leading "Parametric"');
   assert.match(html, /OpenCASCADE/i);
+  assert.match(html, /Hawaiian Sling Assembly/);
+  assert.match(html, /Studio Garage \+ Studio V2\.1/);
+  assert.match(html, /id="workflow-lightbox"/);
   assert.match(html, /id="beta-modal"/);
   assert.match(html, /https:\/\/discord\.gg\/xJGBRC7xz/);
   assert.match(html, /data-open-beta-modal="join-beta"/);
@@ -103,8 +112,12 @@ test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, 12 capa
     'cap-10-pbr-viz.webp',
     'drawing-iso-a3.webp',
     'workbench-ai-mcp.webp',
+    'workflow-ai-diagrams.webp',
+    'workflow-supplier-import.webp',
+    'workflow-supplier-directory.webp',
+    'workflow-3mf-stl-export.webp',
   ]) {
-    assert.ok(html.includes(img), `Hero showcase missing capability image "${img}"`);
+    assert.ok(html.includes(img), `Hero/workflow showcase missing image "${img}"`);
   }
   assert.match(html, /USGS 3DEP/i);
   assert.match(html, /Red Rocks Foothills/i);
@@ -124,6 +137,7 @@ test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, 12 capa
     'agent_loop_select',
     'mcp_drawer_toggle',
     'mcp_tool_filter',
+    'workflow_lightbox_open',
     'scroll_depth',
     'section_view',
     'engaged_time',
