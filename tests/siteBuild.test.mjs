@@ -122,6 +122,8 @@ test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, 12 capa
   assert.match(html, /Studio Garage \+ Studio V2\.1/);
   assert.match(html, /id="workflow-lightbox"/);
   assert.match(html, /id="beta-modal"/);
+  assert.match(html, /\/join-beta\/discord/);
+  assert.match(html, /\/join-beta\/discord-footer/);
   assert.match(html, /https:\/\/discord\.gg\/xJGBRC7xz/);
   assert.match(html, /data-open-beta-modal="join-beta"/);
   assert.match(html, />Join Beta</);

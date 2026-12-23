@@ -348,16 +348,33 @@ const navItems = [
           });
         });
 
-        // Pre-Open-Source Beta modal triggers & dismiss tracking
+        // Pre-Open-Source Beta modal triggers, dismiss & Cloudflare Web Analytics SPA funnel tracking
         const betaModal = document.getElementById('beta-modal');
         const betaClose = document.getElementById('beta-modal-close');
         const betaDiscordLink = document.getElementById('beta-modal-discord-link');
         let lastBetaLocation = 'unknown';
+        let betaReturnUrl = window.location.pathname.startsWith('/join-beta')
+          ? '/'
+          : `${window.location.pathname}${window.location.search}${window.location.hash}`;
 
-        const openBetaModal = (location) => {
+        const pushFunnelPath = (path) => {
+          try {
+            if (window.location.pathname !== path) {
+              window.history.pushState({ pitonFunnelPath: path }, '', path);
+            }
+          } catch {
+            // Ignore History API errors in restricted contexts
+          }
+        };
+
+        const openBetaModal = (location, pushRoute = true) => {
           if (!betaModal) return;
           lastBetaLocation = location || 'unknown';
+          if (!window.location.pathname.startsWith('/join-beta')) {
+            betaReturnUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+          }
           track('join_beta_click', { cta_location: lastBetaLocation });
+          if (pushRoute) pushFunnelPath('/join-beta');
           if (drawer && drawer.classList.contains('open')) {
             drawer.classList.remove('open');
             if (btn) btn.setAttribute('aria-expanded', 'false');
@@ -366,10 +383,17 @@ const navItems = [
           if (betaDiscordLink) betaDiscordLink.focus();
         };
 
-        const closeBetaModal = (method) => {
+        const closeBetaModal = (method, fromPopstate = false) => {
           if (betaModal && betaModal.classList.contains('open')) {
             betaModal.classList.remove('open');
             track('beta_modal_dismiss', { method: method || 'unknown', cta_location: lastBetaLocation });
+            if (!fromPopstate && window.location.pathname.startsWith('/join-beta')) {
+              try {
+                window.history.replaceState(null, '', betaReturnUrl || '/');
+              } catch {
+                // Ignore History API errors
+              }
+            }
           }
         };
 
@@ -382,10 +406,26 @@ const navItems = [
 
         document.querySelectorAll('[data-track-discord]').forEach((link) => {
           link.addEventListener('click', () => {
+            const loc = link.getAttribute('data-track-discord') || 'unknown';
             track('discord_invite_click', {
-              cta_location: link.getAttribute('data-track-discord') || 'unknown',
+              cta_location: loc,
               opener_location: lastBetaLocation,
             });
+            if (loc === 'beta_modal') {
+              pushFunnelPath('/join-beta/discord');
+            } else {
+              const prevUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+              pushFunnelPath('/join-beta/discord-footer');
+              window.setTimeout(() => {
+                if (window.location.pathname === '/join-beta/discord-footer') {
+                  try {
+                    window.history.replaceState(null, '', prevUrl || '/');
+                  } catch {
+                    // Ignore History API errors
+                  }
+                }
+              }, 1200);
+            }
           });
         });
 
@@ -401,6 +441,16 @@ const navItems = [
         window.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') closeBetaModal('escape');
         });
+        window.addEventListener('popstate', () => {
+          if (betaModal && betaModal.classList.contains('open') && !window.location.pathname.startsWith('/join-beta')) {
+            closeBetaModal('browser_back', true);
+          } else if (betaModal && !betaModal.classList.contains('open') && window.location.pathname === '/join-beta') {
+            openBetaModal('browser_forward', false);
+          }
+        });
+        if (window.location.pathname === '/join-beta') {
+          openBetaModal('direct_url', false);
+        }
 
         // Scroll depth milestones (once per milestone per pageview)
         const scrollMilestones = [25, 50, 75, 90, 100];
