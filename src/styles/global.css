@@ -1313,6 +1313,10 @@ tbody tr:hover {
   border-color: var(--orange-border);
 }
 
+.tool-search-form {
+  margin: 0;
+}
+
 .search-input {
   min-width: 240px;
   padding: 8px 12px;

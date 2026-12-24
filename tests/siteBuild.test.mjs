@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const distDir = path.resolve(process.cwd(), 'dist');
+const rootDir = process.cwd();
+const distDir = path.resolve(rootDir, 'dist');
 
 const expectedImages = [
   'images/workbench-modular-frame.webp',
@@ -96,10 +98,98 @@ test('flagship build outputs index.html, terms/index.html, sitemap, robots.txt, 
   assert.match(headers, /static\.cloudflareinsights\.com/);
   assert.match(headers, /www\.googletagmanager\.com/);
   assert.match(headers, /X-Robots-Tag: all/);
+  assert.match(headers, /Vary: Accept/);
+  assert.match(headers, /Content-Signal: ai-train=yes, search=yes, ai-input=yes/);
+  assert.match(headers, /index\.md>; rel="alternate"; type="text\/markdown"/);
   assert.match(headers, /llms\.txt>; rel="describedby"/);
   assert.match(headers, /X-Frame-Options: DENY/);
 
   assert.ok(fs.existsSync(path.join(distDir, 'favicon.svg')));
+});
+
+test('agent-ready Markdown twins, Agent Skills Discovery v0.2.0 manifest, WebMCP, Terms JSON-LD, and Nginx config are valid', () => {
+  const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+  const indexMd = fs.readFileSync(path.join(distDir, 'index.md'), 'utf8');
+  const termsHtml = fs.readFileSync(path.join(distDir, 'terms/index.html'), 'utf8');
+  const termsMd = fs.readFileSync(path.join(distDir, 'terms.md'), 'utf8');
+
+  // HTML <link rel="alternate" type="text/markdown"> discovery tags
+  assert.match(indexHtml, /rel="alternate" type="text\/markdown"[^>]*href="https:\/\/pitonstudio\.com\/index\.md"/);
+  assert.match(termsHtml, /rel="alternate" type="text\/markdown"[^>]*href="https:\/\/pitonstudio\.com\/terms\.md"/);
+
+  // Markdown twins exist, carry frontmatter, and achieve substantial byte reduction over HTML
+  assert.match(indexMd, /^---\n[\s\S]*canonical: "https:\/\/pitonstudio\.com\/"[\s\S]*---/);
+  assert.match(indexMd, /# Piton Studio/);
+  assert.match(indexMd, /piton_propose_features/);
+  assert.match(indexMd, /piton_export_print_plates/);
+  assert.ok(
+    Buffer.byteLength(indexMd, 'utf8') < Buffer.byteLength(indexHtml, 'utf8') * 0.35,
+    'index.md should be substantially more token-efficient than index.html'
+  );
+
+  assert.match(termsMd, /^---\n[\s\S]*canonical: "https:\/\/pitonstudio\.com\/terms"[\s\S]*---/);
+  assert.match(termsMd, /# PITON STUDIO TERMS OF SERVICE/);
+  assert.match(termsMd, /## 19\. CHANGES TO THESE TERMS & CONTACT/);
+  assert.ok(
+    Buffer.byteLength(termsMd, 'utf8') < Buffer.byteLength(termsHtml, 'utf8') * 0.65,
+    'terms.md should be substantially smaller than terms/index.html'
+  );
+
+  // Terms page WebPage JSON-LD
+  const termsLdMatch = termsHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(termsLdMatch, 'terms/index.html missing application/ld+json structured data');
+  const termsLd = JSON.parse(termsLdMatch[1]);
+  assert.equal(termsLd['@type'], 'WebPage');
+  assert.equal(termsLd.url, 'https://pitonstudio.com/terms');
+  assert.equal(termsLd.publisher?.name, 'Pineapple Workshop LLC');
+
+  // Agent Skills Discovery RFC v0.2.0 manifest + cryptographic SHA-256 verification
+  const skillsIndexPath = path.join(distDir, '.well-known/agent-skills/index.json');
+  assert.ok(fs.existsSync(skillsIndexPath), 'Missing .well-known/agent-skills/index.json');
+  const skillsManifest = JSON.parse(fs.readFileSync(skillsIndexPath, 'utf8'));
+  assert.equal(skillsManifest.$schema, 'https://schemas.agentskills.io/discovery/0.2.0/schema.json');
+  assert.ok(Array.isArray(skillsManifest.skills) && skillsManifest.skills.length >= 1, 'Agent skills list must be non-empty');
+
+  const pitonSkill = skillsManifest.skills.find((s) => s.name === 'piton-studio');
+  assert.ok(pitonSkill, 'Missing piton-studio skill entry in .well-known/agent-skills/index.json');
+  assert.equal(pitonSkill.type, 'skill-md');
+  assert.equal(pitonSkill.url, '/.well-known/agent-skills/piton-studio/SKILL.md');
+  assert.match(pitonSkill.digest, /^sha256:[0-9a-f]{64}$/);
+
+  const skillFilePath = path.join(distDir, pitonSkill.url.replace(/^\//, ''));
+  assert.ok(fs.existsSync(skillFilePath), `Missing skill artifact at ${pitonSkill.url}`);
+  const skillBytes = fs.readFileSync(skillFilePath);
+  const actualDigest = `sha256:${createHash('sha256').update(skillBytes).digest('hex')}`;
+  assert.equal(pitonSkill.digest, actualDigest, 'Agent Skills index.json SHA-256 digest must match SKILL.md bytes');
+  const skillText = skillBytes.toString('utf8');
+  assert.match(skillText, /^---\nname: piton-studio\n/);
+  assert.match(skillText, /piton_propose_features/);
+
+  // Generated Nginx x-markdown-tokens map
+  const tokenMapPath = path.join(rootDir, '.generated/md-tokens.map');
+  assert.ok(fs.existsSync(tokenMapPath), 'Missing .generated/md-tokens.map');
+  const tokenMap = fs.readFileSync(tokenMapPath, 'utf8');
+  assert.match(tokenMap, /"\/index\.md" "[1-9][0-9]*"/);
+  assert.match(tokenMap, /"\/terms\.md" "[1-9][0-9]*"/);
+  assert.match(tokenMap, /"\/\.well-known\/agent-skills\/piton-studio\/SKILL\.md" "[1-9][0-9]*"/);
+
+  // WebMCP declarative + imperative registration
+  assert.match(indexHtml, /toolname="filter_piton_mcp_tools"/);
+  assert.match(indexHtml, /tooldescription="[^"]+"/);
+  assert.match(indexHtml, /document\.modelContext \|\| navigator\.modelContext/);
+  assert.match(indexHtml, /name: 'get_piton_overview'/);
+  assert.match(indexHtml, /name: 'search_piton_mcp_tools'/);
+  assert.match(indexHtml, /name: 'get_beta_access_info'/);
+
+  // Nginx agent-readiness directives
+  const nginxConf = fs.readFileSync(path.join(rootDir, 'nginx.conf'), 'utf8');
+  assert.match(nginxConf, /charset utf-8;/);
+  assert.match(nginxConf, /map \$http_accept \$wants_markdown/);
+  assert.match(nginxConf, /add_header Vary "Accept" always;/);
+  assert.match(nginxConf, /add_header Content-Signal "ai-train=yes, search=yes, ai-input=yes" always;/);
+  assert.match(nginxConf, /add_header x-markdown-tokens \$md_tokens always;/);
+  assert.match(nginxConf, /location = \/\.well-known\/agent-skills\/index\.json/);
+  assert.match(nginxConf, /location ~\* \\\.md\$/);
 });
 
 test('all real captured Piton workbench WebP images exist (using USGS 3DEP terrain, zero Azuero image)', () => {
@@ -286,7 +376,7 @@ test('built site omits Azuero references, hidden subpage links, install docs, in
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) out.push(...walk(full));
-      else if (/\.(html|css|js|xml|txt)$/.test(entry.name)) out.push(full);
+      else if (/\.(html|css|js|xml|txt|md|json)$/.test(entry.name)) out.push(full);
     }
     return out;
   };
@@ -299,7 +389,17 @@ test('built site omits Azuero references, hidden subpage links, install docs, in
 });
 
 test('all internal links and image src paths resolve cleanly', () => {
-  const allowedStaticRoutes = new Set(['/', '/terms', '/favicon.svg', '/sitemap.xml', '/llms.txt', '/llms-full.txt']);
+  const allowedStaticRoutes = new Set([
+    '/',
+    '/terms',
+    '/favicon.svg',
+    '/sitemap.xml',
+    '/llms.txt',
+    '/llms-full.txt',
+    '/index.md',
+    '/terms.md',
+    '/.well-known/agent-skills/index.json',
+  ]);
   for (const page of ['index.html', 'terms/index.html']) {
     const html = fs.readFileSync(path.join(distDir, page), 'utf8');
     for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {

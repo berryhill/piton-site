@@ -8,6 +8,7 @@ export interface Props {
   ogImage?: string;
   ogImageAlt?: string;
   canonicalPath?: string;
+  markdownPath?: string;
   jsonLd?: Record<string, unknown>;
 }
 
@@ -17,9 +18,11 @@ const {
   ogImage = '/images/workbench-modular-frame.webp',
   ogImageAlt = 'Piton Studio open-source local-first 3D CAD and AI engineering workbench',
   canonicalPath = '/',
+  markdownPath,
   jsonLd,
 } = Astro.props;
 const isHome = canonicalPath === '/';
+const resolvedMarkdownPath = markdownPath ?? (isHome ? '/index.md' : `${canonicalPath.replace(/\/$/, '')}.md`);
 const anchorPrefix = isHome ? '' : '/';
 const siteOrigin = (Astro.site?.toString() ?? SITE_META.siteUrl).replace(/\/$/, '');
 const canonicalUrl = new URL(canonicalPath, Astro.site ?? SITE_META.siteUrl).toString();
@@ -61,6 +64,7 @@ const navItems = [
     <meta name="author" content="Pineapple Workshop LLC" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" type="application/xml" href={`${siteOrigin}/sitemap.xml`} />
+    <link rel="alternate" type="text/markdown" title={`${title} (Markdown)`} href={`${siteOrigin}${resolvedMarkdownPath}`} />
     <link rel="alternate" type="text/plain" title="LLMs.txt — Piton Studio AI Index" href={`${siteOrigin}/llms.txt`} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
