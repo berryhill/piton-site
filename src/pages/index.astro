@@ -977,6 +977,7 @@ const homeJsonLd = {
             mcpToolCount: rows.length,
             docs: {
               homepageMarkdown: 'https://pitonstudio.com/index.md',
+              getStartedMarkdown: 'https://pitonstudio.com/get-started.md',
               llmsTxt: 'https://pitonstudio.com/llms.txt',
               llmsFullTxt: 'https://pitonstudio.com/llms-full.txt',
               agentSkillsIndex: 'https://pitonstudio.com/.well-known/agent-skills/index.json',
@@ -1019,26 +1020,44 @@ const homeJsonLd = {
           },
         });
 
+        const installRunbookPayload = () => ({
+          program: 'Public Pre-Open-Source Beta (macOS, Linux, Windows)',
+          runbookMarkdownUrl: 'https://pitonstudio.com/get-started.md',
+          releaseUrl: 'https://github.com/berryhill/piton-beta/releases/latest',
+          installUnix: 'curl -fsSL https://github.com/berryhill/piton-beta/releases/latest/download/install.sh | sh',
+          installWindows: 'irm https://github.com/berryhill/piton-beta/releases/latest/download/install.ps1 | iex',
+          pathFallbackUnix: 'export PATH="$HOME/.local/bin:$PATH"',
+          defaultLoopbackUrl: 'http://127.0.0.1:14445',
+          quickstart: ['piton version', 'piton doctor', 'piton start --open (run detached/background)', 'piton sessions'],
+          localSkillPaths: {
+            coreSkill: '~/.piton/current/skills/piton/SKILL.md',
+            harnessSetup: '~/.piton/current/skills/piton/references/harness-setup.md',
+          },
+          agentPrompt:
+            'Read https://pitonstudio.com/get-started.md and set up Piton Studio on this machine: install the latest release from https://github.com/berryhill/piton-beta/releases/latest, verify with `piton doctor` (add `~/.local/bin` to PATH if needed), follow `~/.piton/current/skills/piton/references/harness-setup.md` to configure `piton-mcp` for my harness, start `piton start --open` in the background, and confirm `piton sessions` is connected so we can start modeling.',
+          skillsUrl: 'https://github.com/berryhill/piton-beta/tree/main/skills/piton',
+          harnessSetupUrl: 'https://github.com/berryhill/piton-beta/blob/main/skills/piton/references/harness-setup.md',
+          issuesUrl: 'https://github.com/berryhill/piton-beta/issues',
+          discordInvite: 'https://discord.gg/xJGBRC7xz',
+          termsOfService: 'https://pitonstudio.com/terms',
+          entity: 'Pineapple Workshop LLC',
+          contactEmail: 'matt@berryhill.dev',
+        });
+
+        safeRegister({
+          name: 'get_install_runbook',
+          description:
+            'Return the step-by-step autonomous agent installation and harness setup runbook for Piton Studio (macOS, Linux, Windows), including non-blocking background server startup, PATH fallback, local skills paths, and verification commands.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          execute: async () => installRunbookPayload(),
+        });
+
         safeRegister({
           name: 'get_beta_access_info',
           description:
-            'Return Piton Studio public beta install commands (macOS, Linux, Windows), AI agent setup prompt, GitHub release URL, bundled Agent Skills link, optional Discord community invite, Terms of Service link, and contact email.',
+            'Return Piton Studio public beta install commands (macOS, Linux, Windows), agentic setup runbook URL, AI agent setup prompt, GitHub release URL, bundled Agent Skills link, optional Discord community invite, Terms of Service link, and contact email.',
           inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-          execute: async () => ({
-            program: 'Public Pre-Open-Source Beta (macOS, Linux, Windows)',
-            releaseUrl: 'https://github.com/berryhill/piton-beta/releases/latest',
-            installUnix: 'curl -fsSL https://github.com/berryhill/piton-beta/releases/latest/download/install.sh | sh',
-            installWindows: 'irm https://github.com/berryhill/piton-beta/releases/latest/download/install.ps1 | iex',
-            quickstart: ['piton doctor', 'piton start --open'],
-            agentPrompt:
-              'Install Piton Studio from https://github.com/berryhill/piton-beta/releases/latest, run `piton doctor`, wire up `piton-mcp` and the bundled `skills/piton` skill, then launch it with `piton start --open`.',
-            skillsUrl: 'https://github.com/berryhill/piton-beta/tree/main/skills/piton',
-            issuesUrl: 'https://github.com/berryhill/piton-beta/issues',
-            discordInvite: 'https://discord.gg/xJGBRC7xz',
-            termsOfService: 'https://pitonstudio.com/terms',
-            entity: 'Pineapple Workshop LLC',
-            contactEmail: 'matt@berryhill.dev',
-          }),
+          execute: async () => installRunbookPayload(),
         });
       }
     })();

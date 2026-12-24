@@ -58,6 +58,7 @@ test('flagship build outputs index.html, terms/index.html, sitemap, robots.txt, 
   const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
   assert.match(sitemap, /https:\/\/pitonstudio\.com\//);
   assert.match(sitemap, /https:\/\/pitonstudio\.com\/terms/);
+  assert.match(sitemap, /https:\/\/pitonstudio\.com\/get-started\.md/);
   assert.match(sitemap, /https:\/\/pitonstudio\.com\/llms\.txt/);
   assert.match(sitemap, /https:\/\/pitonstudio\.com\/llms-full\.txt/);
   assert.match(sitemap, /<image:loc>https:\/\/pitonstudio\.com\/images\/workflow-ai-diagrams\.webp<\/image:loc>/);
@@ -114,6 +115,7 @@ test('flagship build outputs index.html, terms/index.html, sitemap, robots.txt, 
 test('agent-ready Markdown twins, Agent Skills Discovery v0.2.0 manifest, WebMCP, Terms JSON-LD, and Nginx config are valid', () => {
   const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
   const indexMd = fs.readFileSync(path.join(distDir, 'index.md'), 'utf8');
+  const getStartedMd = fs.readFileSync(path.join(distDir, 'get-started.md'), 'utf8');
   const termsHtml = fs.readFileSync(path.join(distDir, 'terms/index.html'), 'utf8');
   const termsMd = fs.readFileSync(path.join(distDir, 'terms.md'), 'utf8');
 
@@ -139,6 +141,16 @@ test('agent-ready Markdown twins, Agent Skills Discovery v0.2.0 manifest, WebMCP
     Buffer.byteLength(termsMd, 'utf8') < Buffer.byteLength(termsHtml, 'utf8') * 0.65,
     'terms.md should be substantially smaller than terms/index.html'
   );
+
+  // Agentic Get Started setup runbook (/get-started.md)
+  assert.match(getStartedMd, /^---\n[\s\S]*markdown_url: "https:\/\/pitonstudio\.com\/get-started\.md"[\s\S]*---/);
+  assert.match(getStartedMd, /# Get Started with Piton Studio \(Agentic Setup Runbook\)/);
+  assert.match(getStartedMd, /install\.sh/);
+  assert.match(getStartedMd, /install\.ps1/);
+  assert.match(getStartedMd, /export PATH="\$HOME\/\.local\/bin:\$PATH"/);
+  assert.match(getStartedMd, /harness-setup\.md/);
+  assert.match(getStartedMd, /Non-Blocking for Agents/);
+  assert.match(getStartedMd, /piton sessions/);
 
   // Terms page WebPage JSON-LD
   const termsLdMatch = termsHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
@@ -176,6 +188,7 @@ test('agent-ready Markdown twins, Agent Skills Discovery v0.2.0 manifest, WebMCP
   assert.ok(fs.existsSync(tokenMapPath), 'Missing .generated/md-tokens.map');
   const tokenMap = fs.readFileSync(tokenMapPath, 'utf8');
   assert.match(tokenMap, /"\/index\.md" "[1-9][0-9]*"/);
+  assert.match(tokenMap, /"\/get-started\.md" "[1-9][0-9]*"/);
   assert.match(tokenMap, /"\/terms\.md" "[1-9][0-9]*"/);
   assert.match(tokenMap, /"\/\.well-known\/agent-skills\/piton-studio\/SKILL\.md" "[1-9][0-9]*"/);
 
@@ -185,12 +198,14 @@ test('agent-ready Markdown twins, Agent Skills Discovery v0.2.0 manifest, WebMCP
   assert.match(indexHtml, /document\.modelContext \|\| navigator\.modelContext/);
   assert.match(indexHtml, /name: 'get_piton_overview'/);
   assert.match(indexHtml, /name: 'search_piton_mcp_tools'/);
+  assert.match(indexHtml, /name: 'get_install_runbook'/);
   assert.match(indexHtml, /name: 'get_beta_access_info'/);
 
   // Nginx agent-readiness directives
   const nginxConf = fs.readFileSync(path.join(rootDir, 'nginx.conf'), 'utf8');
   assert.match(nginxConf, /charset utf-8;/);
   assert.match(nginxConf, /map \$http_accept \$wants_markdown/);
+  assert.match(nginxConf, /"1:\/get-started" "\/get-started\.md";/);
   assert.match(nginxConf, /add_header Vary "Accept" always;/);
   assert.match(nginxConf, /add_header Content-Signal "ai-train=yes, search=yes, ai-input=yes" always;/);
   assert.match(nginxConf, /add_header x-markdown-tokens \$md_tokens always;/);
@@ -420,6 +435,7 @@ test('all internal links and image src paths resolve cleanly', () => {
     '/llms.txt',
     '/llms-full.txt',
     '/index.md',
+    '/get-started.md',
     '/terms.md',
     '/.well-known/agent-skills/index.json',
   ]);

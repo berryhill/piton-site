@@ -52,7 +52,7 @@ export function agentReadyAssets(siteUrl: string): AstroIntegration {
         fs.writeFileSync(indexFile, indexJson, 'utf8');
 
         // Generate exact Nginx x-markdown-tokens map outside dist/ for Docker/Nginx builds
-        const mdPaths = ['/index.md', '/terms.md', AGENT_SKILL_PATH];
+        const mdPaths = ['/index.md', '/get-started.md', '/terms.md', AGENT_SKILL_PATH];
         const mapLines = ['map $uri $md_tokens {', '    default "";'];
         for (const relUri of mdPaths) {
           const full = path.join(distDir, relUri.replace(/^\//, ''));

@@ -1695,6 +1695,24 @@ tbody tr:hover {
   overflow-wrap: anywhere;
 }
 
+.install-url-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.install-url-view {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.install-url-view:hover {
+  color: var(--text);
+}
+
 .install-footnote {
   font-size: 0.78rem;
   line-height: 1.5;

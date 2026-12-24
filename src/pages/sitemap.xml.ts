@@ -55,6 +55,12 @@ ${imageNodes}
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>${base}/get-started.md</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>${base}/llms.txt</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>

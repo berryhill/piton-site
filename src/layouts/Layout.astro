@@ -383,7 +383,29 @@ const navItems = [
             </div>
 
             <div class="install-url-row">
-              <span class="install-url-label">Or give your agent the release URL directly:</span>
+              <span class="install-url-label">Or hand your agent a single URL (auto-serves agentic Markdown):</span>
+              <div class="install-url-box">
+                <code>{SITE_META.getStartedMarkdownUrl}</code>
+                <div class="install-url-actions">
+                  <button
+                    type="button"
+                    class="copy-cmd-btn"
+                    data-copy-text={SITE_META.getStartedMarkdownUrl}
+                    data-copy-target="agent_runbook_url"
+                  >
+                    Copy Runbook URL
+                  </button>
+                  <a
+                    href="/get-started.md"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="install-url-view"
+                    data-nav-surface="get_started_modal"
+                  >
+                    View .md ↗
+                  </a>
+                </div>
+              </div>
               <div class="install-url-box">
                 <code>{SITE_META.betaReleaseUrl}</code>
                 <button
@@ -392,7 +414,7 @@ const navItems = [
                   data-copy-text={SITE_META.betaReleaseUrl}
                   data-copy-target="release_url"
                 >
-                  Copy URL
+                  Copy Release URL
                 </button>
               </div>
             </div>
