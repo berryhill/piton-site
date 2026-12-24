@@ -3,6 +3,14 @@ export const SITE_META = {
   shortName: 'Piton',
   tagline: 'Open-source, local-first parametric CAD, LiDAR terrain, and AI-agent engineering workbench.',
   discordInvite: 'https://discord.gg/xJGBRC7xz',
+  betaRepoUrl: 'https://github.com/berryhill/piton-beta',
+  betaReleaseUrl: 'https://github.com/berryhill/piton-beta/releases/latest',
+  betaIssuesUrl: 'https://github.com/berryhill/piton-beta/issues',
+  betaSkillsUrl: 'https://github.com/berryhill/piton-beta/tree/main/skills/piton',
+  installUnixCmd: 'curl -fsSL https://github.com/berryhill/piton-beta/releases/latest/download/install.sh | sh',
+  installWindowsCmd: 'irm https://github.com/berryhill/piton-beta/releases/latest/download/install.ps1 | iex',
+  agentInstallPrompt:
+    'Install Piton Studio from https://github.com/berryhill/piton-beta/releases/latest, run `piton doctor`, wire up `piton-mcp` and the bundled `skills/piton` skill, then launch it with `piton start --open`.',
   siteUrl: 'https://pitonstudio.com',
 };
 

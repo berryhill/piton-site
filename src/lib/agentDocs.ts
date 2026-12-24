@@ -60,7 +60,17 @@ export function buildLlmsTxt(baseInput?: string | URL | null): string {
     `- [Agent Skills Discovery Index](${base}${AGENT_SKILLS_INDEX_PATH}): Machine-readable Agent Skills Discovery v0.2.0 manifest with SHA-256 verified \`SKILL.md\`.`,
     `- [Terms of Service](${base}/terms) ([Markdown](${base}/terms.md)): Legal terms, open-source vs. commercial engine boundaries, local-first data ownership, and review-only engineering disclaimer.`,
     `- [XML Sitemap](${base}/sitemap.xml): Canonical URLs and workbench image index.`,
-    `- [Pre-Open-Source Beta Discord](${SITE_META.discordInvite}): Join the pre-open-source beta testing program for early local builds and repository access.`,
+    `- [Latest Beta Releases (macOS, Linux, Windows)](${SITE_META.betaReleaseUrl}): Self-contained local installers bundling Node.js, OpenCASCADE, Manifold, SQLite, \`piton\` CLI, \`piton-mcp\`, and Agent Skills.`,
+    `- [Public Agent Skills Pack (skills/piton)](${SITE_META.betaSkillsUrl}): Core modeling, assembly, terrain, MEP, and harness setup reference skills.`,
+    `- [Bug Reports & Feature Requests](${SITE_META.betaIssuesUrl}): Public issue tracker for beta releases.`,
+    `- [Community Discord (Optional)](${SITE_META.discordInvite}): Share builds, ask questions, and discuss feedback with the Piton Studio team.`,
+    '',
+    '## Quick Install (Public Beta)',
+    '',
+    `- **AI Agent Prompt:** ${SITE_META.agentInstallPrompt}`,
+    `- **macOS & Linux:** \`${SITE_META.installUnixCmd}\``,
+    `- **Windows (PowerShell):** \`${SITE_META.installWindowsCmd}\``,
+    '- **Launch:** `piton doctor` then `piton start --open` (auto-syncs `skills/piton` into detected AI harness directories).',
     '',
     '## Core Capabilities (12)',
     '',
@@ -97,13 +107,25 @@ export function buildLlmsFullTxt(baseInput?: string | URL | null): string {
     `Concise Index: ${base}/llms.txt`,
     `Agent Skills Discovery: ${base}${AGENT_SKILLS_INDEX_PATH}`,
     `Terms of Service: ${base}/terms (${base}/terms.md)`,
-    `Pre-Open-Source Beta Discord: ${SITE_META.discordInvite}`,
+    `Latest Beta Releases: ${SITE_META.betaReleaseUrl}`,
+    `Agent Skills Repository: ${SITE_META.betaSkillsUrl}`,
+    `Public Issue Tracker: ${SITE_META.betaIssuesUrl}`,
+    `Community Discord (Optional): ${SITE_META.discordInvite}`,
     'Entity: Pineapple Workshop LLC (Colorado, United States)',
     'Contact: matt@berryhill.dev',
     '',
     '## Overview',
     '',
     'Piton Studio is an open-source, local-first 3D CAD and engineering workbench that runs on your own machine—combining an exact OpenCASCADE (OCCT) B-rep kernel, closed-loop SE(3) assembly solver, 100 m architectural/structural/MEP modeling engine, and LiDAR terrain siting engine. Instead of locking users into a closed chatbot or cloud SaaS CAD suite, Piton Studio exposes a typed MCP server (`piton-mcp`) and companion CLI (`piton`) that plug directly into existing AI coding harnesses.',
+    '',
+    '## Install & Quickstart (Public Beta)',
+    '',
+    'Self-contained local release bundles support Apple Silicon (`darwin-arm64`), Intel Mac (`darwin-x64`), Linux (`linux-x64`, `linux-arm64`), and Windows (`win32-x64`). No account or Discord signup is required.',
+    '',
+    `- **AI Agent Setup:** ${SITE_META.agentInstallPrompt}`,
+    `- **macOS & Linux:** \`${SITE_META.installUnixCmd}\``,
+    `- **Windows (PowerShell):** \`${SITE_META.installWindowsCmd}\``,
+    '- **Verify & Launch:** Run `piton doctor` then `piton start --open`. The installer automatically links `skills/piton/` into `~/.agents/skills/piton` and detected harness directories (`~/.claude/skills/piton`, `~/.codex/skills/piton`, `~/.config/opencode/skills/piton`, `~/.openclaw/skills/piton`).',
     '',
     '## Open 3-Layer Stack',
     '',
@@ -171,8 +193,8 @@ export function buildLlmsFullTxt(baseInput?: string | URL | null): string {
   sections.push('### What CAD, OpenBIM, 3D print, and terrain formats are supported?');
   sections.push('Piton Studio imports native STEP AP214, OpenBIM `.ifc`, `.stl`, `.3mf`, `.glb`, and `.obj` supplier parts (from catalogs like McMaster-Carr, Blum, Hafele, Southco, MISUMI, Simpson Strong-Tie, 80/20, and BIMobject), exports multi-body STEP AP214, ISO A3 Third-Angle SVG/PDF drawings with BOM/Cut Lists, scaled `.stl` kits, and bed-packed `.3mf` Print Plates (`1:1` to `1:40`), and ingests GeoTIFF DTMs, orthophotos, and WGS84 GeoJSON parcels.');
   sections.push('');
-  sections.push('### How do I join the Piton Studio beta?');
-  sections.push(`Piton Studio is currently in its Pre-Open-Source Beta program. Join the official Discord server (${SITE_META.discordInvite}) to receive early local builds and repository access ahead of the public open-source release.`);
+  sections.push('### How do I install and get started with Piton Studio?');
+  sections.push(`Download or run the self-contained public beta installer from ${SITE_META.betaReleaseUrl} (macOS, Linux, or Windows), or paste that release link directly into your AI coding harness so your agent can install Piton, sync \`skills/piton\`, and run \`piton start --open\`. No account or Discord signup is required; you can optionally join Discord (${SITE_META.discordInvite}) or file issues at ${SITE_META.betaIssuesUrl}.`);
   sections.push('');
 
   return sections.join('\n');
@@ -190,6 +212,7 @@ export function buildHomeMarkdown(baseInput?: string | URL | null): string {
     `llms_full_txt: "${base}/llms-full.txt"`,
     `agent_skills: "${base}${AGENT_SKILLS_INDEX_PATH}"`,
     `terms_url: "${base}/terms"`,
+    `beta_releases: "${SITE_META.betaReleaseUrl}"`,
     `beta_discord: "${SITE_META.discordInvite}"`,
     'content_signal: "ai-train=yes, search=yes, ai-input=yes"',
     '---',
@@ -198,7 +221,11 @@ export function buildHomeMarkdown(baseInput?: string | URL | null): string {
     '',
     `Piton Studio is an open-source engineering workbench that runs locally on your own machine—combining an exact OpenCASCADE B-rep kernel, closed-loop SE(3) assembly solver, and LiDAR terrain engine that plugs straight into your existing AI coding harnesses (${SUPPORTED_HARNESSES.join(', ')}).`,
     '',
-    `- **Pre-Open-Source Beta:** [Join Piton Discord](${SITE_META.discordInvite}) for early local builds and repository access.`,
+    `- **Get Started (macOS, Linux & Windows):** [Latest Public Beta Release](${SITE_META.betaReleaseUrl}) (no signup required)`,
+    `- **AI Agent Setup:** ${SITE_META.agentInstallPrompt}`,
+    `- **macOS / Linux:** \`${SITE_META.installUnixCmd} && piton doctor && piton start --open\``,
+    `- **Windows (PowerShell):** \`${SITE_META.installWindowsCmd}; piton doctor; piton start --open\``,
+    `- **Community Discord (Optional):** [Join Piton Discord](${SITE_META.discordInvite}) · [Bug Reports & Issues](${SITE_META.betaIssuesUrl})`,
     `- **Machine-Readable Docs:** [llms.txt](${base}/llms.txt) · [llms-full.txt](${base}/llms-full.txt) · [Agent Skills Index](${base}${AGENT_SKILLS_INDEX_PATH}) · [Terms of Service](${base}/terms.md)`,
     '',
     '## Core Architecture Metrics',
@@ -277,9 +304,12 @@ export function buildHomeMarkdown(baseInput?: string | URL | null): string {
   lines.push('3. **Local CAD & Storage Engine (SQLite + STEP / IFC):** Exact OpenCASCADE B-rep solids, SE(3) assemblies, LiDAR terrain, and immutable local revision history on your machine.');
   lines.push('');
 
-  lines.push('## Pre-Open-Source Beta & Legal');
+  lines.push('## Beta Releases, Community & Legal');
   lines.push('');
-  lines.push(`- **Join Beta (Discord):** ${SITE_META.discordInvite}`);
+  lines.push(`- **Get Started (Latest Beta Releases):** ${SITE_META.betaReleaseUrl}`);
+  lines.push(`- **Agent Skills Pack:** ${SITE_META.betaSkillsUrl}`);
+  lines.push(`- **Bug Reports & Issues:** ${SITE_META.betaIssuesUrl}`);
+  lines.push(`- **Community Discord (Optional):** ${SITE_META.discordInvite}`);
   lines.push(`- **Terms of Service:** ${base}/terms ([Markdown](${base}/terms.md))`);
   lines.push('- **Entity & Contact:** Pineapple Workshop LLC (Colorado, USA) · matt@berryhill.dev');
   lines.push('- **Sample LiDAR Attribution:** Public-domain USGS 3DEP & NAIP imagery (Red Rocks Foothills, CO).');
@@ -323,20 +353,30 @@ export function buildPitonStudioSkillMd(baseInput?: string | URL | null): string
     `  llms_index: ${base}/llms.txt`,
     `  llms_full: ${base}/llms-full.txt`,
     `  terms: ${base}/terms`,
+    `  beta_releases: ${SITE_META.betaReleaseUrl}`,
+    `  beta_skills: ${SITE_META.betaSkillsUrl}`,
     `  beta_discord: ${SITE_META.discordInvite}`,
     '---',
     '',
     '# Piton Studio — Agent Reference Skill',
     '',
-    'Use this skill when a user asks about Piton Studio capabilities, supported CAD/BIM/terrain formats, compatible AI coding harnesses, local data custody, or how to structure CAD automation workflows across Piton Studio\'s 49 typed MCP and CLI tools.',
+    'Use this skill when a user asks about Piton Studio capabilities, installation, supported CAD/BIM/terrain formats, compatible AI coding harnesses, local data custody, or how to structure CAD automation workflows across Piton Studio\'s 49 typed MCP and CLI tools.',
     '',
     '## Product Positioning (Canonical Facts)',
     '',
     '- **What it is:** Open-source, local-first 3D CAD, SE(3) assembly, structural/architectural/MEP, and LiDAR terrain engineering workbench powered by an exact OpenCASCADE (OCCT) B-rep kernel.',
     '- **Execution model:** Runs locally on the user\'s own machine with immutable SQLite WAL project history and zero cloud geometry lock-in.',
     `- **AI Harness Support:** Plugs natively into ${SUPPORTED_HARNESSES.join(', ')}, and any MCP-compatible or CLI agent via \`piton-mcp\` (JSON-RPC) and the \`piton\` CLI using the user\'s own models and subscriptions.`,
-    `- **Access Status:** Pre-Open-Source Beta program via the official Piton Studio Discord (${SITE_META.discordInvite}).`,
+    `- **Access Status:** Public pre-open-source beta with self-contained cross-platform releases (${SITE_META.betaReleaseUrl}); Apache-2.0 binaries & Agent Skills, no Discord or account signup required.`,
     '- **Engineering Notice:** Piton Studio is a design, modeling, and drafting aid; all generated CAD geometry, code checks, schedules, and drawings are review-only and not a substitute for licensed engineering sign-off.',
+    '',
+    '## Install & Setup (macOS, Linux, Windows)',
+    '',
+    `- **Latest Release:** ${SITE_META.betaReleaseUrl}`,
+    `- **macOS & Linux:** \`${SITE_META.installUnixCmd}\``,
+    `- **Windows (PowerShell):** \`${SITE_META.installWindowsCmd}\``,
+    '- **Verify & Launch:** Run `piton doctor` and `piton start --open`. The installer automatically links `skills/piton/` into `~/.agents/skills/piton` and detected harness directories.',
+    `- **Full Modeling Skill Pack:** ${SITE_META.betaSkillsUrl}`,
     '',
     '## Standard Agent-to-CAD Loop (`propose -> inspect -> verify -> commit`)',
     '',
@@ -362,7 +402,10 @@ export function buildPitonStudioSkillMd(baseInput?: string | URL | null): string
     `- Concise AI Index: ${base}/llms.txt`,
     `- Complete Reference: ${base}/llms-full.txt`,
     `- Terms of Service: ${base}/terms`,
-    `- Pre-Open-Source Beta Discord: ${SITE_META.discordInvite}`,
+    `- Latest Beta Releases: ${SITE_META.betaReleaseUrl}`,
+    `- Agent Skills Pack: ${SITE_META.betaSkillsUrl}`,
+    `- Bug Reports & Issues: ${SITE_META.betaIssuesUrl}`,
+    `- Community Discord (Optional): ${SITE_META.discordInvite}`,
     '',
   ];
 

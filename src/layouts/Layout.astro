@@ -131,13 +131,25 @@ const navItems = [
         </nav>
 
         <div class="header-actions">
+          <a
+            href={SITE_META.discordInvite}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-discord btn-sm"
+            data-track-discord="header"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"></path>
+            </svg>
+            <span>Discord</span>
+          </a>
           <button
             type="button"
             class="btn btn-primary btn-sm"
-            data-open-beta-modal="join-beta"
+            data-open-get-started-modal="get-started"
             data-cta-location="header"
           >
-            Join Beta
+            Get Started
           </button>
         </div>
 
@@ -169,11 +181,20 @@ const navItems = [
           <button
             type="button"
             class="btn btn-primary btn-sm"
-            data-open-beta-modal="join-beta"
+            data-open-get-started-modal="get-started"
             data-cta-location="mobile_drawer"
           >
-            Join Beta
+            Get Started
           </button>
+          <a
+            href={SITE_META.discordInvite}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-discord btn-sm"
+            data-track-discord="mobile_drawer"
+          >
+            Join Discord ↗
+          </a>
         </div>
       </div>
     </header>
@@ -217,11 +238,21 @@ const navItems = [
           </div>
 
           <div class="footer-col">
-            <h4>Beta &amp; Legal</h4>
+            <h4>Beta &amp; Community</h4>
             <ul>
               <li>
-                <a href={SITE_META.discordInvite} data-open-beta-modal="join-beta" data-cta-location="footer">
-                  Join Beta
+                <a href={SITE_META.betaReleaseUrl} data-open-get-started-modal="get-started" data-cta-location="footer">
+                  Get Started
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE_META.betaReleaseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-release="footer"
+                >
+                  Latest Beta Release ↗
                 </a>
               </li>
               <li>
@@ -232,6 +263,16 @@ const navItems = [
                   data-track-discord="footer"
                 >
                   Join Piton Discord ↗
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE_META.betaIssuesUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-issues="footer"
+                >
+                  Bug Reports &amp; Issues ↗
                 </a>
               </li>
               <li>
@@ -257,53 +298,216 @@ const navItems = [
 
     <div
       class="beta-modal"
-      id="beta-modal"
+      id="get-started-modal"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="beta-modal-title"
-      aria-describedby="beta-modal-desc"
+      aria-labelledby="get-started-modal-title"
+      aria-describedby="get-started-modal-desc"
     >
-      <div class="beta-modal-dialog">
+      <div class="beta-modal-dialog get-started-dialog">
         <div class="beta-modal-header">
           <span class="kicker" style="margin-bottom: 0;">
             <span class="kicker-dot"></span>
-            <span id="beta-modal-kicker">Pre-Open-Source Beta Program</span>
+            <span id="get-started-modal-kicker">Public Beta · macOS, Linux &amp; Windows</span>
           </span>
-          <button type="button" class="btn btn-ghost btn-sm" id="beta-modal-close" aria-label="Close modal">
+          <button type="button" class="btn btn-ghost btn-sm" id="get-started-modal-close" aria-label="Close modal">
             Close
           </button>
         </div>
         <div class="beta-modal-body">
-          <h2 id="beta-modal-title">Join the Piton Studio beta on Discord.</h2>
-          <p id="beta-modal-desc">
-            Piton Studio is gearing up for its public open-source release. Join our Discord server
-            to enter the pre-open-source beta testing program, get early builds for your machine,
-            connect your existing AI coding harnesses, and give direct feedback to the core team.
-          </p>
-          <div class="beta-modal-pills">
-            <span class="pill pill-orange">Pre-Open-Source Beta</span>
-            <span class="pill pill-cyan">Runs on Your Machine</span>
-            <span class="pill pill-emerald">Bring Your Own AI Harness</span>
+          <div>
+            <h2 id="get-started-modal-title">Get started with Piton Studio in 30 seconds.</h2>
+            <p id="get-started-modal-desc" style="margin-top: 8px;">
+              Self-contained local builds bundle Node.js, OpenCASCADE, Manifold, SQLite, the{' '}
+              <code>piton</code> CLI, <code>piton-mcp</code>, and auto-synced Agent Skills. No signup required.
+            </p>
           </div>
+
+          <div class="install-tabs" role="tablist" aria-label="Installation method">
+            <button
+              type="button"
+              role="tab"
+              class="install-tab"
+              id="install-tab-agent"
+              aria-selected="true"
+              aria-controls="install-panel-agent"
+              data-install-tab="agent"
+            >
+              <span>AI Agent</span>
+              <span class="install-tab-badge">Fastest</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="install-tab"
+              id="install-tab-unix"
+              aria-selected="false"
+              aria-controls="install-panel-unix"
+              data-install-tab="unix"
+            >
+              <span>macOS &amp; Linux</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="install-tab"
+              id="install-tab-windows"
+              aria-selected="false"
+              aria-controls="install-panel-windows"
+              data-install-tab="windows"
+            >
+              <span>Windows</span>
+            </button>
+          </div>
+
+          <div class="install-panel" id="install-panel-agent" role="tabpanel" aria-labelledby="install-tab-agent" data-install-panel="agent">
+            <p class="install-panel-lead">
+              Paste this prompt—or just the release URL—into <strong>Claude Code</strong>, <strong>Codex CLI</strong>,{' '}
+              <strong>OpenCode</strong>, <strong>Antigravity</strong>, <strong>Hermes</strong>, or <strong>OpenClaw</strong>.
+              Your agent downloads the latest release, syncs <code>skills/piton</code>, and starts your local workbench.
+            </p>
+
+            <div class="install-code-card">
+              <div class="install-code-head">
+                <span>Prompt for your AI coding agent</span>
+                <button
+                  type="button"
+                  class="copy-cmd-btn"
+                  data-copy-text={SITE_META.agentInstallPrompt}
+                  data-copy-target="agent_prompt"
+                >
+                  Copy Prompt
+                </button>
+              </div>
+              <pre><code>{SITE_META.agentInstallPrompt}</code></pre>
+            </div>
+
+            <div class="install-url-row">
+              <span class="install-url-label">Or give your agent the release URL directly:</span>
+              <div class="install-url-box">
+                <code>{SITE_META.betaReleaseUrl}</code>
+                <button
+                  type="button"
+                  class="copy-cmd-btn"
+                  data-copy-text={SITE_META.betaReleaseUrl}
+                  data-copy-target="release_url"
+                >
+                  Copy URL
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="install-panel" id="install-panel-unix" role="tabpanel" aria-labelledby="install-tab-unix" data-install-panel="unix" hidden>
+            <p class="install-panel-lead">
+              Supports Apple Silicon (<code>darwin-arm64</code>), Intel Mac (<code>darwin-x64</code>), and Linux (<code>x64</code> / <code>arm64</code>).
+              Automatically links <code>skills/piton</code> into detected AI harness directories.
+            </p>
+            <div class="install-code-card">
+              <div class="install-code-head">
+                <span>Terminal (macOS / Linux)</span>
+                <button
+                  type="button"
+                  class="copy-cmd-btn"
+                  data-copy-text={`${SITE_META.installUnixCmd}\npiton doctor\npiton start --open`}
+                  data-copy-target="unix"
+                >
+                  Copy Commands
+                </button>
+              </div>
+              <pre><code>{`${SITE_META.installUnixCmd}\npiton doctor\npiton start --open`}</code></pre>
+            </div>
+            <p class="install-footnote">
+              macOS Gatekeeper note: early beta binaries are SHA-256 verified and not yet Apple-notarized; if blocked on first launch, run{' '}
+              <code>xattr -dr com.apple.quarantine ~/.piton</code>.
+            </p>
+          </div>
+
+          <div class="install-panel" id="install-panel-windows" role="tabpanel" aria-labelledby="install-tab-windows" data-install-panel="windows" hidden>
+            <p class="install-panel-lead">
+              Supports Windows 64-bit (<code>win32-x64</code>) via PowerShell. Automatically syncs <code>skills/piton</code> into detected AI harness directories.
+            </p>
+            <div class="install-code-card">
+              <div class="install-code-head">
+                <span>PowerShell (Windows)</span>
+                <button
+                  type="button"
+                  class="copy-cmd-btn"
+                  data-copy-text={`${SITE_META.installWindowsCmd}\npiton doctor\npiton start --open`}
+                  data-copy-target="windows"
+                >
+                  Copy Commands
+                </button>
+              </div>
+              <pre><code>{`${SITE_META.installWindowsCmd}\npiton doctor\npiton start --open`}</code></pre>
+            </div>
+            <p class="install-footnote">
+              Early beta archives are SHA-256 checksum verified (<code>SHA256SUMS.txt</code>) and not yet Authenticode-signed.
+            </p>
+          </div>
+
+          <div class="install-steps-strip" aria-label="Local setup summary">
+            <div class="install-step-chip">
+              <span class="install-step-num">01</span>
+              <div>
+                <strong>Installs locally</strong>
+                <span><code>~/.piton/current</code> + CLI &amp; MCP</span>
+              </div>
+            </div>
+            <div class="install-step-chip">
+              <span class="install-step-num">02</span>
+              <div>
+                <strong>Syncs Agent Skills</strong>
+                <span><code>~/.agents/skills/piton</code> &amp; harnesses</span>
+              </div>
+            </div>
+            <div class="install-step-chip">
+              <span class="install-step-num">03</span>
+              <div>
+                <strong>Zero cloud lock-in</strong>
+                <span>Local SQLite history on your machine</span>
+              </div>
+            </div>
+          </div>
+
           <div class="beta-modal-actions">
             <a
-              id="beta-modal-discord-link"
+              id="get-started-release-link"
+              href={SITE_META.betaReleaseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-sm"
+              data-track-release="get_started_modal"
+            >
+              View Latest Release ↗
+            </a>
+            <a
+              id="get-started-discord-link"
               href={SITE_META.discordInvite}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-primary"
-              data-track-discord="beta_modal"
+              class="btn btn-discord btn-sm"
+              data-track-discord="get_started_modal"
             >
-              Join Piton Discord ↗
+              Join Discord (Optional) ↗
             </a>
-            <button type="button" class="btn btn-ghost" data-close-beta-modal>
-              Maybe Later
-            </button>
+            <a
+              href={SITE_META.betaIssuesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost btn-sm"
+              data-track-issues="get_started_modal"
+            >
+              Report Issues ↗
+            </a>
           </div>
           <div class="beta-modal-note">
-            Invite link: <code>discord.gg/xJGBRC7xz</code> · Early beta testers receive repository access &amp; local builds first.
-            By joining the beta or using Piton Studio, you agree to our{' '}
-            <a href="/terms" data-nav-surface="beta_modal">Terms of Service</a>.
+            Public pre-open-source beta (Apache-2.0 binaries &amp; Agent Skills; source opens after beta) ·{' '}
+            <a href={SITE_META.betaSkillsUrl} target="_blank" rel="noopener noreferrer" data-nav-surface="get_started_modal">
+              Browse skills/piton ↗
+            </a>{' '}
+            · By using Piton Studio, you agree to our{' '}
+            <a href="/terms" data-nav-surface="get_started_modal">Terms of Service</a>.
           </div>
         </div>
       </div>
@@ -352,12 +556,14 @@ const navItems = [
           });
         });
 
-        // Pre-Open-Source Beta modal triggers, dismiss & Cloudflare Web Analytics SPA funnel tracking
-        const betaModal = document.getElementById('beta-modal');
-        const betaClose = document.getElementById('beta-modal-close');
-        const betaDiscordLink = document.getElementById('beta-modal-discord-link');
-        let lastBetaLocation = 'unknown';
-        let betaReturnUrl = window.location.pathname.startsWith('/join-beta')
+        // Get Started modal triggers, tabs, copy buttons, dismiss & Cloudflare Web Analytics SPA funnel tracking
+        const getStartedModal = document.getElementById('get-started-modal');
+        const getStartedClose = document.getElementById('get-started-modal-close');
+        const installTabs = Array.from(document.querySelectorAll('[data-install-tab]'));
+        const installPanels = Array.from(document.querySelectorAll('[data-install-panel]'));
+        const isModalPath = (p) => p.startsWith('/get-started') || p.startsWith('/join-beta');
+        let lastModalLocation = 'unknown';
+        let modalReturnUrl = isModalPath(window.location.pathname)
           ? '/'
           : `${window.location.pathname}${window.location.search}${window.location.hash}`;
 
@@ -371,29 +577,113 @@ const navItems = [
           }
         };
 
-        const openBetaModal = (location, pushRoute = true) => {
-          if (!betaModal) return;
-          lastBetaLocation = location || 'unknown';
-          if (!window.location.pathname.startsWith('/join-beta')) {
-            betaReturnUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+        const pushTransientFunnelPath = (path) => {
+          const prevUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+          pushFunnelPath(path);
+          window.setTimeout(() => {
+            if (window.location.pathname === path) {
+              try {
+                window.history.replaceState(null, '', prevUrl || '/');
+              } catch {
+                // Ignore History API errors
+              }
+            }
+          }, 1200);
+        };
+
+        const activateInstallTab = (tabId, shouldTrack = true) => {
+          installTabs.forEach((tab) => {
+            tab.setAttribute('aria-selected', String(tab.getAttribute('data-install-tab') === tabId));
+          });
+          installPanels.forEach((panel) => {
+            panel.hidden = panel.getAttribute('data-install-panel') !== tabId;
+          });
+          if (shouldTrack) {
+            track('get_started_tab_select', { tab: tabId, cta_location: lastModalLocation });
           }
-          track('join_beta_click', { cta_location: lastBetaLocation });
-          if (pushRoute) pushFunnelPath('/join-beta');
+        };
+
+        installTabs.forEach((tab, idx) => {
+          tab.addEventListener('click', () => {
+            const tabId = tab.getAttribute('data-install-tab') || 'agent';
+            activateInstallTab(tabId, true);
+          });
+          tab.addEventListener('keydown', (e) => {
+            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+            e.preventDefault();
+            const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + installTabs.length) % installTabs.length;
+            const nextTab = installTabs[nextIdx];
+            if (nextTab) {
+              const tabId = nextTab.getAttribute('data-install-tab') || 'agent';
+              activateInstallTab(tabId, true);
+              nextTab.focus();
+            }
+          });
+        });
+
+        const copyToClipboard = async (text) => {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(text);
+            return;
+          }
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        };
+
+        document.querySelectorAll('[data-copy-text]').forEach((copyBtn) => {
+          let resetTimer = 0;
+          const originalLabel = copyBtn.textContent || 'Copy';
+          copyBtn.addEventListener('click', async () => {
+            const text = copyBtn.getAttribute('data-copy-text') || '';
+            const target = copyBtn.getAttribute('data-copy-target') || 'unknown';
+            try {
+              await copyToClipboard(text);
+              copyBtn.textContent = 'Copied ✓';
+              copyBtn.classList.add('is-copied');
+              window.clearTimeout(resetTimer);
+              resetTimer = window.setTimeout(() => {
+                copyBtn.textContent = originalLabel;
+                copyBtn.classList.remove('is-copied');
+              }, 1800);
+              track('install_command_copy', { target, cta_location: lastModalLocation });
+              pushTransientFunnelPath(`/get-started/copy-${target.replace(/_/g, '-')}`);
+            } catch {
+              copyBtn.textContent = 'Select & Copy';
+            }
+          });
+        });
+
+        const openGetStartedModal = (location, pushRoute = true) => {
+          if (!getStartedModal) return;
+          lastModalLocation = location || 'unknown';
+          if (!isModalPath(window.location.pathname)) {
+            modalReturnUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+          }
+          track('get_started_click', { cta_location: lastModalLocation });
+          if (pushRoute) pushFunnelPath('/get-started');
           if (drawer && drawer.classList.contains('open')) {
             drawer.classList.remove('open');
             if (btn) btn.setAttribute('aria-expanded', 'false');
           }
-          betaModal.classList.add('open');
-          if (betaDiscordLink) betaDiscordLink.focus();
+          getStartedModal.classList.add('open');
+          const activeTab = getStartedModal.querySelector('[data-install-tab][aria-selected="true"]');
+          if (activeTab instanceof HTMLElement) activeTab.focus();
         };
 
-        const closeBetaModal = (method, fromPopstate = false) => {
-          if (betaModal && betaModal.classList.contains('open')) {
-            betaModal.classList.remove('open');
-            track('beta_modal_dismiss', { method: method || 'unknown', cta_location: lastBetaLocation });
-            if (!fromPopstate && window.location.pathname.startsWith('/join-beta')) {
+        const closeGetStartedModal = (method, fromPopstate = false) => {
+          if (getStartedModal && getStartedModal.classList.contains('open')) {
+            getStartedModal.classList.remove('open');
+            track('get_started_modal_dismiss', { method: method || 'unknown', cta_location: lastModalLocation });
+            if (!fromPopstate && isModalPath(window.location.pathname)) {
               try {
-                window.history.replaceState(null, '', betaReturnUrl || '/');
+                window.history.replaceState(null, '', modalReturnUrl || '/');
               } catch {
                 // Ignore History API errors
               }
@@ -401,10 +691,30 @@ const navItems = [
           }
         };
 
-        document.querySelectorAll('[data-open-beta-modal]').forEach((trigger) => {
+        document.querySelectorAll('[data-open-get-started-modal]').forEach((trigger) => {
           trigger.addEventListener('click', (e) => {
             e.preventDefault();
-            openBetaModal(trigger.getAttribute('data-cta-location') || 'unknown');
+            openGetStartedModal(trigger.getAttribute('data-cta-location') || 'unknown');
+          });
+        });
+
+        document.querySelectorAll('[data-track-release]').forEach((link) => {
+          link.addEventListener('click', () => {
+            const loc = link.getAttribute('data-track-release') || 'unknown';
+            track('beta_release_click', {
+              cta_location: loc,
+              opener_location: lastModalLocation,
+            });
+            pushTransientFunnelPath(loc === 'get_started_modal' ? '/get-started/release' : `/get-started/release-${loc}`);
+          });
+        });
+
+        document.querySelectorAll('[data-track-issues]').forEach((link) => {
+          link.addEventListener('click', () => {
+            track('beta_issues_click', {
+              cta_location: link.getAttribute('data-track-issues') || 'unknown',
+              opener_location: lastModalLocation,
+            });
           });
         });
 
@@ -413,47 +723,39 @@ const navItems = [
             const loc = link.getAttribute('data-track-discord') || 'unknown';
             track('discord_invite_click', {
               cta_location: loc,
-              opener_location: lastBetaLocation,
+              opener_location: lastModalLocation,
             });
-            if (loc === 'beta_modal') {
-              pushFunnelPath('/join-beta/discord');
-            } else {
-              const prevUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-              pushFunnelPath('/join-beta/discord-footer');
-              window.setTimeout(() => {
-                if (window.location.pathname === '/join-beta/discord-footer') {
-                  try {
-                    window.history.replaceState(null, '', prevUrl || '/');
-                  } catch {
-                    // Ignore History API errors
-                  }
-                }
-              }, 1200);
-            }
+            pushTransientFunnelPath(
+              loc === 'get_started_modal' ? '/get-started/discord' : `/get-started/discord-${loc.replace(/_/g, '-')}`
+            );
           });
         });
 
-        if (betaClose) betaClose.addEventListener('click', () => closeBetaModal('close_button'));
-        document.querySelectorAll('[data-close-beta-modal]').forEach((el) => {
-          el.addEventListener('click', () => closeBetaModal('later_button'));
+        if (getStartedClose) getStartedClose.addEventListener('click', () => closeGetStartedModal('close_button'));
+        document.querySelectorAll('[data-close-get-started-modal]').forEach((el) => {
+          el.addEventListener('click', () => closeGetStartedModal('later_button'));
         });
-        if (betaModal) {
-          betaModal.addEventListener('click', (e) => {
-            if (e.target === betaModal) closeBetaModal('backdrop');
+        if (getStartedModal) {
+          getStartedModal.addEventListener('click', (e) => {
+            if (e.target === getStartedModal) closeGetStartedModal('backdrop');
           });
         }
         window.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') closeBetaModal('escape');
+          if (e.key === 'Escape') closeGetStartedModal('escape');
         });
         window.addEventListener('popstate', () => {
-          if (betaModal && betaModal.classList.contains('open') && !window.location.pathname.startsWith('/join-beta')) {
-            closeBetaModal('browser_back', true);
-          } else if (betaModal && !betaModal.classList.contains('open') && window.location.pathname === '/join-beta') {
-            openBetaModal('browser_forward', false);
+          if (getStartedModal && getStartedModal.classList.contains('open') && !isModalPath(window.location.pathname)) {
+            closeGetStartedModal('browser_back', true);
+          } else if (
+            getStartedModal &&
+            !getStartedModal.classList.contains('open') &&
+            (window.location.pathname === '/get-started' || window.location.pathname === '/join-beta')
+          ) {
+            openGetStartedModal('browser_forward', false);
           }
         });
-        if (window.location.pathname === '/join-beta') {
-          openBetaModal('direct_url', false);
+        if (window.location.pathname === '/get-started' || window.location.pathname === '/join-beta') {
+          openGetStartedModal('direct_url', false);
         }
 
         // Scroll depth milestones (once per milestone per pageview)

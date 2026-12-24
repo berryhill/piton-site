@@ -74,12 +74,16 @@ test('flagship build outputs index.html, terms/index.html, sitemap, robots.txt, 
   const llms = fs.readFileSync(path.join(distDir, 'llms.txt'), 'utf8');
   assert.match(llms, /# Piton Studio/);
   assert.match(llms, /https:\/\/pitonstudio\.com\/llms-full\.txt/);
+  assert.match(llms, /https:\/\/github\.com\/berryhill\/piton-beta\/releases\/latest/);
+  assert.match(llms, /install\.sh/);
+  assert.match(llms, /install\.ps1/);
   assert.match(llms, /49 typed MCP and CLI tools/);
 
   const llmsFull = fs.readFileSync(path.join(distDir, 'llms-full.txt'), 'utf8');
   assert.match(llmsFull, /piton_propose_features/);
   assert.match(llmsFull, /piton_import_cad/);
   assert.match(llmsFull, /piton_export_print_plates/);
+  assert.match(llmsFull, /https:\/\/github\.com\/berryhill\/piton-beta\/releases\/latest/);
   assert.ok(!llmsFull.includes('<code>'), 'llms-full.txt must strip HTML <code> tags into clean Markdown');
 
   // Verify JSON-LD structured data parses cleanly and contains SoftwareApplication + FAQPage
@@ -120,6 +124,7 @@ test('agent-ready Markdown twins, Agent Skills Discovery v0.2.0 manifest, WebMCP
   // Markdown twins exist, carry frontmatter, and achieve substantial byte reduction over HTML
   assert.match(indexMd, /^---\n[\s\S]*canonical: "https:\/\/pitonstudio\.com\/"[\s\S]*---/);
   assert.match(indexMd, /# Piton Studio/);
+  assert.match(indexMd, /https:\/\/github\.com\/berryhill\/piton-beta\/releases\/latest/);
   assert.match(indexMd, /piton_propose_features/);
   assert.match(indexMd, /piton_export_print_plates/);
   assert.ok(
@@ -163,6 +168,7 @@ test('agent-ready Markdown twins, Agent Skills Discovery v0.2.0 manifest, WebMCP
   assert.equal(pitonSkill.digest, actualDigest, 'Agent Skills index.json SHA-256 digest must match SKILL.md bytes');
   const skillText = skillBytes.toString('utf8');
   assert.match(skillText, /^---\nname: piton-studio\n/);
+  assert.match(skillText, /https:\/\/github\.com\/berryhill\/piton-beta\/releases\/latest/);
   assert.match(skillText, /piton_propose_features/);
 
   // Generated Nginx x-markdown-tokens map
@@ -190,6 +196,9 @@ test('agent-ready Markdown twins, Agent Skills Discovery v0.2.0 manifest, WebMCP
   assert.match(nginxConf, /add_header x-markdown-tokens \$md_tokens always;/);
   assert.match(nginxConf, /location = \/\.well-known\/agent-skills\/index\.json/);
   assert.match(nginxConf, /location ~\* \\\.md\$/);
+  assert.match(nginxConf, /location ~ \^\/\(get-started\(\/copy-\[a-z-\]\+\)\?\|join-beta\)\$/);
+  assert.match(nginxConf, /location ~ \^\/\(get-started\|join-beta\)\/discord/);
+  assert.match(nginxConf, /location ~ \^\/get-started\/release/);
 });
 
 test('all real captured Piton workbench WebP images exist (using USGS 3DEP terrain, zero Azuero image)', () => {
@@ -202,7 +211,7 @@ test('all real captured Piton workbench WebP images exist (using USGS 3DEP terra
   assert.ok(!fs.existsSync(path.join(distDir, 'images/template-azuero-terrain.webp')), 'Retired Azuero terrain image must be removed');
 });
 
-test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, 12 capability cards, 6 harnesses, and 49 MCP tools', () => {
+test('landing page ships Get Started install modal, separate Discord CTAs, auto-tour hero, USGS LiDAR, 12 capability cards, 6 harnesses, and 49 MCP tools', () => {
   const html = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
   assert.match(html, /Piton Studio/);
   assert.match(html, /3D CAD built for <span class="hero-accent">humans and AI agents\.<\/span>/);
@@ -211,12 +220,24 @@ test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, 12 capa
   assert.match(html, /Hawaiian Sling Assembly/);
   assert.match(html, /Studio Garage \+ Studio V2\.1/);
   assert.match(html, /id="workflow-lightbox"/);
-  assert.match(html, /id="beta-modal"/);
-  assert.match(html, /\/join-beta\/discord/);
-  assert.match(html, /\/join-beta\/discord-footer/);
+  assert.match(html, /id="get-started-modal"/);
+  assert.match(html, /data-open-get-started-modal="get-started"/);
+  assert.match(html, />Get Started</);
+  assert.match(html, /data-install-tab="agent"/);
+  assert.match(html, /data-install-tab="unix"/);
+  assert.match(html, /data-install-tab="windows"/);
+  assert.match(html, /https:\/\/github\.com\/berryhill\/piton-beta\/releases\/latest/);
+  assert.match(html, /install\.sh/);
+  assert.match(html, /install\.ps1/);
+  assert.match(html, /piton doctor/);
+  assert.match(html, /piton start --open/);
+  assert.match(html, /\/get-started\/discord/);
+  assert.match(html, /\/get-started\/release/);
   assert.match(html, /https:\/\/discord\.gg\/xJGBRC7xz/);
-  assert.match(html, /data-open-beta-modal="join-beta"/);
-  assert.match(html, />Join Beta</);
+  assert.match(html, /data-track-discord="header"/);
+  assert.match(html, /data-track-discord="hero"/);
+  assert.match(html, /data-track-discord="closing_cta"/);
+  assert.match(html, /data-track-discord="get_started_modal"/);
   assert.match(html, /id="tour-play-toggle"/);
   assert.match(html, /id="tour-zoom-toggle"/);
   assert.match(html, /01 \/ 12 ·/);
@@ -253,9 +274,12 @@ test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, 12 capa
     '#capabilities section must appear before #agent-loop'
   );
   for (const ev of [
-    'join_beta_click',
+    'get_started_click',
+    'get_started_tab_select',
+    'install_command_copy',
+    'beta_release_click',
     'discord_invite_click',
-    'beta_modal_dismiss',
+    'get_started_modal_dismiss',
     'workbench_tour_select',
     'workbench_tour_toggle',
     'agent_loop_select',
@@ -322,7 +346,7 @@ test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, 12 capa
   }
 });
 
-test('built site omits Azuero references, hidden subpage links, install docs, internal safety flags, browser-only framing, and leaks', () => {
+test('built site omits Azuero references, hidden subpage links, source build docs, internal safety flags, browser-only framing, and leaks', () => {
   const forbidden = [
     // Non-owned terrain reference
     'Azuero',
@@ -339,7 +363,7 @@ test('built site omits Azuero references, hidden subpage links, install docs, in
     'static_creds',
     'ghp_',
     'sk-ant-',
-    // Hidden subpages, install instructions, internal safety flags & browser-only positioning
+    // Hidden subpages, source-build internals, internal safety flags & browser-only positioning
     'Run Locally',
     'No Python environment',
     'Runs in Browser',
@@ -363,10 +387,9 @@ test('built site omits Azuero references, hidden subpage links, install docs, in
     'fabrication_release',
     'machine_actuation',
     'Zero silent release',
-    'Get Started',
     'GitHub ↗',
     'data-open-beta-modal="github"',
-    'data-open-beta-modal="get-started"',
+    'data-open-beta-modal="join-beta"',
     'Session Resume',
     'Integration Notes',
     'Warm --resume',
