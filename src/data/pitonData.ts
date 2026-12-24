@@ -3,6 +3,16 @@ export const SITE_META = {
   shortName: 'Piton',
   tagline: 'Open-source, local-first parametric CAD, LiDAR terrain, and AI-agent engineering workbench.',
   discordInvite: 'https://discord.gg/xJGBRC7xz',
+  betaRepoUrl: 'https://github.com/berryhill/piton-beta',
+  betaReleaseUrl: 'https://github.com/berryhill/piton-beta/releases/latest',
+  betaIssuesUrl: 'https://github.com/berryhill/piton-beta/issues',
+  betaSkillsUrl: 'https://github.com/berryhill/piton-beta/tree/main/skills/piton',
+  betaHarnessSetupUrl: 'https://github.com/berryhill/piton-beta/blob/main/skills/piton/references/harness-setup.md',
+  getStartedMarkdownUrl: 'https://pitonstudio.com/get-started.md',
+  installUnixCmd: 'curl -fsSL https://github.com/berryhill/piton-beta/releases/latest/download/install.sh | sh',
+  installWindowsCmd: 'irm https://github.com/berryhill/piton-beta/releases/latest/download/install.ps1 | iex',
+  agentInstallPrompt:
+    'Read https://pitonstudio.com/get-started.md and set up Piton Studio on this machine: install the latest release from https://github.com/berryhill/piton-beta/releases/latest, verify with `piton doctor` (add `~/.local/bin` to PATH if needed), follow `~/.piton/current/skills/piton/references/harness-setup.md` to configure `piton-mcp` for my harness, start `piton start --open` in the background, and confirm `piton sessions` is connected so we can start modeling.',
   siteUrl: 'https://pitonstudio.com',
 };
 

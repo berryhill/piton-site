@@ -58,6 +58,7 @@ test('flagship build outputs index.html, terms/index.html, sitemap, robots.txt, 
   const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
   assert.match(sitemap, /https:\/\/pitonstudio\.com\//);
   assert.match(sitemap, /https:\/\/pitonstudio\.com\/terms/);
+  assert.match(sitemap, /https:\/\/pitonstudio\.com\/get-started\.md/);
   assert.match(sitemap, /https:\/\/pitonstudio\.com\/llms\.txt/);
   assert.match(sitemap, /https:\/\/pitonstudio\.com\/llms-full\.txt/);
   assert.match(sitemap, /<image:loc>https:\/\/pitonstudio\.com\/images\/workflow-ai-diagrams\.webp<\/image:loc>/);
@@ -74,12 +75,16 @@ test('flagship build outputs index.html, terms/index.html, sitemap, robots.txt, 
   const llms = fs.readFileSync(path.join(distDir, 'llms.txt'), 'utf8');
   assert.match(llms, /# Piton Studio/);
   assert.match(llms, /https:\/\/pitonstudio\.com\/llms-full\.txt/);
+  assert.match(llms, /https:\/\/github\.com\/berryhill\/piton-beta\/releases\/latest/);
+  assert.match(llms, /install\.sh/);
+  assert.match(llms, /install\.ps1/);
   assert.match(llms, /49 typed MCP and CLI tools/);
 
   const llmsFull = fs.readFileSync(path.join(distDir, 'llms-full.txt'), 'utf8');
   assert.match(llmsFull, /piton_propose_features/);
   assert.match(llmsFull, /piton_import_cad/);
   assert.match(llmsFull, /piton_export_print_plates/);
+  assert.match(llmsFull, /https:\/\/github\.com\/berryhill\/piton-beta\/releases\/latest/);
   assert.ok(!llmsFull.includes('<code>'), 'llms-full.txt must strip HTML <code> tags into clean Markdown');
 
   // Verify JSON-LD structured data parses cleanly and contains SoftwareApplication + FAQPage
@@ -110,6 +115,7 @@ test('flagship build outputs index.html, terms/index.html, sitemap, robots.txt, 
 test('agent-ready Markdown twins, Agent Skills Discovery v0.2.0 manifest, WebMCP, Terms JSON-LD, and Nginx config are valid', () => {
   const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
   const indexMd = fs.readFileSync(path.join(distDir, 'index.md'), 'utf8');
+  const getStartedMd = fs.readFileSync(path.join(distDir, 'get-started.md'), 'utf8');
   const termsHtml = fs.readFileSync(path.join(distDir, 'terms/index.html'), 'utf8');
   const termsMd = fs.readFileSync(path.join(distDir, 'terms.md'), 'utf8');
 
@@ -120,6 +126,7 @@ test('agent-ready Markdown twins, Agent Skills Discovery v0.2.0 manifest, WebMCP
   // Markdown twins exist, carry frontmatter, and achieve substantial byte reduction over HTML
   assert.match(indexMd, /^---\n[\s\S]*canonical: "https:\/\/pitonstudio\.com\/"[\s\S]*---/);
   assert.match(indexMd, /# Piton Studio/);
+  assert.match(indexMd, /https:\/\/github\.com\/berryhill\/piton-beta\/releases\/latest/);
   assert.match(indexMd, /piton_propose_features/);
   assert.match(indexMd, /piton_export_print_plates/);
   assert.ok(
@@ -134,6 +141,16 @@ test('agent-ready Markdown twins, Agent Skills Discovery v0.2.0 manifest, WebMCP
     Buffer.byteLength(termsMd, 'utf8') < Buffer.byteLength(termsHtml, 'utf8') * 0.65,
     'terms.md should be substantially smaller than terms/index.html'
   );
+
+  // Agentic Get Started setup runbook (/get-started.md)
+  assert.match(getStartedMd, /^---\n[\s\S]*markdown_url: "https:\/\/pitonstudio\.com\/get-started\.md"[\s\S]*---/);
+  assert.match(getStartedMd, /# Get Started with Piton Studio \(Agentic Setup Runbook\)/);
+  assert.match(getStartedMd, /install\.sh/);
+  assert.match(getStartedMd, /install\.ps1/);
+  assert.match(getStartedMd, /export PATH="\$HOME\/\.local\/bin:\$PATH"/);
+  assert.match(getStartedMd, /harness-setup\.md/);
+  assert.match(getStartedMd, /Non-Blocking for Agents/);
+  assert.match(getStartedMd, /piton sessions/);
 
   // Terms page WebPage JSON-LD
   const termsLdMatch = termsHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
@@ -163,6 +180,7 @@ test('agent-ready Markdown twins, Agent Skills Discovery v0.2.0 manifest, WebMCP
   assert.equal(pitonSkill.digest, actualDigest, 'Agent Skills index.json SHA-256 digest must match SKILL.md bytes');
   const skillText = skillBytes.toString('utf8');
   assert.match(skillText, /^---\nname: piton-studio\n/);
+  assert.match(skillText, /https:\/\/github\.com\/berryhill\/piton-beta\/releases\/latest/);
   assert.match(skillText, /piton_propose_features/);
 
   // Generated Nginx x-markdown-tokens map
@@ -170,6 +188,7 @@ test('agent-ready Markdown twins, Agent Skills Discovery v0.2.0 manifest, WebMCP
   assert.ok(fs.existsSync(tokenMapPath), 'Missing .generated/md-tokens.map');
   const tokenMap = fs.readFileSync(tokenMapPath, 'utf8');
   assert.match(tokenMap, /"\/index\.md" "[1-9][0-9]*"/);
+  assert.match(tokenMap, /"\/get-started\.md" "[1-9][0-9]*"/);
   assert.match(tokenMap, /"\/terms\.md" "[1-9][0-9]*"/);
   assert.match(tokenMap, /"\/\.well-known\/agent-skills\/piton-studio\/SKILL\.md" "[1-9][0-9]*"/);
 
@@ -179,17 +198,22 @@ test('agent-ready Markdown twins, Agent Skills Discovery v0.2.0 manifest, WebMCP
   assert.match(indexHtml, /document\.modelContext \|\| navigator\.modelContext/);
   assert.match(indexHtml, /name: 'get_piton_overview'/);
   assert.match(indexHtml, /name: 'search_piton_mcp_tools'/);
+  assert.match(indexHtml, /name: 'get_install_runbook'/);
   assert.match(indexHtml, /name: 'get_beta_access_info'/);
 
   // Nginx agent-readiness directives
   const nginxConf = fs.readFileSync(path.join(rootDir, 'nginx.conf'), 'utf8');
   assert.match(nginxConf, /charset utf-8;/);
   assert.match(nginxConf, /map \$http_accept \$wants_markdown/);
+  assert.match(nginxConf, /"1:\/get-started" "\/get-started\.md";/);
   assert.match(nginxConf, /add_header Vary "Accept" always;/);
   assert.match(nginxConf, /add_header Content-Signal "ai-train=yes, search=yes, ai-input=yes" always;/);
   assert.match(nginxConf, /add_header x-markdown-tokens \$md_tokens always;/);
   assert.match(nginxConf, /location = \/\.well-known\/agent-skills\/index\.json/);
   assert.match(nginxConf, /location ~\* \\\.md\$/);
+  assert.match(nginxConf, /location ~ \^\/\(get-started\(\/copy-\[a-z-\]\+\)\?\|join-beta\)\$/);
+  assert.match(nginxConf, /location ~ \^\/\(get-started\|join-beta\)\/discord/);
+  assert.match(nginxConf, /location ~ \^\/get-started\/release/);
 });
 
 test('all real captured Piton workbench WebP images exist (using USGS 3DEP terrain, zero Azuero image)', () => {
@@ -202,7 +226,7 @@ test('all real captured Piton workbench WebP images exist (using USGS 3DEP terra
   assert.ok(!fs.existsSync(path.join(distDir, 'images/template-azuero-terrain.webp')), 'Retired Azuero terrain image must be removed');
 });
 
-test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, 12 capability cards, 6 harnesses, and 49 MCP tools', () => {
+test('landing page ships Get Started install modal, separate Discord CTAs, auto-tour hero, USGS LiDAR, 12 capability cards, 6 harnesses, and 49 MCP tools', () => {
   const html = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
   assert.match(html, /Piton Studio/);
   assert.match(html, /3D CAD built for <span class="hero-accent">humans and AI agents\.<\/span>/);
@@ -211,12 +235,24 @@ test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, 12 capa
   assert.match(html, /Hawaiian Sling Assembly/);
   assert.match(html, /Studio Garage \+ Studio V2\.1/);
   assert.match(html, /id="workflow-lightbox"/);
-  assert.match(html, /id="beta-modal"/);
-  assert.match(html, /\/join-beta\/discord/);
-  assert.match(html, /\/join-beta\/discord-footer/);
+  assert.match(html, /id="get-started-modal"/);
+  assert.match(html, /data-open-get-started-modal="get-started"/);
+  assert.match(html, />Get Started</);
+  assert.match(html, /data-install-tab="agent"/);
+  assert.match(html, /data-install-tab="unix"/);
+  assert.match(html, /data-install-tab="windows"/);
+  assert.match(html, /https:\/\/github\.com\/berryhill\/piton-beta\/releases\/latest/);
+  assert.match(html, /install\.sh/);
+  assert.match(html, /install\.ps1/);
+  assert.match(html, /piton doctor/);
+  assert.match(html, /piton start --open/);
+  assert.match(html, /\/get-started\/discord/);
+  assert.match(html, /\/get-started\/release/);
   assert.match(html, /https:\/\/discord\.gg\/xJGBRC7xz/);
-  assert.match(html, /data-open-beta-modal="join-beta"/);
-  assert.match(html, />Join Beta</);
+  assert.match(html, /data-track-discord="header"/);
+  assert.match(html, /data-track-discord="hero"/);
+  assert.match(html, /data-track-discord="closing_cta"/);
+  assert.match(html, /data-track-discord="get_started_modal"/);
   assert.match(html, /id="tour-play-toggle"/);
   assert.match(html, /id="tour-zoom-toggle"/);
   assert.match(html, /01 \/ 12 ·/);
@@ -253,9 +289,12 @@ test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, 12 capa
     '#capabilities section must appear before #agent-loop'
   );
   for (const ev of [
-    'join_beta_click',
+    'get_started_click',
+    'get_started_tab_select',
+    'install_command_copy',
+    'beta_release_click',
     'discord_invite_click',
-    'beta_modal_dismiss',
+    'get_started_modal_dismiss',
     'workbench_tour_select',
     'workbench_tour_toggle',
     'agent_loop_select',
@@ -322,7 +361,7 @@ test('landing page ships Beta Discord modal, auto-tour hero, USGS LiDAR, 12 capa
   }
 });
 
-test('built site omits Azuero references, hidden subpage links, install docs, internal safety flags, browser-only framing, and leaks', () => {
+test('built site omits Azuero references, hidden subpage links, source build docs, internal safety flags, browser-only framing, and leaks', () => {
   const forbidden = [
     // Non-owned terrain reference
     'Azuero',
@@ -339,7 +378,7 @@ test('built site omits Azuero references, hidden subpage links, install docs, in
     'static_creds',
     'ghp_',
     'sk-ant-',
-    // Hidden subpages, install instructions, internal safety flags & browser-only positioning
+    // Hidden subpages, source-build internals, internal safety flags & browser-only positioning
     'Run Locally',
     'No Python environment',
     'Runs in Browser',
@@ -363,10 +402,9 @@ test('built site omits Azuero references, hidden subpage links, install docs, in
     'fabrication_release',
     'machine_actuation',
     'Zero silent release',
-    'Get Started',
     'GitHub ↗',
     'data-open-beta-modal="github"',
-    'data-open-beta-modal="get-started"',
+    'data-open-beta-modal="join-beta"',
     'Session Resume',
     'Integration Notes',
     'Warm --resume',
@@ -397,6 +435,7 @@ test('all internal links and image src paths resolve cleanly', () => {
     '/llms.txt',
     '/llms-full.txt',
     '/index.md',
+    '/get-started.md',
     '/terms.md',
     '/.well-known/agent-skills/index.json',
   ]);
