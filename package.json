@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Piton Studio — open-source browser-local CAD, LiDAR terrain, and AI-agent engineering workbench website",
+  "description": "Piton Studio — open-source local-first 3D CAD, LiDAR terrain, and AI-agent engineering workbench website",
   "engines": {
     "node": ">=22.22.0 <23",
     "npm": ">=10"

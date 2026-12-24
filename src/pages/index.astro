@@ -504,13 +504,23 @@ const homeJsonLd = {
                 </button>
               ))}
             </div>
-            <label class="sr-only" for="tool-search">Search MCP tools</label>
-            <input
-              id="tool-search"
-              type="search"
-              class="search-input"
-              placeholder="Filter by tool name or keyword..."
-            />
+            <form
+              class="tool-search-form"
+              id="tool-search-form"
+              toolname="filter_piton_mcp_tools"
+              tooldescription="Filter the 49 shipped piton-mcp and piton CLI tools displayed in the Piton Studio tool catalog by keyword."
+              action="#tools-drawer"
+            >
+              <label class="sr-only" for="tool-search">Search MCP tools</label>
+              <input
+                id="tool-search"
+                name="query"
+                type="search"
+                class="search-input"
+                placeholder="Filter by tool name or keyword..."
+                toolparamdescription="Keyword, tool name, or domain to filter the 49 piton-mcp and piton CLI tools."
+              />
+            </form>
           </div>
 
           <div class="table-wrap">
@@ -877,6 +887,16 @@ const homeJsonLd = {
         });
       });
 
+      const searchForm = document.getElementById('tool-search-form');
+      if (searchForm) {
+        searchForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (toolsDrawer && !toolsDrawer.open) toolsDrawer.open = true;
+          query = (searchInput && 'value' in searchInput ? String(searchInput.value) : '').trim().toLowerCase();
+          applyFilter();
+        });
+      }
+
       if (searchInput) {
         searchInput.addEventListener('input', (e) => {
           query = (e.target.value || '').trim().toLowerCase();
@@ -887,6 +907,97 @@ const homeJsonLd = {
               emit('mcp_tool_search', { query_length: query.length, result_count: visibleCount });
             }, 600);
           }
+        });
+      }
+
+      // Progressive WebMCP tool registration (W3C document.modelContext / legacy navigator.modelContext)
+      const modelContext = document.modelContext || navigator.modelContext;
+      if (modelContext && typeof modelContext.registerTool === 'function') {
+        const readToolsFromDom = () =>
+          Array.from(rows).map((row) => {
+            const cells = row.querySelectorAll('td');
+            return {
+              category: row.getAttribute('data-row-cat') || '',
+              mcpTool: (cells[1]?.textContent || '').trim(),
+              cliEquiv: (cells[2]?.textContent || '').trim(),
+              purpose: (cells[3]?.textContent || '').trim(),
+            };
+          });
+
+        const safeRegister = (tool) => {
+          try {
+            modelContext.registerTool(tool);
+          } catch {
+            // Ignore duplicate registration or unsupported browser draft variations
+          }
+        };
+
+        safeRegister({
+          name: 'get_piton_overview',
+          description:
+            'Return structured facts about Piton Studio: open-source local-first OpenCASCADE 3D CAD workbench, 12 engineering capabilities, 6 supported AI coding harnesses, open interchange formats, and machine-readable documentation URLs.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          execute: async () => ({
+            brand: 'Piton Studio',
+            positioning:
+              'Open-source, local-first 3D CAD, SE(3) assembly, architectural/structural/MEP, and LiDAR terrain engineering workbench running on your own machine with native MCP & CLI support.',
+            supportedHarnesses: ['Claude Code', 'Codex CLI', 'OpenCode CLI', 'Antigravity', 'Hermes', 'OpenClaw'],
+            mcpToolCount: rows.length,
+            docs: {
+              homepageMarkdown: 'https://pitonstudio.com/index.md',
+              llmsTxt: 'https://pitonstudio.com/llms.txt',
+              llmsFullTxt: 'https://pitonstudio.com/llms-full.txt',
+              agentSkillsIndex: 'https://pitonstudio.com/.well-known/agent-skills/index.json',
+              terms: 'https://pitonstudio.com/terms',
+              termsMarkdown: 'https://pitonstudio.com/terms.md',
+            },
+            betaDiscord: 'https://discord.gg/xJGBRC7xz',
+          }),
+        });
+
+        safeRegister({
+          name: 'search_piton_mcp_tools',
+          description:
+            'Search and filter the 49 shipped piton-mcp JSON-RPC tools and piton CLI equivalents by optional domain category and keyword query.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              category: {
+                type: 'string',
+                enum: ['All', 'Parts', 'Assemblies', 'Architecture & MEP', 'Verification', 'Library & Rules', 'Terrain', 'Viewport & Exports'],
+                description: 'Optional domain filter (defaults to All).',
+              },
+              query: {
+                type: 'string',
+                description: 'Optional case-insensitive keyword or tool name substring.',
+              },
+            },
+            additionalProperties: false,
+          },
+          execute: async (params = {}) => {
+            const cat = typeof params.category === 'string' && params.category ? params.category : 'All';
+            const q = typeof params.query === 'string' ? params.query.trim().toLowerCase() : '';
+            const matches = readToolsFromDom().filter((item) => {
+              const catOk = cat === 'All' || item.category === cat;
+              const hay = `${item.category} ${item.mcpTool} ${item.cliEquiv} ${item.purpose}`.toLowerCase();
+              return catOk && (!q || hay.includes(q));
+            });
+            return { total: matches.length, category: cat, query: q, tools: matches };
+          },
+        });
+
+        safeRegister({
+          name: 'get_beta_access_info',
+          description:
+            'Return Pre-Open-Source Beta access instructions, official Discord invite URL, Terms of Service link, and contact email for Piton Studio.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          execute: async () => ({
+            program: 'Pre-Open-Source Beta Testing Program',
+            discordInvite: 'https://discord.gg/xJGBRC7xz',
+            termsOfService: 'https://pitonstudio.com/terms',
+            entity: 'Pineapple Workshop LLC',
+            contactEmail: 'matt@berryhill.dev',
+          }),
         });
       }
     })();

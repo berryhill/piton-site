@@ -1,15 +1,37 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { SITE_META } from '../data/pitonData';
 import * as TermsDoc from '../../TERMS_OF_SERVICE.md';
 
 const { Content: TermsContent, getHeadings } = TermsDoc;
 const sectionHeadings = getHeadings().filter((h) => h.depth === 2);
+const siteBase = SITE_META.siteUrl.replace(/\/$/, '');
+const termsJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${siteBase}/terms#webpage`,
+  url: `${siteBase}/terms`,
+  name: 'Piton Studio Terms of Service',
+  description:
+    'Terms of Service governing access to Piton Studio, pre-open-source beta builds, the Piton CAD engine, CLI, MCP tooling, and community channels.',
+  dateModified: '2026-12-22',
+  inLanguage: 'en-US',
+  isPartOf: { '@id': `${siteBase}/#website` },
+  publisher: {
+    '@type': 'Organization',
+    '@id': `${siteBase}/#organization`,
+    name: 'Pineapple Workshop LLC',
+    email: 'matt@berryhill.dev',
+  },
+};
 ---
 
 <Layout
   title="Terms of Service · Piton Studio"
   description="Terms of Service governing access to Piton Studio, pre-open-source beta builds, the Piton CAD engine, CLI, MCP tooling, and community channels."
   canonicalPath="/terms"
+  markdownPath="/terms.md"
+  jsonLd={termsJsonLd}
 >
   <section class="terms-hero" data-track-section="terms_hero">
     <div class="container">
