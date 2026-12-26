@@ -24,6 +24,7 @@ const homeJsonLd = {
       name: 'Pineapple Workshop LLC',
       alternateName: SITE_META.brand,
       url: `${siteBase}/`,
+      logo: `${siteBase}/icon-512.png`,
       email: 'matt@berryhill.dev',
       sameAs: [SITE_META.betaRepoUrl, SITE_META.discordInvite],
     },
@@ -57,6 +58,7 @@ const homeJsonLd = {
         url: SITE_META.betaReleaseUrl,
       },
       screenshot: WORKBENCH_SLIDES.map((s) => `${siteBase}${s.image}`),
+      image: `${siteBase}/images/og-piton-studio.jpg`,
       featureList: CORE_DOMAINS.map((d) => `${d.title}: ${d.summary}`),
       softwareHelp: `${siteBase}/llms-full.txt`,
       termsOfService: `${siteBase}/terms`,
@@ -114,6 +116,8 @@ const homeJsonLd = {
 <Layout
   title="Piton Studio — Open-Source Local-First 3D CAD & AI Engineering Workbench"
   description="Open-source 3D OpenCASCADE CAD, SE(3) assemblies, architectural framing, MEP, LiDAR terrain, and scaled .3mf/.stl workflows running locally on your machine—built to work natively with your existing AI agent harnesses."
+  ogTitle="Piton Studio — 3D CAD for Humans & AI Agents"
+  ogDescription="Open-source, local-first OpenCASCADE 3D CAD, SE(3) assemblies, framing, MEP & LiDAR terrain—built for Claude Code, Codex CLI & OpenCode."
   jsonLd={homeJsonLd}
 >
   <section class="hero" data-track-section="hero">

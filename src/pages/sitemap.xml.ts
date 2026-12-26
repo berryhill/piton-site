@@ -15,6 +15,11 @@ export const GET: APIRoute = ({ site }) => {
   const lastmod = new Date().toISOString().slice(0, 10);
 
   const uniqueImages = new Map<string, { title: string; caption: string }>();
+  uniqueImages.set('/images/og-piton-studio.jpg', {
+    title: `${SITE_META.brand} — 3D CAD for Humans & AI Agents`,
+    caption:
+      'Open-source, local-first OpenCASCADE 3D CAD, SE(3) assemblies, structural framing, MEP, and LiDAR terrain with native MCP and CLI tools.',
+  });
   for (const slide of WORKBENCH_SLIDES) {
     uniqueImages.set(slide.image, {
       title: `${SITE_META.brand} — ${slide.captionTitle}`,

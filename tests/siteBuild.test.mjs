@@ -68,7 +68,22 @@ test('flagship build outputs index.html, terms/index.html, sitemap, robots.txt, 
 
   const robots = fs.readFileSync(path.join(distDir, 'robots.txt'), 'utf8');
   assert.match(robots, /Content-Signal: ai-train=yes, search=yes, ai-input=yes/);
-  for (const bot of ['Googlebot', 'GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Applebot', 'Bingbot']) {
+  for (const bot of [
+    'Googlebot',
+    'GPTBot',
+    'OAI-SearchBot',
+    'ClaudeBot',
+    'PerplexityBot',
+    'Applebot',
+    'Bingbot',
+    'WhatsApp',
+    'facebookexternalhit',
+    'Twitterbot',
+    'Slackbot-LinkExpanding',
+    'Discordbot',
+    'TelegramBot',
+    'LinkedInBot',
+  ]) {
     assert.ok(robots.includes(`User-agent: ${bot}`), `robots.txt missing explicit allow for ${bot}`);
   }
 
@@ -110,6 +125,68 @@ test('flagship build outputs index.html, terms/index.html, sitemap, robots.txt, 
   assert.match(headers, /X-Frame-Options: DENY/);
 
   assert.ok(fs.existsSync(path.join(distDir, 'favicon.svg')));
+  for (const icon of ['favicon.ico', 'favicon-32x32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']) {
+    const iconPath = path.join(distDir, icon);
+    assert.ok(fs.existsSync(iconPath), `Missing icon asset: ${icon}`);
+    assert.ok(fs.statSync(iconPath).size > 500, `Icon asset unexpectedly small: ${icon}`);
+  }
+});
+
+test('social share link preview (Open Graph, Twitter Card, compact multi-line head, 1200x630 JPEG < 300KB, icons) is crawler-safe', () => {
+  const ogPath = path.join(distDir, 'images/og-piton-studio.jpg');
+  assert.ok(fs.existsSync(ogPath), 'Missing built images/og-piton-studio.jpg');
+  const ogBytes = fs.readFileSync(ogPath);
+  assert.equal(ogBytes[0], 0xff, 'og-piton-studio.jpg must be valid JPEG (0xFF SOI)');
+  assert.equal(ogBytes[1], 0xd8, 'og-piton-studio.jpg must be valid JPEG (0xD8 SOI)');
+  assert.equal(ogBytes[2], 0xff, 'og-piton-studio.jpg must be valid JPEG (0xFF marker)');
+  assert.ok(ogBytes.length > 20_000, `og-piton-studio.jpg unexpectedly small (${ogBytes.length} bytes)`);
+  assert.ok(
+    ogBytes.length < 300_000,
+    `og-piton-studio.jpg (${ogBytes.length} bytes) must stay under 300 KB for reliable WhatsApp/mobile previews`
+  );
+
+  for (const page of ['index.html', 'terms/index.html']) {
+    const html = fs.readFileSync(path.join(distDir, page), 'utf8');
+    const headEndIdx = html.indexOf('</head>');
+    assert.ok(headEndIdx > 0, `${page} missing </head>`);
+    const headChunk = html.slice(0, headEndIdx + '</head>'.length);
+    const headBytes = Buffer.byteLength(headChunk, 'utf8');
+    assert.ok(
+      headBytes < 6_000,
+      `${page} <head> is ${headBytes} bytes; keep <head> under 6 KB so strict link preview scrapers always read OG tags`
+    );
+    assert.ok(
+      headChunk.split('\n').length >= 15,
+      `${page} <head> should be formatted across multiple lines rather than a single minified line`
+    );
+    assert.ok(
+      !headChunk.includes('application/ld+json'),
+      `${page} JSON-LD should sit in <body> so it never bloats <head> past strict crawler buffers`
+    );
+
+    assert.match(html, /<html lang="en" prefix="og: https:\/\/ogp\.me\/ns#">/);
+    assert.match(headChunk, /<meta property="og:image" content="https:\/\/pitonstudio\.com\/images\/og-piton-studio\.jpg"/);
+    assert.match(headChunk, /<meta property="og:image:secure_url" content="https:\/\/pitonstudio\.com\/images\/og-piton-studio\.jpg"/);
+    assert.match(headChunk, /<meta property="og:image:type" content="image\/jpeg"/);
+    assert.match(headChunk, /<meta property="og:image:width" content="1200"/);
+    assert.match(headChunk, /<meta property="og:image:height" content="630"/);
+    assert.match(headChunk, /<meta name="twitter:card" content="summary_large_image"/);
+    assert.match(headChunk, /<meta name="twitter:image" content="https:\/\/pitonstudio\.com\/images\/og-piton-studio\.jpg"/);
+    assert.ok(!headChunk.includes('.webp'), `${page} social OG/Twitter image tags must use JPEG/PNG rather than WebP`);
+    assert.match(headChunk, /<link rel="shortcut icon" href="\/favicon\.ico"/);
+    assert.match(headChunk, /<link rel="apple-touch-icon" sizes="180x180" href="\/apple-touch-icon\.png"/);
+
+    const ogTitleMatch = headChunk.match(/<meta property="og:title" content="([^"]+)"/);
+    const ogDescMatch = headChunk.match(/<meta property="og:description" content="([^"]+)"/);
+    assert.ok(ogTitleMatch && ogTitleMatch[1].length <= 65, `${page} og:title should stay concise (<= 65 chars)`);
+    assert.ok(ogDescMatch && ogDescMatch[1].length <= 160, `${page} og:description should stay concise (<= 160 chars)`);
+  }
+
+  const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
+  assert.match(sitemap, /<image:loc>https:\/\/pitonstudio\.com\/images\/og-piton-studio\.jpg<\/image:loc>/);
+
+  const nginxConf = fs.readFileSync(path.join(rootDir, 'nginx.conf'), 'utf8');
+  assert.match(nginxConf, /location = \/apple-touch-icon-precomposed\.png/);
 });
 
 test('agent-ready Markdown twins, Agent Skills Discovery v0.2.0 manifest, WebMCP, Terms JSON-LD, and Nginx config are valid', () => {
@@ -237,7 +314,7 @@ test('landing page ships Get Started install modal, separate Discord CTAs, auto-
   assert.match(html, /id="workflow-lightbox"/);
   assert.match(html, /id="get-started-modal"/);
   assert.match(html, /data-open-get-started-modal="get-started"/);
-  assert.match(html, />Get Started</);
+  assert.match(html, />\s*Get Started\s*</);
   assert.match(html, /data-install-tab="agent"/);
   assert.match(html, /data-install-tab="unix"/);
   assert.match(html, /data-install-tab="windows"/);
@@ -431,6 +508,11 @@ test('all internal links and image src paths resolve cleanly', () => {
     '/',
     '/terms',
     '/favicon.svg',
+    '/favicon.ico',
+    '/favicon-32x32.png',
+    '/apple-touch-icon.png',
+    '/icon-192.png',
+    '/icon-512.png',
     '/sitemap.xml',
     '/llms.txt',
     '/llms-full.txt',
