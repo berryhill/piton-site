@@ -7,6 +7,7 @@ export default defineConfig({
   site: siteUrl,
   output: 'static',
   trailingSlash: 'never',
+  compressHTML: false,
   build: {
     format: 'directory',
   },
